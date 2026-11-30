@@ -7,7 +7,7 @@
   "lang": "en",
   "status": "approved",
   "source": "E-project Science lớp 4, Unit 3 The Life Cycle of Insects (ảnh slide Clair chụp 30/11); hình 4 giai đoạn cắt từ slide; thêm 4 slide Let's learn (trang 13–16, bọ rùa), hình bọ rùa cắt từ slide",
-  "updated": "2026-11-30T03:00:00Z",
+  "updated": "2026-11-30T04:00:00Z",
   "questions": [
     {
       "type": "mc",
@@ -248,7 +248,8 @@
         "caterpillar → egg → chrysalis → butterfly",
         "egg → butterfly → caterpillar → chrysalis"
       ],
-      "explain": "Egg → caterpillar (larva) → chrysalis (pupa) → butterfly (adult)."
+      "explain": "Egg → caterpillar (larva) → chrysalis (pupa) → butterfly (adult).",
+      "img": "img/sci4-u3-jumble-butterfly.jpg"
     },
     {
       "type": "mc",
@@ -258,7 +259,8 @@
         "egg → pupa → larva → adult",
         "larva → egg → pupa → adult",
         "adult → pupa → larva → egg"
-      ]
+      ],
+      "img": "img/sci4-u3-jumble-butterfly.jpg"
     },
     {
       "type": "mc",
@@ -301,7 +303,8 @@
         "3",
         "5"
       ],
-      "explain": "Egg → caterpillar (larva) → chrysalis (pupa) → butterfly (adult)."
+      "explain": "Egg → caterpillar (larva) → chrysalis (pupa) → butterfly (adult).",
+      "img": "img/sci4-u3-cycle-butterfly.jpg"
     },
     {
       "type": "mc",
@@ -312,7 +315,8 @@
         "It only happens once.",
         "It goes in a straight line."
       ],
-      "explain": "The adult lays eggs, so the cycle starts again."
+      "explain": "The adult lays eggs, so the cycle starts again.",
+      "img": "img/sci4-u3-cycle-butterfly.jpg"
     },
     {
       "type": "mc",
@@ -322,7 +326,8 @@
         "The eggs become a chrysalis.",
         "The butterfly turns into a caterpillar.",
         "Nothing happens."
-      ]
+      ],
+      "img": "img/sci4-u3-cycle-butterfly.jpg"
     },
     {
       "type": "mc",
@@ -333,7 +338,8 @@
         "photosynthesis",
         "migration"
       ],
-      "explain": "Metamorphosis = a big change in body shape as an animal grows."
+      "explain": "Metamorphosis = a big change in body shape as an animal grows.",
+      "img": "img/sci4-u3-caterpillar-to-butterfly.jpg"
     },
     {
       "type": "mc",
@@ -343,7 +349,8 @@
         "incomplete metamorphosis",
         "live birth",
         "hibernation"
-      ]
+      ],
+      "img": "img/sci4-u3-cycle-butterfly.jpg"
     },
     {
       "type": "mc",
@@ -353,7 +360,8 @@
         "complete metamorphosis",
         "live birth",
         "pollination"
-      ]
+      ],
+      "img": "img/sci4-u3-grasshopper-cycle.jpg"
     },
     {
       "type": "mc",
@@ -364,7 +372,8 @@
         "pupa",
         "caterpillar"
       ],
-      "explain": "Grasshoppers have no pupa stage. The young one is a nymph."
+      "explain": "Grasshoppers have no pupa stage. The young one is a nymph.",
+      "img": "img/sci4-u3-grasshopper-cycle.jpg"
     },
     {
       "type": "mc",
@@ -374,7 +383,8 @@
         "egg → larva → pupa → adult",
         "egg → pupa → adult",
         "nymph → egg → adult"
-      ]
+      ],
+      "img": "img/sci4-u3-grasshopper.jpg"
     },
     {
       "type": "mc",
@@ -382,10 +392,14 @@
       "a": "ladybug",
       "w": [
         "grasshopper",
-        "cockroach",
-        "dragonfly"
+        "cockroach"
       ],
-      "explain": "Ladybugs have complete metamorphosis: egg, larva, pupa, adult."
+      "explain": "Ladybugs have complete metamorphosis: egg, larva, pupa, adult.",
+      "pics": {
+        "ladybug": "img/sci4-u3-ladybug-adult.jpg",
+        "grasshopper": "img/sci4-u3-grasshopper.jpg",
+        "cockroach": "img/sci4-u3-cockroach.jpg"
+      }
     },
     {
       "type": "mc",
@@ -395,7 +409,13 @@
         "butterfly",
         "ladybug",
         "bee"
-      ]
+      ],
+      "pics": {
+        "grasshopper": "img/sci4-u3-grasshopper.jpg",
+        "butterfly": "img/sci4-u3-adult.jpg",
+        "ladybug": "img/sci4-u3-ladybug-adult.jpg",
+        "bee": "img/sci4-u3-bee.jpg"
+      }
     },
     {
       "type": "mc",
@@ -405,7 +425,8 @@
         "3",
         "2",
         "6"
-      ]
+      ],
+      "img": "img/sci4-u3-cycle-ladybug.jpg"
     },
     {
       "type": "mc",
@@ -415,7 +436,13 @@
         "butterfly",
         "bee",
         "mosquito"
-      ]
+      ],
+      "pics": {
+        "cockroach": "img/sci4-u3-cockroach.jpg",
+        "butterfly": "img/sci4-u3-adult.jpg",
+        "bee": "img/sci4-u3-bee.jpg",
+        "mosquito": "img/sci4-u3-mosquito.jpg"
+      }
     },
     {
       "type": "mc",
@@ -426,7 +453,8 @@
         "in sand",
         "inside a flower"
       ],
-      "explain": "Mosquito larvae live in still water, so we should not leave water standing in pots."
+      "explain": "Mosquito larvae live in still water, so we should not leave water standing in pots.",
+      "img": "img/sci4-u3-mosquito-water.jpg"
     },
     {
       "type": "mc",
@@ -436,7 +464,8 @@
         "adult",
         "egg",
         "nymph"
-      ]
+      ],
+      "img": "img/sci4-u3-mosquito-water.jpg"
     },
     {
       "type": "mc",
@@ -447,7 +476,8 @@
         "8",
         "10"
       ],
-      "explain": "All insects have 6 legs and 3 body parts."
+      "explain": "All insects have 6 legs and 3 body parts.",
+      "img": "img/sci4-u3-ant.jpg"
     },
     {
       "type": "mc",
@@ -457,7 +487,8 @@
         "tail",
         "wings",
         "shell"
-      ]
+      ],
+      "img": "img/sci4-u3-ant.jpg"
     },
     {
       "type": "mc",
@@ -468,71 +499,89 @@
         "ant",
         "bee"
       ],
-      "explain": "A spider has 8 legs, so it is not an insect."
+      "explain": "A spider has 8 legs, so it is not an insect.",
+      "pics": {
+        "spider": "img/sci4-u3-spider.jpg",
+        "butterfly": "img/sci4-u3-adult.jpg",
+        "ant": "img/sci4-u3-ant.jpg",
+        "bee": "img/sci4-u3-bee.jpg"
+      }
     },
     {
       "type": "tf",
       "q": "A butterfly lays eggs.",
-      "a": true
+      "a": true,
+      "img": "img/sci4-u3-adult.jpg"
     },
     {
       "type": "tf",
       "q": "A caterpillar comes out of the chrysalis.",
       "a": false,
-      "explain": "A butterfly comes out of the chrysalis. Egg → caterpillar (larva) → chrysalis (pupa) → butterfly (adult)."
+      "explain": "A butterfly comes out of the chrysalis. Egg → caterpillar (larva) → chrysalis (pupa) → butterfly (adult).",
+      "img": "img/sci4-u3-chrysalis-to-butterfly.jpg"
     },
     {
       "type": "tf",
       "q": "The caterpillar eats a lot of leaves.",
-      "a": true
+      "a": true,
+      "img": "img/sci4-u3-larva.jpg"
     },
     {
       "type": "tf",
       "q": "A butterfly's life cycle has 3 stages.",
       "a": false,
-      "explain": "It has 4 stages: egg, larva, pupa, adult."
+      "explain": "It has 4 stages: egg, larva, pupa, adult.",
+      "img": "img/sci4-u3-cycle-butterfly.jpg"
     },
     {
       "type": "tf",
       "q": "A chrysalis is the pupa stage of a butterfly.",
-      "a": true
+      "a": true,
+      "img": "img/sci4-u3-pupa.jpg"
     },
     {
       "type": "tf",
       "q": "A caterpillar and a butterfly are the same insect at different stages.",
-      "a": true
+      "a": true,
+      "img": "img/sci4-u3-caterpillar-to-butterfly.jpg"
     },
     {
       "type": "tf",
       "q": "A young grasshopper is called a nymph.",
-      "a": true
+      "a": true,
+      "img": "img/sci4-u3-grasshopper.jpg"
     },
     {
       "type": "tf",
       "q": "A grasshopper has a pupa stage.",
       "a": false,
-      "explain": "Grasshoppers have incomplete metamorphosis: egg, nymph, adult."
+      "explain": "Grasshoppers have incomplete metamorphosis: egg, nymph, adult.",
+      "img": "img/sci4-u3-grasshopper-cycle.jpg"
     },
     {
       "type": "tf",
       "q": "Ladybugs go through complete metamorphosis.",
-      "a": true
+      "a": true,
+      "img": "img/sci4-u3-cycle-ladybug.jpg"
     },
     {
       "type": "tf",
       "q": "Insects have 8 legs.",
       "a": false,
-      "explain": "Insects have 6 legs."
+      "explain": "Insects have 6 legs.",
+      "img": "img/sci4-u3-ant.jpg"
     },
     {
       "type": "tf",
       "q": "All insects look the same when they are young and when they are adults.",
-      "a": false
+      "a": false,
+      "img": "img/sci4-u3-ladybug-young-adult.jpg"
     },
     {
       "type": "tf",
       "q": "Mosquito larvae live in water.",
-      "a": true
+      "a": true,
+      "img": "img/sci4-u3-mosquito-water.jpg"
     },
     {
       "type": "fill",
@@ -545,7 +594,8 @@
       ],
       "alt": [
         "eggs"
-      ]
+      ],
+      "img": "img/sci4-u3-egg.jpg"
     },
     {
       "type": "fill",
@@ -558,7 +608,8 @@
       ],
       "alt": [
         "caterpillars"
-      ]
+      ],
+      "img": "img/sci4-u3-larva.jpg"
     },
     {
       "type": "fill",
@@ -572,7 +623,8 @@
       "alt": [
         "cocoon"
       ],
-      "explain": "In this lesson we call it a chrysalis (a moth makes a cocoon)."
+      "explain": "In this lesson we call it a chrysalis (a moth makes a cocoon).",
+      "img": "img/sci4-u3-pupa.jpg"
     },
     {
       "type": "fill",
@@ -582,7 +634,8 @@
         "nymph",
         "chrysalis",
         "egg"
-      ]
+      ],
+      "img": "img/sci4-u3-cycle-ladybug.jpg"
     },
     {
       "type": "fill",
@@ -592,7 +645,8 @@
         "pupa",
         "larva",
         "caterpillar"
-      ]
+      ],
+      "img": "img/sci4-u3-grasshopper-cycle.jpg"
     },
     {
       "type": "fill",
@@ -602,7 +656,8 @@
         "hatching",
         "growing",
         "moulting"
-      ]
+      ],
+      "img": "img/sci4-u3-caterpillar-to-butterfly.jpg"
     },
     {
       "type": "fill",
@@ -615,7 +670,8 @@
       ],
       "alt": [
         "six"
-      ]
+      ],
+      "img": "img/sci4-u3-ant.jpg"
     },
     {
       "type": "match",
@@ -633,7 +689,8 @@
           "adult",
           "butterfly"
         ]
-      ]
+      ],
+      "img": "img/sci4-u3-cycle-butterfly.jpg"
     },
     {
       "type": "match",
@@ -655,7 +712,8 @@
           "butterfly",
           "flies and lays eggs"
         ]
-      ]
+      ],
+      "img": "img/sci4-u3-cycle-butterfly.jpg"
     },
     {
       "type": "match",
@@ -673,7 +731,8 @@
           "ladybug",
           "egg, larva, pupa, adult (red with spots)"
         ]
-      ]
+      ],
+      "img": "img/sci4-u3-three-insects.jpg"
     },
     {
       "type": "mc",
@@ -782,7 +841,8 @@
         "a male insect",
         "a baby insect",
         "a pupa"
-      ]
+      ],
+      "img": "img/sci4-u3-ladybug-eggs.jpg"
     },
     {
       "type": "mc",
@@ -792,7 +852,8 @@
         "transforms",
         "lays eggs",
         "flies away"
-      ]
+      ],
+      "img": "img/sci4-u3-ladybug-hatch.jpg"
     },
     {
       "type": "mc",
@@ -852,24 +913,28 @@
         "is fully developed",
         "lays eggs",
         "hatches"
-      ]
+      ],
+      "img": "img/sci4-u3-ladybug-larva-to-pupa.jpg"
     },
     {
       "type": "tf",
       "q": "An insect is fully developed when it hatches from the egg.",
       "a": false,
-      "explain": "After hatching, it must undergo transformation first. Stages: lays eggs → hatches → undergoes transformation → fully developed."
+      "explain": "After hatching, it must undergo transformation first. Stages: lays eggs → hatches → undergoes transformation → fully developed.",
+      "img": "img/sci4-u3-ladybug-hatch.jpg"
     },
     {
       "type": "tf",
       "q": "A female insect lays eggs.",
-      "a": true
+      "a": true,
+      "img": "img/sci4-u3-ladybug-eggs.jpg"
     },
     {
       "type": "tf",
       "q": "A young ladybug looks exactly like an adult ladybug.",
       "a": false,
-      "explain": "The larva looks very different. It must transform first."
+      "explain": "The larva looks very different. It must transform first.",
+      "img": "img/sci4-u3-ladybug-young-adult.jpg"
     },
     {
       "type": "fill",
@@ -882,7 +947,8 @@
       ],
       "alt": [
         "hatch"
-      ]
+      ],
+      "img": "img/sci4-u3-ladybug-hatch.jpg"
     },
     {
       "type": "fill",
@@ -892,7 +958,8 @@
         "hatching",
         "eggs",
         "development"
-      ]
+      ],
+      "img": "img/sci4-u3-ladybug-larva-to-pupa.jpg"
     },
     {
       "type": "fill",
@@ -902,7 +969,8 @@
         "hatched",
         "transformed",
         "laid"
-      ]
+      ],
+      "img": "img/sci4-u3-ladybug-adult.jpg"
     },
     {
       "type": "match",
@@ -924,7 +992,8 @@
           "stage 4",
           "It is fully developed."
         ]
-      ]
+      ],
+      "img": "img/sci4-u3-cycle-ladybug.jpg"
     }
   ]
 }
