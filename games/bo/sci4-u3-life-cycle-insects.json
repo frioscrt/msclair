@@ -6,8 +6,8 @@
   "book": "E-project Science",
   "lang": "en",
   "status": "approved",
-  "source": "E-project Science lớp 4, Unit 3 The Life Cycle of Insects (ảnh slide Clair chụp 30/11); hình 4 giai đoạn cắt từ slide",
-  "updated": "2026-11-30T01:30:00Z",
+  "source": "E-project Science lớp 4, Unit 3 The Life Cycle of Insects (ảnh slide Clair chụp 30/11); hình 4 giai đoạn cắt từ slide; thêm 4 slide Let's learn (trang 13–16, bọ rùa), hình bọ rùa cắt từ slide",
+  "updated": "2026-11-30T03:00:00Z",
   "questions": [
     {
       "type": "mc",
@@ -672,6 +672,257 @@
         [
           "ladybug",
           "egg, larva, pupa, adult (red with spots)"
+        ]
+      ]
+    },
+    {
+      "type": "mc",
+      "q": "🐞 Look at the picture. What is happening?",
+      "a": "A female insect lays eggs.",
+      "w": [
+        "The insect hatches.",
+        "It undergoes transformation.",
+        "It is fully developed."
+      ],
+      "img": "img/sci4-u3-ladybug-eggs.jpg",
+      "explain": "Stages: lays eggs → hatches → undergoes transformation → fully developed."
+    },
+    {
+      "type": "mc",
+      "q": "🐞 Look at the picture. What is happening?",
+      "a": "The insect hatches.",
+      "w": [
+        "A female insect lays eggs.",
+        "It undergoes transformation.",
+        "It is fully developed."
+      ],
+      "img": "img/sci4-u3-ladybug-hatch.jpg",
+      "explain": "Stages: lays eggs → hatches → undergoes transformation → fully developed."
+    },
+    {
+      "type": "mc",
+      "q": "🐞 Look at the picture. What is happening?",
+      "a": "It undergoes transformation.",
+      "w": [
+        "A female insect lays eggs.",
+        "The insect hatches.",
+        "It is fully developed."
+      ],
+      "img": "img/sci4-u3-ladybug-pupa.jpg",
+      "explain": "The larva changes its body inside the pupa. This is transformation."
+    },
+    {
+      "type": "mc",
+      "q": "🐞 Look at the picture. What is happening?",
+      "a": "It is fully developed.",
+      "w": [
+        "The insect hatches.",
+        "A female insect lays eggs.",
+        "It undergoes transformation."
+      ],
+      "img": "img/sci4-u3-ladybug-adult.jpg",
+      "explain": "It is an adult ladybug now."
+    },
+    {
+      "type": "mc",
+      "q": "What is the FIRST stage in the life cycle of an insect?",
+      "a": "A female insect lays eggs.",
+      "w": [
+        "The insect hatches.",
+        "It undergoes transformation.",
+        "It is fully developed."
+      ],
+      "pics": {
+        "A female insect lays eggs.": "img/sci4-u3-ladybug-eggs.jpg",
+        "The insect hatches.": "img/sci4-u3-ladybug-hatch.jpg",
+        "It undergoes transformation.": "img/sci4-u3-ladybug-pupa.jpg",
+        "It is fully developed.": "img/sci4-u3-ladybug-adult.jpg"
+      },
+      "explain": "Stages: lays eggs → hatches → undergoes transformation → fully developed."
+    },
+    {
+      "type": "mc",
+      "q": "What happens AFTER the insect hatches?",
+      "a": "It undergoes transformation.",
+      "w": [
+        "A female insect lays eggs.",
+        "It is fully developed.",
+        "The insect hatches."
+      ],
+      "pics": {
+        "A female insect lays eggs.": "img/sci4-u3-ladybug-eggs.jpg",
+        "The insect hatches.": "img/sci4-u3-ladybug-hatch.jpg",
+        "It undergoes transformation.": "img/sci4-u3-ladybug-pupa.jpg",
+        "It is fully developed.": "img/sci4-u3-ladybug-adult.jpg"
+      },
+      "explain": "Stages: lays eggs → hatches → undergoes transformation → fully developed."
+    },
+    {
+      "type": "mc",
+      "q": "What is the LAST stage? The insect is…",
+      "a": "It is fully developed.",
+      "w": [
+        "The insect hatches.",
+        "It undergoes transformation.",
+        "A female insect lays eggs."
+      ],
+      "pics": {
+        "A female insect lays eggs.": "img/sci4-u3-ladybug-eggs.jpg",
+        "The insect hatches.": "img/sci4-u3-ladybug-hatch.jpg",
+        "It undergoes transformation.": "img/sci4-u3-ladybug-pupa.jpg",
+        "It is fully developed.": "img/sci4-u3-ladybug-adult.jpg"
+      },
+      "explain": "Stages: lays eggs → hatches → undergoes transformation → fully developed."
+    },
+    {
+      "type": "mc",
+      "q": "Who lays the eggs?",
+      "a": "a female insect",
+      "w": [
+        "a male insect",
+        "a baby insect",
+        "a pupa"
+      ]
+    },
+    {
+      "type": "mc",
+      "q": "When a young insect comes out of its egg, we say it…",
+      "a": "hatches",
+      "w": [
+        "transforms",
+        "lays eggs",
+        "flies away"
+      ]
+    },
+    {
+      "type": "mc",
+      "q": "Look at the picture. What is this young ladybug called?",
+      "a": "larva",
+      "w": [
+        "pupa",
+        "egg",
+        "adult"
+      ],
+      "img": "img/sci4-u3-ladybug-larva.jpg",
+      "explain": "A young ladybug that just hatched is a larva."
+    },
+    {
+      "type": "mc",
+      "q": "Look at the picture. Which stage of the ladybug is it?",
+      "a": "pupa",
+      "w": [
+        "larva",
+        "egg",
+        "adult"
+      ],
+      "img": "img/sci4-u3-ladybug-pupa.jpg"
+    },
+    {
+      "type": "mc",
+      "q": "A ladybug that is fully developed is an…",
+      "a": "adult",
+      "w": [
+        "egg",
+        "larva",
+        "pupa"
+      ],
+      "img": "img/sci4-u3-ladybug-adult.jpg"
+    },
+    {
+      "type": "mc",
+      "q": "Which picture shows a ladybug LARVA?",
+      "a": "larva",
+      "w": [
+        "pupa",
+        "adult",
+        "eggs"
+      ],
+      "pics": {
+        "larva": "img/sci4-u3-ladybug-larva.jpg",
+        "pupa": "img/sci4-u3-ladybug-pupa.jpg",
+        "adult": "img/sci4-u3-ladybug-adult.jpg",
+        "eggs": "img/sci4-u3-ladybug-eggs.jpg"
+      }
+    },
+    {
+      "type": "mc",
+      "q": "The ladybug larva changes into a pupa. We say it…",
+      "a": "undergoes transformation",
+      "w": [
+        "is fully developed",
+        "lays eggs",
+        "hatches"
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "An insect is fully developed when it hatches from the egg.",
+      "a": false,
+      "explain": "After hatching, it must undergo transformation first. Stages: lays eggs → hatches → undergoes transformation → fully developed."
+    },
+    {
+      "type": "tf",
+      "q": "A female insect lays eggs.",
+      "a": true
+    },
+    {
+      "type": "tf",
+      "q": "A young ladybug looks exactly like an adult ladybug.",
+      "a": false,
+      "explain": "The larva looks very different. It must transform first."
+    },
+    {
+      "type": "fill",
+      "q": "The insect ___ from the egg.",
+      "a": "hatches",
+      "w": [
+        "develops",
+        "transforms",
+        "lays"
+      ],
+      "alt": [
+        "hatch"
+      ]
+    },
+    {
+      "type": "fill",
+      "q": "The larva undergoes ___ and becomes a pupa.",
+      "a": "transformation",
+      "w": [
+        "hatching",
+        "eggs",
+        "development"
+      ]
+    },
+    {
+      "type": "fill",
+      "q": "The adult ladybug is fully ___.",
+      "a": "developed",
+      "w": [
+        "hatched",
+        "transformed",
+        "laid"
+      ]
+    },
+    {
+      "type": "match",
+      "q": "Match the stage with what happens.",
+      "pairs": [
+        [
+          "stage 1",
+          "A female insect lays eggs."
+        ],
+        [
+          "stage 2",
+          "The insect hatches."
+        ],
+        [
+          "stage 3",
+          "It undergoes transformation."
+        ],
+        [
+          "stage 4",
+          "It is fully developed."
         ]
       ]
     }
