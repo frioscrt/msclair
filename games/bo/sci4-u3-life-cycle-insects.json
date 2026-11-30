@@ -1,0 +1,679 @@
+{
+  "id": "sci4-u3-life-cycle-insects",
+  "title": "Unit 3 · The life cycle of insects",
+  "subject": "Science",
+  "grade": "4",
+  "book": "E-project Science",
+  "lang": "en",
+  "status": "approved",
+  "source": "E-project Science lớp 4, Unit 3 The Life Cycle of Insects (ảnh slide Clair chụp 30/11); hình 4 giai đoạn cắt từ slide",
+  "updated": "2026-11-30T01:30:00Z",
+  "questions": [
+    {
+      "type": "mc",
+      "q": "🦋 What is the FIRST stage of a butterfly's life cycle?",
+      "a": "egg",
+      "w": [
+        "caterpillar",
+        "chrysalis",
+        "butterfly"
+      ],
+      "pics": {
+        "egg": "img/sci4-u3-egg.jpg",
+        "caterpillar": "img/sci4-u3-larva.jpg",
+        "chrysalis": "img/sci4-u3-pupa.jpg",
+        "butterfly": "img/sci4-u3-adult.jpg"
+      },
+      "explain": "Egg → caterpillar (larva) → chrysalis (pupa) → butterfly (adult)."
+    },
+    {
+      "type": "mc",
+      "q": "What hatches from a butterfly egg?",
+      "a": "caterpillar",
+      "w": [
+        "chrysalis",
+        "butterfly",
+        "egg"
+      ],
+      "pics": {
+        "caterpillar": "img/sci4-u3-larva.jpg",
+        "chrysalis": "img/sci4-u3-pupa.jpg",
+        "butterfly": "img/sci4-u3-adult.jpg",
+        "egg": "img/sci4-u3-egg.jpg"
+      },
+      "explain": "Egg → caterpillar (larva) → chrysalis (pupa) → butterfly (adult)."
+    },
+    {
+      "type": "mc",
+      "q": "After the caterpillar stage comes the…",
+      "a": "chrysalis",
+      "w": [
+        "egg",
+        "butterfly",
+        "caterpillar"
+      ],
+      "pics": {
+        "chrysalis": "img/sci4-u3-pupa.jpg",
+        "egg": "img/sci4-u3-egg.jpg",
+        "butterfly": "img/sci4-u3-adult.jpg",
+        "caterpillar": "img/sci4-u3-larva.jpg"
+      },
+      "explain": "Egg → caterpillar (larva) → chrysalis (pupa) → butterfly (adult)."
+    },
+    {
+      "type": "mc",
+      "q": "What comes out of the chrysalis?",
+      "a": "butterfly",
+      "w": [
+        "caterpillar",
+        "egg",
+        "chrysalis"
+      ],
+      "pics": {
+        "butterfly": "img/sci4-u3-adult.jpg",
+        "caterpillar": "img/sci4-u3-larva.jpg",
+        "egg": "img/sci4-u3-egg.jpg",
+        "chrysalis": "img/sci4-u3-pupa.jpg"
+      },
+      "explain": "Egg → caterpillar (larva) → chrysalis (pupa) → butterfly (adult)."
+    },
+    {
+      "type": "mc",
+      "q": "What is the LAST stage of a butterfly's life cycle?",
+      "a": "butterfly",
+      "w": [
+        "chrysalis",
+        "caterpillar",
+        "egg"
+      ],
+      "pics": {
+        "butterfly": "img/sci4-u3-adult.jpg",
+        "chrysalis": "img/sci4-u3-pupa.jpg",
+        "caterpillar": "img/sci4-u3-larva.jpg",
+        "egg": "img/sci4-u3-egg.jpg"
+      },
+      "explain": "Egg → caterpillar (larva) → chrysalis (pupa) → butterfly (adult)."
+    },
+    {
+      "type": "mc",
+      "q": "Which stage eats leaves and grows very fast?",
+      "a": "caterpillar",
+      "w": [
+        "chrysalis",
+        "egg",
+        "butterfly"
+      ],
+      "pics": {
+        "caterpillar": "img/sci4-u3-larva.jpg",
+        "chrysalis": "img/sci4-u3-pupa.jpg",
+        "egg": "img/sci4-u3-egg.jpg",
+        "butterfly": "img/sci4-u3-adult.jpg"
+      },
+      "explain": "The caterpillar (larva) eats and eats, so it grows quickly."
+    },
+    {
+      "type": "mc",
+      "q": "Which stage does NOT eat or move much? It changes inside a hard case.",
+      "a": "chrysalis",
+      "w": [
+        "caterpillar",
+        "butterfly",
+        "egg"
+      ],
+      "pics": {
+        "chrysalis": "img/sci4-u3-pupa.jpg",
+        "caterpillar": "img/sci4-u3-larva.jpg",
+        "butterfly": "img/sci4-u3-adult.jpg",
+        "egg": "img/sci4-u3-egg.jpg"
+      },
+      "explain": "Inside the chrysalis (pupa), the caterpillar changes into a butterfly."
+    },
+    {
+      "type": "mc",
+      "q": "Which stage can fly and lay eggs?",
+      "a": "butterfly",
+      "w": [
+        "caterpillar",
+        "chrysalis",
+        "egg"
+      ],
+      "pics": {
+        "butterfly": "img/sci4-u3-adult.jpg",
+        "caterpillar": "img/sci4-u3-larva.jpg",
+        "chrysalis": "img/sci4-u3-pupa.jpg",
+        "egg": "img/sci4-u3-egg.jpg"
+      },
+      "explain": "Only the adult butterfly has wings and lays eggs."
+    },
+    {
+      "type": "mc",
+      "q": "A butterfly lays tiny ___ on a leaf.",
+      "a": "eggs",
+      "w": [
+        "caterpillar",
+        "chrysalis",
+        "butterfly"
+      ],
+      "pics": {
+        "eggs": "img/sci4-u3-egg.jpg",
+        "caterpillar": "img/sci4-u3-larva.jpg",
+        "chrysalis": "img/sci4-u3-pupa.jpg",
+        "butterfly": "img/sci4-u3-adult.jpg"
+      }
+    },
+    {
+      "type": "mc",
+      "q": "The larva of a butterfly is called a…",
+      "a": "caterpillar",
+      "w": [
+        "chrysalis",
+        "egg",
+        "butterfly"
+      ],
+      "pics": {
+        "caterpillar": "img/sci4-u3-larva.jpg",
+        "chrysalis": "img/sci4-u3-pupa.jpg",
+        "egg": "img/sci4-u3-egg.jpg",
+        "butterfly": "img/sci4-u3-adult.jpg"
+      }
+    },
+    {
+      "type": "mc",
+      "q": "The pupa of a butterfly is called a…",
+      "a": "chrysalis",
+      "w": [
+        "caterpillar",
+        "egg",
+        "butterfly"
+      ],
+      "pics": {
+        "chrysalis": "img/sci4-u3-pupa.jpg",
+        "caterpillar": "img/sci4-u3-larva.jpg",
+        "egg": "img/sci4-u3-egg.jpg",
+        "butterfly": "img/sci4-u3-adult.jpg"
+      }
+    },
+    {
+      "type": "mc",
+      "q": "Look at the picture. What stage is it?",
+      "a": "pupa",
+      "w": [
+        "larva",
+        "egg",
+        "adult"
+      ],
+      "explain": "It is a chrysalis, the pupa stage.",
+      "img": "img/sci4-u3-pupa.jpg"
+    },
+    {
+      "type": "mc",
+      "q": "Look at the picture. What stage is it?",
+      "a": "larva",
+      "w": [
+        "pupa",
+        "adult",
+        "egg"
+      ],
+      "explain": "It is a caterpillar, the larva stage.",
+      "img": "img/sci4-u3-larva.jpg"
+    },
+    {
+      "type": "mc",
+      "q": "Look at the picture. What stage is it?",
+      "a": "egg",
+      "w": [
+        "larva",
+        "pupa",
+        "adult"
+      ],
+      "img": "img/sci4-u3-egg.jpg"
+    },
+    {
+      "type": "mc",
+      "q": "Look at the picture. What stage is it?",
+      "a": "adult",
+      "w": [
+        "pupa",
+        "larva",
+        "egg"
+      ],
+      "img": "img/sci4-u3-adult.jpg"
+    },
+    {
+      "type": "mc",
+      "q": "Which one is the correct life cycle of a butterfly?",
+      "a": "egg → caterpillar → chrysalis → butterfly",
+      "w": [
+        "egg → chrysalis → caterpillar → butterfly",
+        "caterpillar → egg → chrysalis → butterfly",
+        "egg → butterfly → caterpillar → chrysalis"
+      ],
+      "explain": "Egg → caterpillar (larva) → chrysalis (pupa) → butterfly (adult)."
+    },
+    {
+      "type": "mc",
+      "q": "Put in order: larva, egg, adult, pupa.",
+      "a": "egg → larva → pupa → adult",
+      "w": [
+        "egg → pupa → larva → adult",
+        "larva → egg → pupa → adult",
+        "adult → pupa → larva → egg"
+      ]
+    },
+    {
+      "type": "mc",
+      "q": "egg → ___ → chrysalis → butterfly",
+      "a": "caterpillar",
+      "w": [
+        "chrysalis",
+        "butterfly",
+        "egg"
+      ],
+      "pics": {
+        "caterpillar": "img/sci4-u3-larva.jpg",
+        "chrysalis": "img/sci4-u3-pupa.jpg",
+        "butterfly": "img/sci4-u3-adult.jpg",
+        "egg": "img/sci4-u3-egg.jpg"
+      }
+    },
+    {
+      "type": "mc",
+      "q": "egg → caterpillar → ___ → butterfly",
+      "a": "chrysalis",
+      "w": [
+        "egg",
+        "butterfly",
+        "caterpillar"
+      ],
+      "pics": {
+        "chrysalis": "img/sci4-u3-pupa.jpg",
+        "egg": "img/sci4-u3-egg.jpg",
+        "butterfly": "img/sci4-u3-adult.jpg",
+        "caterpillar": "img/sci4-u3-larva.jpg"
+      }
+    },
+    {
+      "type": "mc",
+      "q": "How many stages are there in a butterfly's life cycle?",
+      "a": "4",
+      "w": [
+        "2",
+        "3",
+        "5"
+      ],
+      "explain": "Egg → caterpillar (larva) → chrysalis (pupa) → butterfly (adult)."
+    },
+    {
+      "type": "mc",
+      "q": "Why do we call it a life CYCLE?",
+      "a": "It goes round and starts again.",
+      "w": [
+        "It has wheels.",
+        "It only happens once.",
+        "It goes in a straight line."
+      ],
+      "explain": "The adult lays eggs, so the cycle starts again."
+    },
+    {
+      "type": "mc",
+      "q": "The adult butterfly lays eggs. Then what happens?",
+      "a": "The cycle starts again.",
+      "w": [
+        "The eggs become a chrysalis.",
+        "The butterfly turns into a caterpillar.",
+        "Nothing happens."
+      ]
+    },
+    {
+      "type": "mc",
+      "q": "The big change in an insect's body as it grows is called…",
+      "a": "metamorphosis",
+      "w": [
+        "hatching",
+        "photosynthesis",
+        "migration"
+      ],
+      "explain": "Metamorphosis = a big change in body shape as an animal grows."
+    },
+    {
+      "type": "mc",
+      "q": "A butterfly has 4 stages: egg, larva, pupa, adult. This is called…",
+      "a": "complete metamorphosis",
+      "w": [
+        "incomplete metamorphosis",
+        "live birth",
+        "hibernation"
+      ]
+    },
+    {
+      "type": "mc",
+      "q": "A grasshopper has 3 stages: egg, nymph, adult. This is called…",
+      "a": "incomplete metamorphosis",
+      "w": [
+        "complete metamorphosis",
+        "live birth",
+        "pollination"
+      ]
+    },
+    {
+      "type": "mc",
+      "q": "A young grasshopper looks like a small adult without wings. It is called a…",
+      "a": "nymph",
+      "w": [
+        "larva",
+        "pupa",
+        "caterpillar"
+      ],
+      "explain": "Grasshoppers have no pupa stage. The young one is a nymph."
+    },
+    {
+      "type": "mc",
+      "q": "Which life cycle is a grasshopper's?",
+      "a": "egg → nymph → adult",
+      "w": [
+        "egg → larva → pupa → adult",
+        "egg → pupa → adult",
+        "nymph → egg → adult"
+      ]
+    },
+    {
+      "type": "mc",
+      "q": "Which insect has a PUPA stage?",
+      "a": "ladybug",
+      "w": [
+        "grasshopper",
+        "cockroach",
+        "dragonfly"
+      ],
+      "explain": "Ladybugs have complete metamorphosis: egg, larva, pupa, adult."
+    },
+    {
+      "type": "mc",
+      "q": "Which insect does NOT have a pupa stage?",
+      "a": "grasshopper",
+      "w": [
+        "butterfly",
+        "ladybug",
+        "bee"
+      ]
+    },
+    {
+      "type": "mc",
+      "q": "🐞 A ladybug's life cycle is like a butterfly's. How many stages does it have?",
+      "a": "4",
+      "w": [
+        "3",
+        "2",
+        "6"
+      ]
+    },
+    {
+      "type": "mc",
+      "q": "Which insect goes through incomplete metamorphosis?",
+      "a": "cockroach",
+      "w": [
+        "butterfly",
+        "bee",
+        "mosquito"
+      ]
+    },
+    {
+      "type": "mc",
+      "q": "🦟 Where does a mosquito lay its eggs?",
+      "a": "in water",
+      "w": [
+        "on a cloud",
+        "in sand",
+        "inside a flower"
+      ],
+      "explain": "Mosquito larvae live in still water, so we should not leave water standing in pots."
+    },
+    {
+      "type": "mc",
+      "q": "Which stage of a mosquito lives in water and wiggles?",
+      "a": "larva",
+      "w": [
+        "adult",
+        "egg",
+        "nymph"
+      ]
+    },
+    {
+      "type": "mc",
+      "q": "An insect has ___ legs.",
+      "a": "6",
+      "w": [
+        "4",
+        "8",
+        "10"
+      ],
+      "explain": "All insects have 6 legs and 3 body parts."
+    },
+    {
+      "type": "mc",
+      "q": "An insect's body has 3 parts: head, thorax and…",
+      "a": "abdomen",
+      "w": [
+        "tail",
+        "wings",
+        "shell"
+      ]
+    },
+    {
+      "type": "mc",
+      "q": "Which animal is NOT an insect?",
+      "a": "spider",
+      "w": [
+        "butterfly",
+        "ant",
+        "bee"
+      ],
+      "explain": "A spider has 8 legs, so it is not an insect."
+    },
+    {
+      "type": "tf",
+      "q": "A butterfly lays eggs.",
+      "a": true
+    },
+    {
+      "type": "tf",
+      "q": "A caterpillar comes out of the chrysalis.",
+      "a": false,
+      "explain": "A butterfly comes out of the chrysalis. Egg → caterpillar (larva) → chrysalis (pupa) → butterfly (adult)."
+    },
+    {
+      "type": "tf",
+      "q": "The caterpillar eats a lot of leaves.",
+      "a": true
+    },
+    {
+      "type": "tf",
+      "q": "A butterfly's life cycle has 3 stages.",
+      "a": false,
+      "explain": "It has 4 stages: egg, larva, pupa, adult."
+    },
+    {
+      "type": "tf",
+      "q": "A chrysalis is the pupa stage of a butterfly.",
+      "a": true
+    },
+    {
+      "type": "tf",
+      "q": "A caterpillar and a butterfly are the same insect at different stages.",
+      "a": true
+    },
+    {
+      "type": "tf",
+      "q": "A young grasshopper is called a nymph.",
+      "a": true
+    },
+    {
+      "type": "tf",
+      "q": "A grasshopper has a pupa stage.",
+      "a": false,
+      "explain": "Grasshoppers have incomplete metamorphosis: egg, nymph, adult."
+    },
+    {
+      "type": "tf",
+      "q": "Ladybugs go through complete metamorphosis.",
+      "a": true
+    },
+    {
+      "type": "tf",
+      "q": "Insects have 8 legs.",
+      "a": false,
+      "explain": "Insects have 6 legs."
+    },
+    {
+      "type": "tf",
+      "q": "All insects look the same when they are young and when they are adults.",
+      "a": false
+    },
+    {
+      "type": "tf",
+      "q": "Mosquito larvae live in water.",
+      "a": true
+    },
+    {
+      "type": "fill",
+      "q": "The first stage of every insect's life cycle is the ___.",
+      "a": "egg",
+      "w": [
+        "larva",
+        "pupa",
+        "adult"
+      ],
+      "alt": [
+        "eggs"
+      ]
+    },
+    {
+      "type": "fill",
+      "q": "A butterfly larva is called a ___.",
+      "a": "caterpillar",
+      "w": [
+        "chrysalis",
+        "nymph",
+        "pupa"
+      ],
+      "alt": [
+        "caterpillars"
+      ]
+    },
+    {
+      "type": "fill",
+      "q": "A butterfly pupa is called a ___.",
+      "a": "chrysalis",
+      "w": [
+        "caterpillar",
+        "nymph",
+        "larva"
+      ],
+      "alt": [
+        "cocoon"
+      ],
+      "explain": "In this lesson we call it a chrysalis (a moth makes a cocoon)."
+    },
+    {
+      "type": "fill",
+      "q": "egg → larva → ___ → adult",
+      "a": "pupa",
+      "w": [
+        "nymph",
+        "chrysalis",
+        "egg"
+      ]
+    },
+    {
+      "type": "fill",
+      "q": "egg → ___ → adult (grasshopper)",
+      "a": "nymph",
+      "w": [
+        "pupa",
+        "larva",
+        "caterpillar"
+      ]
+    },
+    {
+      "type": "fill",
+      "q": "The big change from caterpillar to butterfly is called ___.",
+      "a": "metamorphosis",
+      "w": [
+        "hatching",
+        "growing",
+        "moulting"
+      ]
+    },
+    {
+      "type": "fill",
+      "q": "Insects have ___ legs.",
+      "a": "6",
+      "w": [
+        "4",
+        "8",
+        "10"
+      ],
+      "alt": [
+        "six"
+      ]
+    },
+    {
+      "type": "match",
+      "q": "Match the stage with its other name (butterfly).",
+      "pairs": [
+        [
+          "larva",
+          "caterpillar"
+        ],
+        [
+          "pupa",
+          "chrysalis"
+        ],
+        [
+          "adult",
+          "butterfly"
+        ]
+      ]
+    },
+    {
+      "type": "match",
+      "q": "Match the stage with what it does.",
+      "pairs": [
+        [
+          "egg",
+          "waits on a leaf"
+        ],
+        [
+          "caterpillar",
+          "eats and grows"
+        ],
+        [
+          "chrysalis",
+          "changes inside"
+        ],
+        [
+          "butterfly",
+          "flies and lays eggs"
+        ]
+      ]
+    },
+    {
+      "type": "match",
+      "q": "Match the insect with its life cycle.",
+      "pairs": [
+        [
+          "butterfly",
+          "egg, larva, pupa, adult"
+        ],
+        [
+          "grasshopper",
+          "egg, nymph, adult"
+        ],
+        [
+          "ladybug",
+          "egg, larva, pupa, adult (red with spots)"
+        ]
+      ]
+    }
+  ]
+}
