@@ -1,6 +1,16 @@
 {
   "sets": [
     {
+      "id": "sci2-u6-animals-in-water",
+      "title": "Unit 6 · Animals in water",
+      "subject": "Science",
+      "grade": "2",
+      "book": "E-project Science",
+      "status": "approved",
+      "n": 45,
+      "updated": "2026-12-01T04:00:00Z"
+    },
+    {
       "id": "sci-u2-animal-babies",
       "title": "Unit 2 · How do animals have babies?",
       "subject": "Science",

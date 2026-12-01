@@ -1,0 +1,627 @@
+{
+  "id": "sci2-u6-animals-in-water",
+  "title": "Unit 6 · Animals in water",
+  "subject": "Science",
+  "grade": "2",
+  "book": "E-project Science",
+  "lang": "en",
+  "status": "approved",
+  "source": "E-project Science lớp 2, Unit 6 Animals in Water (ảnh slide Clair chụp 01/12: Listen and repeat + câu The ___ lives in the ___); hình cắt từ slide",
+  "updated": "2026-12-01T04:00:00Z",
+  "questions": [
+    {
+      "type": "mc",
+      "q": "What is this?",
+      "a": "carp",
+      "w": [
+        "shark",
+        "crab",
+        "swan"
+      ],
+      "img": "img/sci2-u6-carp.jpg",
+      "explain": "This is a carp."
+    },
+    {
+      "type": "mc",
+      "q": "What is this?",
+      "a": "eel",
+      "w": [
+        "crab",
+        "swan",
+        "shark"
+      ],
+      "img": "img/sci2-u6-eel.jpg",
+      "explain": "This is an eel."
+    },
+    {
+      "type": "mc",
+      "q": "What is this?",
+      "a": "swan",
+      "w": [
+        "shark",
+        "eel",
+        "carp"
+      ],
+      "img": "img/sci2-u6-swan.jpg",
+      "explain": "This is a swan."
+    },
+    {
+      "type": "mc",
+      "q": "What is this?",
+      "a": "crab",
+      "w": [
+        "carp",
+        "seahorse",
+        "swan"
+      ],
+      "img": "img/sci2-u6-crab.jpg",
+      "explain": "This is a crab."
+    },
+    {
+      "type": "mc",
+      "q": "What is this?",
+      "a": "shark",
+      "w": [
+        "swan",
+        "eel",
+        "crab"
+      ],
+      "img": "img/sci2-u6-shark.jpg",
+      "explain": "This is a shark."
+    },
+    {
+      "type": "mc",
+      "q": "What is this?",
+      "a": "seahorse",
+      "w": [
+        "crab",
+        "swan",
+        "eel"
+      ],
+      "img": "img/sci2-u6-seahorse.jpg",
+      "explain": "This is a seahorse."
+    },
+    {
+      "type": "mc",
+      "q": "Which one is the carp?",
+      "a": "carp",
+      "w": [
+        "seahorse",
+        "shark",
+        "swan"
+      ],
+      "pics": {
+        "carp": "img/sci2-u6-carp.jpg",
+        "seahorse": "img/sci2-u6-seahorse.jpg",
+        "shark": "img/sci2-u6-shark.jpg",
+        "swan": "img/sci2-u6-swan.jpg"
+      }
+    },
+    {
+      "type": "mc",
+      "q": "Which one is the eel?",
+      "a": "eel",
+      "w": [
+        "crab",
+        "swan",
+        "seahorse"
+      ],
+      "pics": {
+        "eel": "img/sci2-u6-eel.jpg",
+        "crab": "img/sci2-u6-crab.jpg",
+        "swan": "img/sci2-u6-swan.jpg",
+        "seahorse": "img/sci2-u6-seahorse.jpg"
+      }
+    },
+    {
+      "type": "mc",
+      "q": "Which one is the swan?",
+      "a": "swan",
+      "w": [
+        "eel",
+        "shark",
+        "crab"
+      ],
+      "pics": {
+        "swan": "img/sci2-u6-swan.jpg",
+        "eel": "img/sci2-u6-eel.jpg",
+        "shark": "img/sci2-u6-shark.jpg",
+        "crab": "img/sci2-u6-crab.jpg"
+      }
+    },
+    {
+      "type": "mc",
+      "q": "Which one is the crab?",
+      "a": "crab",
+      "w": [
+        "eel",
+        "seahorse",
+        "carp"
+      ],
+      "pics": {
+        "crab": "img/sci2-u6-crab.jpg",
+        "eel": "img/sci2-u6-eel.jpg",
+        "seahorse": "img/sci2-u6-seahorse.jpg",
+        "carp": "img/sci2-u6-carp.jpg"
+      }
+    },
+    {
+      "type": "mc",
+      "q": "Which one is the shark?",
+      "a": "shark",
+      "w": [
+        "carp",
+        "crab",
+        "seahorse"
+      ],
+      "pics": {
+        "shark": "img/sci2-u6-shark.jpg",
+        "carp": "img/sci2-u6-carp.jpg",
+        "crab": "img/sci2-u6-crab.jpg",
+        "seahorse": "img/sci2-u6-seahorse.jpg"
+      }
+    },
+    {
+      "type": "mc",
+      "q": "Which one is the seahorse?",
+      "a": "seahorse",
+      "w": [
+        "eel",
+        "carp",
+        "crab"
+      ],
+      "pics": {
+        "seahorse": "img/sci2-u6-seahorse.jpg",
+        "eel": "img/sci2-u6-eel.jpg",
+        "carp": "img/sci2-u6-carp.jpg",
+        "crab": "img/sci2-u6-crab.jpg"
+      }
+    },
+    {
+      "type": "mc",
+      "q": "Where does the carp live?",
+      "a": "pond",
+      "w": [
+        "river",
+        "lake",
+        "sea"
+      ],
+      "img": "img/sci2-u6-carp.jpg",
+      "explain": "The carp lives in the pond."
+    },
+    {
+      "type": "mc",
+      "q": "Where does the eel live?",
+      "a": "river",
+      "w": [
+        "pond",
+        "lake",
+        "sea"
+      ],
+      "img": "img/sci2-u6-eel.jpg",
+      "explain": "The eel lives in the river."
+    },
+    {
+      "type": "mc",
+      "q": "Where does the swan live?",
+      "a": "lake",
+      "w": [
+        "pond",
+        "river",
+        "sea"
+      ],
+      "img": "img/sci2-u6-swan.jpg",
+      "explain": "The swan lives in the lake."
+    },
+    {
+      "type": "mc",
+      "q": "Where does the crab live?",
+      "a": "sea",
+      "w": [
+        "pond",
+        "river",
+        "lake"
+      ],
+      "img": "img/sci2-u6-crab.jpg",
+      "explain": "The crab lives in the sea."
+    },
+    {
+      "type": "mc",
+      "q": "Where does the shark live?",
+      "a": "sea",
+      "w": [
+        "pond",
+        "river",
+        "lake"
+      ],
+      "img": "img/sci2-u6-shark.jpg",
+      "explain": "The shark lives in the sea."
+    },
+    {
+      "type": "mc",
+      "q": "Where does the seahorse live?",
+      "a": "sea",
+      "w": [
+        "pond",
+        "river",
+        "lake"
+      ],
+      "img": "img/sci2-u6-seahorse.jpg",
+      "explain": "The seahorse lives in the sea."
+    },
+    {
+      "type": "fill",
+      "q": "The carp lives in the ___.",
+      "a": "pond",
+      "w": [
+        "river",
+        "lake",
+        "sea"
+      ],
+      "img": "img/sci2-u6-scene-carp-pond.jpg"
+    },
+    {
+      "type": "fill",
+      "q": "The eel lives in the ___.",
+      "a": "river",
+      "w": [
+        "pond",
+        "lake",
+        "sea"
+      ],
+      "img": "img/sci2-u6-scene-eel-river.jpg"
+    },
+    {
+      "type": "fill",
+      "q": "The swan lives in the ___.",
+      "a": "lake",
+      "w": [
+        "pond",
+        "river",
+        "sea"
+      ],
+      "img": "img/sci2-u6-scene-swan-lake.jpg"
+    },
+    {
+      "type": "fill",
+      "q": "The crab lives in the ___.",
+      "a": "sea",
+      "w": [
+        "pond",
+        "river",
+        "lake"
+      ],
+      "img": "img/sci2-u6-scene-crab-sea.jpg"
+    },
+    {
+      "type": "fill",
+      "q": "The shark lives in the ___.",
+      "a": "sea",
+      "w": [
+        "pond",
+        "river",
+        "lake"
+      ],
+      "img": "img/sci2-u6-scene-shark-sea.jpg"
+    },
+    {
+      "type": "fill",
+      "q": "The seahorse lives in the ___.",
+      "a": "sea",
+      "w": [
+        "pond",
+        "river",
+        "lake"
+      ],
+      "img": "img/sci2-u6-scene-seahorse-sea.jpg"
+    },
+    {
+      "type": "tf",
+      "q": "The swan lives in the lake.",
+      "a": true,
+      "img": "img/sci2-u6-scene-swan-lake.jpg",
+      "explain": "The swan lives in the lake."
+    },
+    {
+      "type": "tf",
+      "q": "The crab lives in the river.",
+      "a": false,
+      "img": "img/sci2-u6-scene-crab-sea.jpg",
+      "explain": "The crab lives in the sea."
+    },
+    {
+      "type": "tf",
+      "q": "The eel lives in the pond.",
+      "a": false,
+      "img": "img/sci2-u6-scene-carp-pond.jpg",
+      "explain": "The carp lives in the pond."
+    },
+    {
+      "type": "tf",
+      "q": "The shark lives in the sea.",
+      "a": true,
+      "img": "img/sci2-u6-scene-shark-sea.jpg",
+      "explain": "The shark lives in the sea."
+    },
+    {
+      "type": "tf",
+      "q": "The eel lives in the river.",
+      "a": true,
+      "img": "img/sci2-u6-scene-eel-river.jpg",
+      "explain": "The eel lives in the river."
+    },
+    {
+      "type": "tf",
+      "q": "The seahorse lives in the pond.",
+      "a": false,
+      "img": "img/sci2-u6-scene-seahorse-sea.jpg",
+      "explain": "The seahorse lives in the sea."
+    },
+    {
+      "type": "tf",
+      "q": "This is a crab.",
+      "a": false,
+      "img": "img/sci2-u6-shark.jpg",
+      "explain": "This is a shark."
+    },
+    {
+      "type": "tf",
+      "q": "This is a seahorse.",
+      "a": true,
+      "img": "img/sci2-u6-seahorse.jpg"
+    },
+    {
+      "type": "mc",
+      "q": "Which animal lives in the pond?",
+      "a": "carp",
+      "w": [
+        "shark",
+        "seahorse",
+        "crab"
+      ],
+      "pics": {
+        "carp": "img/sci2-u6-carp.jpg",
+        "shark": "img/sci2-u6-shark.jpg",
+        "seahorse": "img/sci2-u6-seahorse.jpg",
+        "crab": "img/sci2-u6-crab.jpg"
+      },
+      "explain": "The carp lives in the pond."
+    },
+    {
+      "type": "mc",
+      "q": "Which animal lives in the river?",
+      "a": "eel",
+      "w": [
+        "seahorse",
+        "shark",
+        "crab"
+      ],
+      "pics": {
+        "eel": "img/sci2-u6-eel.jpg",
+        "seahorse": "img/sci2-u6-seahorse.jpg",
+        "shark": "img/sci2-u6-shark.jpg",
+        "crab": "img/sci2-u6-crab.jpg"
+      },
+      "explain": "The eel lives in the river."
+    },
+    {
+      "type": "mc",
+      "q": "Which animal lives in the lake?",
+      "a": "swan",
+      "w": [
+        "seahorse",
+        "crab",
+        "shark"
+      ],
+      "pics": {
+        "swan": "img/sci2-u6-swan.jpg",
+        "seahorse": "img/sci2-u6-seahorse.jpg",
+        "crab": "img/sci2-u6-crab.jpg",
+        "shark": "img/sci2-u6-shark.jpg"
+      },
+      "explain": "The swan lives in the lake."
+    },
+    {
+      "type": "mc",
+      "q": "Which animal lives in the sea?",
+      "a": "crab",
+      "w": [
+        "carp",
+        "swan",
+        "eel"
+      ],
+      "pics": {
+        "crab": "img/sci2-u6-crab.jpg",
+        "carp": "img/sci2-u6-carp.jpg",
+        "swan": "img/sci2-u6-swan.jpg",
+        "eel": "img/sci2-u6-eel.jpg"
+      },
+      "explain": "The crab lives in the sea."
+    },
+    {
+      "type": "mc",
+      "q": "Which animal lives in the sea?",
+      "a": "shark",
+      "w": [
+        "eel",
+        "swan",
+        "carp"
+      ],
+      "pics": {
+        "shark": "img/sci2-u6-shark.jpg",
+        "eel": "img/sci2-u6-eel.jpg",
+        "swan": "img/sci2-u6-swan.jpg",
+        "carp": "img/sci2-u6-carp.jpg"
+      },
+      "explain": "The shark lives in the sea."
+    },
+    {
+      "type": "mc",
+      "q": "Which animal lives in the sea?",
+      "a": "seahorse",
+      "w": [
+        "eel",
+        "carp",
+        "swan"
+      ],
+      "pics": {
+        "seahorse": "img/sci2-u6-seahorse.jpg",
+        "eel": "img/sci2-u6-eel.jpg",
+        "carp": "img/sci2-u6-carp.jpg",
+        "swan": "img/sci2-u6-swan.jpg"
+      },
+      "explain": "The seahorse lives in the sea."
+    },
+    {
+      "type": "mc",
+      "q": "Which animal does NOT live in the sea?",
+      "a": "carp",
+      "w": [
+        "crab",
+        "shark",
+        "seahorse"
+      ],
+      "pics": {
+        "carp": "img/sci2-u6-carp.jpg",
+        "crab": "img/sci2-u6-crab.jpg",
+        "shark": "img/sci2-u6-shark.jpg",
+        "seahorse": "img/sci2-u6-seahorse.jpg"
+      },
+      "explain": "The crab, the shark and the seahorse live in the sea. The carp lives in the pond."
+    },
+    {
+      "type": "mc",
+      "q": "Which animal does NOT live in the sea?",
+      "a": "eel",
+      "w": [
+        "crab",
+        "shark",
+        "seahorse"
+      ],
+      "pics": {
+        "eel": "img/sci2-u6-eel.jpg",
+        "crab": "img/sci2-u6-crab.jpg",
+        "shark": "img/sci2-u6-shark.jpg",
+        "seahorse": "img/sci2-u6-seahorse.jpg"
+      },
+      "explain": "The crab, the shark and the seahorse live in the sea. The eel lives in the river."
+    },
+    {
+      "type": "mc",
+      "q": "Which animal does NOT live in the sea?",
+      "a": "swan",
+      "w": [
+        "crab",
+        "shark",
+        "seahorse"
+      ],
+      "pics": {
+        "swan": "img/sci2-u6-swan.jpg",
+        "crab": "img/sci2-u6-crab.jpg",
+        "shark": "img/sci2-u6-shark.jpg",
+        "seahorse": "img/sci2-u6-seahorse.jpg"
+      },
+      "explain": "The crab, the shark and the seahorse live in the sea. The swan lives in the lake."
+    },
+    {
+      "type": "match",
+      "q": "Match the animal and where it lives.",
+      "pairs": [
+        [
+          "carp",
+          "pond"
+        ],
+        [
+          "eel",
+          "river"
+        ],
+        [
+          "swan",
+          "lake"
+        ],
+        [
+          "shark",
+          "sea"
+        ]
+      ],
+      "img": "img/sci2-u6-scene-carp-pond.jpg"
+    },
+    {
+      "type": "match",
+      "q": "Match the animal and where it lives.",
+      "pairs": [
+        [
+          "swan",
+          "lake"
+        ],
+        [
+          "crab",
+          "sea"
+        ],
+        [
+          "eel",
+          "river"
+        ],
+        [
+          "carp",
+          "pond"
+        ]
+      ],
+      "img": "img/sci2-u6-scene-swan-lake.jpg"
+    },
+    {
+      "type": "match",
+      "q": "Match the word and the meaning.",
+      "pairs": [
+        [
+          "carp",
+          "cá chép"
+        ],
+        [
+          "eel",
+          "con lươn"
+        ],
+        [
+          "swan",
+          "thiên nga"
+        ],
+        [
+          "crab",
+          "con cua"
+        ],
+        [
+          "shark",
+          "cá mập"
+        ],
+        [
+          "seahorse",
+          "cá ngựa"
+        ]
+      ],
+      "img": "img/sci2-u6-seahorse.jpg"
+    },
+    {
+      "type": "match",
+      "q": "Match the place and the meaning.",
+      "pairs": [
+        [
+          "pond",
+          "cái ao"
+        ],
+        [
+          "river",
+          "dòng sông"
+        ],
+        [
+          "lake",
+          "cái hồ"
+        ],
+        [
+          "sea",
+          "biển"
+        ]
+      ],
+      "img": "img/sci2-u6-scene-eel-river.jpg"
+    }
+  ]
+}
