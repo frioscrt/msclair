@@ -595,6 +595,114 @@
    "explain": "I wash clothes with washing powder."
   },
   {
+   "type": "mc",
+   "q": "I have a shower. Choose the correct thing.",
+   "a": "soap",
+   "w": [
+    "shampoo",
+    "washing powder"
+   ],
+   "img": "img/sci1-u6-choose-shower-1.jpg",
+   "explain": "I have a shower with soap."
+  },
+  {
+   "type": "mc",
+   "q": "I have a shower. Choose the correct thing.",
+   "a": "soap",
+   "w": [
+    "shampoo",
+    "washing powder"
+   ],
+   "img": "img/sci1-u6-choose-shower-2.jpg",
+   "explain": "I have a shower with soap."
+  },
+  {
+   "type": "tf",
+   "q": "I have a shower. I need soap.",
+   "a": true,
+   "img": "img/sci1-u6-choose-shower-1.jpg",
+   "explain": "I have a shower with soap."
+  },
+  {
+   "type": "tf",
+   "q": "I have a shower. I need washing powder.",
+   "a": false,
+   "img": "img/sci1-u6-choose-shower-2.jpg",
+   "explain": "No. I have a shower with soap."
+  },
+  {
+   "type": "mc",
+   "q": "I wash my hair. Choose the correct thing.",
+   "a": "shampoo",
+   "w": [
+    "soap",
+    "washing powder"
+   ],
+   "img": "img/sci1-u6-choose-hair-1.jpg",
+   "explain": "I wash my hair with shampoo."
+  },
+  {
+   "type": "mc",
+   "q": "I wash my hair. Choose the correct thing.",
+   "a": "shampoo",
+   "w": [
+    "soap",
+    "washing powder"
+   ],
+   "img": "img/sci1-u6-choose-hair-2.jpg",
+   "explain": "I wash my hair with shampoo."
+  },
+  {
+   "type": "tf",
+   "q": "I wash my hair. I need shampoo.",
+   "a": true,
+   "img": "img/sci1-u6-choose-hair-1.jpg",
+   "explain": "I wash my hair with shampoo."
+  },
+  {
+   "type": "tf",
+   "q": "I wash my hair. I need washing powder.",
+   "a": false,
+   "img": "img/sci1-u6-choose-hair-2.jpg",
+   "explain": "No. I wash my hair with shampoo."
+  },
+  {
+   "type": "mc",
+   "q": "I wash clothes. Choose the correct thing.",
+   "a": "washing powder",
+   "w": [
+    "soap",
+    "shampoo"
+   ],
+   "img": "img/sci1-u6-choose-clothes-1.jpg",
+   "explain": "I wash clothes with washing powder."
+  },
+  {
+   "type": "mc",
+   "q": "I wash clothes. Choose the correct thing.",
+   "a": "washing powder",
+   "w": [
+    "soap",
+    "shampoo"
+   ],
+   "img": "img/sci1-u6-choose-clothes-2.jpg",
+   "explain": "I wash clothes with washing powder."
+  },
+  {
+   "type": "tf",
+   "q": "I wash clothes. I need washing powder.",
+   "a": true,
+   "img": "img/sci1-u6-choose-clothes-1.jpg",
+   "explain": "I wash clothes with washing powder."
+  },
+  {
+   "type": "tf",
+   "q": "I wash clothes. I need shampoo.",
+   "a": false,
+   "img": "img/sci1-u6-choose-clothes-2.jpg",
+   "explain": "No. I wash clothes with washing powder."
+  },
+  {
    "type": "match",
    "q": "Match the picture and the word.",
    "img": "img/sci1-u6-scene-hair.jpg",
