@@ -1,6 +1,16 @@
 {
   "sets": [
     {
+      "id": "sci1-u6-keeping-my-body-clean",
+      "title": "Unit 6 · Keeping my body clean",
+      "subject": "Science",
+      "grade": "1",
+      "book": "E-project Science",
+      "status": "approved",
+      "n": 58,
+      "updated": "2026-12-02T03:00:00Z"
+    },
+    {
       "id": "sci2-u6-animals-in-water",
       "title": "Unit 6 · Animals in water",
       "subject": "Science",
