@@ -134,9 +134,10 @@
   // Kiểu dáng cho đáp án có hình, gắn một lần cho mọi game
   try {
     const st = document.createElement("style");
-    st.textContent = ".kho-opt{display:flex;align-items:center;justify-content:space-between;gap:.6em;width:100%}"
-      + ".kho-opt-t{min-width:0;overflow-wrap:anywhere}"
-      + ".kho-opt-pic{flex-shrink:0;height:clamp(64px,13vh,140px);width:auto;aspect-ratio:1;object-fit:contain;background:#fff;border-radius:10px;padding:3px}"
+    // Hình nằm trên, chữ nằm dưới chiếm trọn bề ngang ô: chữ chỉ xuống dòng giữa hai từ, không cắt giữa từ
+    st.textContent = ".kho-opt{display:flex;flex-direction:column-reverse;align-items:center;justify-content:center;gap:.3em;width:100%;text-align:center}"
+      + ".kho-opt-t{min-width:0;max-width:100%;overflow-wrap:break-word;word-break:normal;hyphens:manual}"
+      + ".kho-opt-pic{flex-shrink:0;height:clamp(56px,12vh,130px);width:auto;max-width:100%;aspect-ratio:1;object-fit:contain;background:#fff;border-radius:10px;padding:3px}"
       + ".opt .ot:has(.kho-opt){flex:1}";
     (document.head || document.documentElement).appendChild(st);
   } catch (e) {}
