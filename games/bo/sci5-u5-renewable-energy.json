@@ -1,0 +1,673 @@
+{
+ "id": "sci5-u5-renewable-energy",
+ "title": "Unit 5 · Renewable energy",
+ "subject": "Science",
+ "grade": "5",
+ "book": "E-project Science",
+ "lang": "en",
+ "status": "pending",
+ "source": "E-project Science lớp 5, Unit 5 Renewable Energy (ảnh slide Clair gửi 02/12: slide 4–13, 15, 18, 19, 21, 23–26). Bản dễ cho tiểu học: câu ngắn, nhiều hình, từ vựng bỏ 1–2 chữ cái. Hình vẽ SVG (ảnh slide không lưu lại được).",
+ "updated": "2026-12-02T10:00:00Z",
+ "questions": [
+  {
+   "type": "mc",
+   "q": "What is this?",
+   "a": "solar panel",
+   "w": [
+    "wind turbine",
+    "hydropower dam"
+   ],
+   "img": "img/sci5-u5-solar-panel.svg",
+   "pics": {
+    "solar panel": "img/sci5-u5-solar-panel.svg",
+    "wind turbine": "img/sci5-u5-wind-turbine.svg",
+    "hydropower dam": "img/sci5-u5-dam.svg"
+   },
+   "explain": "This is a solar panel."
+  },
+  {
+   "type": "mc",
+   "q": "What is this?",
+   "a": "wind turbine",
+   "w": [
+    "solar panel",
+    "hydropower dam"
+   ],
+   "img": "img/sci5-u5-wind-turbine.svg",
+   "pics": {
+    "wind turbine": "img/sci5-u5-wind-turbine.svg",
+    "solar panel": "img/sci5-u5-solar-panel.svg",
+    "hydropower dam": "img/sci5-u5-dam.svg"
+   },
+   "explain": "This is a wind turbine."
+  },
+  {
+   "type": "mc",
+   "q": "What is this?",
+   "a": "hydropower dam",
+   "w": [
+    "solar panel",
+    "wind turbine"
+   ],
+   "img": "img/sci5-u5-dam.svg",
+   "pics": {
+    "hydropower dam": "img/sci5-u5-dam.svg",
+    "solar panel": "img/sci5-u5-solar-panel.svg",
+    "wind turbine": "img/sci5-u5-wind-turbine.svg"
+   },
+   "explain": "This is a hydropower dam."
+  },
+  {
+   "type": "mc",
+   "q": "Where does solar energy come from?",
+   "a": "the sun",
+   "w": [
+    "the wind",
+    "flowing water"
+   ],
+   "img": "img/sci5-u5-solar-panel.svg",
+   "pics": {
+    "the sun": "img/sci5-u5-sun.svg",
+    "the wind": "img/sci5-u5-wind.svg",
+    "flowing water": "img/sci5-u5-water.svg"
+   },
+   "explain": "Solar energy comes from the sun."
+  },
+  {
+   "type": "mc",
+   "q": "Where does wind energy come from?",
+   "a": "the wind",
+   "w": [
+    "the sun",
+    "flowing water"
+   ],
+   "img": "img/sci5-u5-wind-turbine.svg",
+   "pics": {
+    "the wind": "img/sci5-u5-wind.svg",
+    "the sun": "img/sci5-u5-sun.svg",
+    "flowing water": "img/sci5-u5-water.svg"
+   },
+   "explain": "Wind energy comes from the wind."
+  },
+  {
+   "type": "mc",
+   "q": "Where does hydropower come from?",
+   "a": "flowing water",
+   "w": [
+    "the sun",
+    "the wind"
+   ],
+   "img": "img/sci5-u5-dam.svg",
+   "pics": {
+    "flowing water": "img/sci5-u5-water.svg",
+    "the sun": "img/sci5-u5-sun.svg",
+    "the wind": "img/sci5-u5-wind.svg"
+   },
+   "explain": "Hydropower comes from flowing water."
+  },
+  {
+   "type": "mc",
+   "q": "Solar energy comes from ___.",
+   "a": "the sun",
+   "w": [
+    "the wind",
+    "flowing water"
+   ],
+   "pics": {
+    "the sun": "img/sci5-u5-sun.svg",
+    "the wind": "img/sci5-u5-wind.svg",
+    "flowing water": "img/sci5-u5-water.svg"
+   },
+   "explain": "Solar energy comes from the sun."
+  },
+  {
+   "type": "mc",
+   "q": "Wind energy comes from ___.",
+   "a": "the wind",
+   "w": [
+    "the sun",
+    "flowing water"
+   ],
+   "pics": {
+    "the wind": "img/sci5-u5-wind.svg",
+    "the sun": "img/sci5-u5-sun.svg",
+    "flowing water": "img/sci5-u5-water.svg"
+   },
+   "explain": "Wind energy comes from the wind."
+  },
+  {
+   "type": "mc",
+   "q": "Hydropower comes from ___.",
+   "a": "flowing water",
+   "w": [
+    "the sun",
+    "the wind"
+   ],
+   "pics": {
+    "flowing water": "img/sci5-u5-water.svg",
+    "the sun": "img/sci5-u5-sun.svg",
+    "the wind": "img/sci5-u5-wind.svg"
+   },
+   "explain": "Hydropower comes from flowing water."
+  },
+  {
+   "type": "mc",
+   "q": "Look at the picture. What energy do we get from it?",
+   "a": "solar energy",
+   "w": [
+    "wind energy",
+    "hydropower"
+   ],
+   "img": "img/sci5-u5-sun.svg",
+   "pics": {
+    "solar energy": "img/sci5-u5-solar-panel.svg",
+    "wind energy": "img/sci5-u5-wind-turbine.svg",
+    "hydropower": "img/sci5-u5-dam.svg"
+   },
+   "explain": "We get solar energy from it."
+  },
+  {
+   "type": "mc",
+   "q": "Look at the picture. What energy do we get from it?",
+   "a": "wind energy",
+   "w": [
+    "solar energy",
+    "hydropower"
+   ],
+   "img": "img/sci5-u5-wind.svg",
+   "pics": {
+    "wind energy": "img/sci5-u5-wind-turbine.svg",
+    "solar energy": "img/sci5-u5-solar-panel.svg",
+    "hydropower": "img/sci5-u5-dam.svg"
+   },
+   "explain": "We get wind energy from it."
+  },
+  {
+   "type": "mc",
+   "q": "Look at the picture. What energy do we get from it?",
+   "a": "hydropower",
+   "w": [
+    "solar energy",
+    "wind energy"
+   ],
+   "img": "img/sci5-u5-water.svg",
+   "pics": {
+    "hydropower": "img/sci5-u5-dam.svg",
+    "solar energy": "img/sci5-u5-solar-panel.svg",
+    "wind energy": "img/sci5-u5-wind-turbine.svg"
+   },
+   "explain": "We get hydropower from it."
+  },
+  {
+   "type": "mc",
+   "q": "We get solar energy from ___.",
+   "a": "solar panels",
+   "w": [
+    "wind turbines",
+    "a hydropower dam"
+   ],
+   "pics": {
+    "solar panels": "img/sci5-u5-solar-panel.svg",
+    "wind turbines": "img/sci5-u5-wind-turbine.svg",
+    "a hydropower dam": "img/sci5-u5-dam.svg"
+   },
+   "explain": "We get solar energy from solar panels."
+  },
+  {
+   "type": "mc",
+   "q": "We get wind energy from ___.",
+   "a": "wind turbines",
+   "w": [
+    "solar panels",
+    "a hydropower dam"
+   ],
+   "pics": {
+    "wind turbines": "img/sci5-u5-wind-turbine.svg",
+    "solar panels": "img/sci5-u5-solar-panel.svg",
+    "a hydropower dam": "img/sci5-u5-dam.svg"
+   },
+   "explain": "We get wind energy from wind turbines."
+  },
+  {
+   "type": "mc",
+   "q": "We get hydropower from ___.",
+   "a": "a hydropower dam",
+   "w": [
+    "solar panels",
+    "wind turbines"
+   ],
+   "pics": {
+    "a hydropower dam": "img/sci5-u5-dam.svg",
+    "solar panels": "img/sci5-u5-solar-panel.svg",
+    "wind turbines": "img/sci5-u5-wind-turbine.svg"
+   },
+   "explain": "We get hydropower from a hydropower dam."
+  },
+  {
+   "type": "mc",
+   "q": "Which one is a renewable energy?",
+   "a": "solar energy",
+   "w": [
+    "coal",
+    "oil",
+    "gas"
+   ],
+   "pics": {
+    "solar energy": "img/sci5-u5-solar-panel.svg",
+    "coal": "img/sci5-u5-coal.svg",
+    "oil": "img/sci5-u5-oil.svg",
+    "gas": "img/sci5-u5-gas.svg"
+   },
+   "explain": "Solar energy is a renewable energy."
+  },
+  {
+   "type": "mc",
+   "q": "Which one is a renewable energy?",
+   "a": "wind energy",
+   "w": [
+    "oil",
+    "gas",
+    "nuclear energy"
+   ],
+   "pics": {
+    "wind energy": "img/sci5-u5-wind-turbine.svg",
+    "oil": "img/sci5-u5-oil.svg",
+    "gas": "img/sci5-u5-gas.svg",
+    "nuclear energy": "img/sci5-u5-nuclear.svg"
+   },
+   "explain": "Wind energy is a renewable energy."
+  },
+  {
+   "type": "mc",
+   "q": "Which one is a renewable energy?",
+   "a": "hydropower",
+   "w": [
+    "gas",
+    "nuclear energy",
+    "coal"
+   ],
+   "pics": {
+    "hydropower": "img/sci5-u5-dam.svg",
+    "gas": "img/sci5-u5-gas.svg",
+    "nuclear energy": "img/sci5-u5-nuclear.svg",
+    "coal": "img/sci5-u5-coal.svg"
+   },
+   "explain": "Hydropower is a renewable energy."
+  },
+  {
+   "type": "mc",
+   "q": "Which one is NOT a renewable energy?",
+   "a": "coal",
+   "w": [
+    "solar energy",
+    "wind energy",
+    "hydropower"
+   ],
+   "pics": {
+    "coal": "img/sci5-u5-coal.svg",
+    "solar energy": "img/sci5-u5-solar-panel.svg",
+    "wind energy": "img/sci5-u5-wind-turbine.svg",
+    "hydropower": "img/sci5-u5-dam.svg"
+   },
+   "explain": "Coal is not a renewable energy."
+  },
+  {
+   "type": "mc",
+   "q": "Which one is NOT a renewable energy?",
+   "a": "oil",
+   "w": [
+    "solar energy",
+    "wind energy",
+    "hydropower"
+   ],
+   "pics": {
+    "oil": "img/sci5-u5-oil.svg",
+    "solar energy": "img/sci5-u5-solar-panel.svg",
+    "wind energy": "img/sci5-u5-wind-turbine.svg",
+    "hydropower": "img/sci5-u5-dam.svg"
+   },
+   "explain": "Oil is not a renewable energy."
+  },
+  {
+   "type": "mc",
+   "q": "Solar energy makes ___ for houses.",
+   "a": "electricity",
+   "w": [
+    "coal",
+    "gas"
+   ],
+   "img": "img/sci5-u5-house-panels.svg",
+   "pics": {
+    "electricity": "img/sci5-u5-electricity.svg",
+    "coal": "img/sci5-u5-coal.svg",
+    "gas": "img/sci5-u5-gas.svg"
+   },
+   "explain": "Solar energy makes electricity for houses."
+  },
+  {
+   "type": "tf",
+   "q": "Solar energy can make electricity for houses.",
+   "a": true,
+   "img": "img/sci5-u5-house-panels.svg",
+   "explain": "Solar energy makes electricity for houses, factories and street lights."
+  },
+  {
+   "type": "tf",
+   "q": "Solar energy can make electricity for factories.",
+   "a": true,
+   "img": "img/sci5-u5-factory.svg",
+   "explain": "Solar energy makes electricity for houses, factories and street lights."
+  },
+  {
+   "type": "tf",
+   "q": "Solar energy can make electricity for street lights.",
+   "a": true,
+   "img": "img/sci5-u5-street-light.svg",
+   "explain": "Solar energy makes electricity for houses, factories and street lights."
+  },
+  {
+   "type": "mc",
+   "q": "In Ninh Thuan and Bac Lieu, we can see many ___.",
+   "a": "wind turbines",
+   "w": [
+    "solar panels",
+    "a hydropower dam"
+   ],
+   "pics": {
+    "wind turbines": "img/sci5-u5-wind-turbine.svg",
+    "solar panels": "img/sci5-u5-solar-panel.svg",
+    "a hydropower dam": "img/sci5-u5-dam.svg"
+   },
+   "explain": "There are many wind turbines in Ninh Thuan and Bac Lieu."
+  },
+  {
+   "type": "mc",
+   "q": "Hoa Binh has a big ___.",
+   "a": "hydropower dam",
+   "w": [
+    "wind turbine",
+    "solar panel"
+   ],
+   "pics": {
+    "hydropower dam": "img/sci5-u5-dam.svg",
+    "wind turbine": "img/sci5-u5-wind-turbine.svg",
+    "solar panel": "img/sci5-u5-solar-panel.svg"
+   },
+   "explain": "Hoa Binh hydropower dam is very big."
+  },
+  {
+   "type": "mc",
+   "q": "Lai Chau hydropower dam makes electricity from ___.",
+   "a": "flowing water",
+   "w": [
+    "the sun",
+    "the wind"
+   ],
+   "img": "img/sci5-u5-dam.svg",
+   "pics": {
+    "flowing water": "img/sci5-u5-water.svg",
+    "the sun": "img/sci5-u5-sun.svg",
+    "the wind": "img/sci5-u5-wind.svg"
+   },
+   "explain": "Hydropower comes from flowing water."
+  },
+  {
+   "type": "tf",
+   "q": "There are wind turbines in Bac Lieu.",
+   "a": true,
+   "img": "img/sci5-u5-wind-turbine.svg"
+  },
+  {
+   "type": "mc",
+   "q": "Why do we use renewable energy?",
+   "a": "because it is good for the environment",
+   "w": [
+    "because it makes a lot of smoke",
+    "because it makes the air dirty"
+   ],
+   "pics": {
+    "because it is good for the environment": "img/sci5-u5-earth.svg",
+    "because it makes a lot of smoke": "img/sci5-u5-smoke.svg",
+    "because it makes the air dirty": "img/sci5-u5-smoke.svg"
+   },
+   "explain": "Renewable energy is good for the environment."
+  },
+  {
+   "type": "tf",
+   "q": "Renewable energy is good for the environment.",
+   "a": true,
+   "img": "img/sci5-u5-earth.svg"
+  },
+  {
+   "type": "tf",
+   "q": "Solar energy comes from the sun.",
+   "a": true,
+   "img": "img/sci5-u5-sun.svg"
+  },
+  {
+   "type": "tf",
+   "q": "Wind energy comes from the sun.",
+   "a": false,
+   "img": "img/sci5-u5-wind.svg",
+   "explain": "Wind energy comes from the wind."
+  },
+  {
+   "type": "tf",
+   "q": "Hydropower comes from flowing water.",
+   "a": true,
+   "img": "img/sci5-u5-water.svg"
+  },
+  {
+   "type": "tf",
+   "q": "Coal is a renewable energy.",
+   "a": false,
+   "img": "img/sci5-u5-coal.svg",
+   "explain": "Coal is not a renewable energy."
+  },
+  {
+   "type": "tf",
+   "q": "This is a wind turbine.",
+   "a": false,
+   "img": "img/sci5-u5-solar-panel.svg",
+   "explain": "This is a solar panel."
+  },
+  {
+   "type": "tf",
+   "q": "This is a hydropower dam.",
+   "a": true,
+   "img": "img/sci5-u5-dam.svg"
+  },
+  {
+   "type": "fill",
+   "q": "s _ lar panel",
+   "a": "o",
+   "w": [
+    "a",
+    "e",
+    "u"
+   ],
+   "img": "img/sci5-u5-solar-panel.svg",
+   "explain": "solar panel"
+  },
+  {
+   "type": "fill",
+   "q": "w _ nd turbine",
+   "a": "i",
+   "w": [
+    "a",
+    "e",
+    "o"
+   ],
+   "img": "img/sci5-u5-wind-turbine.svg",
+   "explain": "wind turbine"
+  },
+  {
+   "type": "fill",
+   "q": "wind tur _ ine",
+   "a": "b",
+   "w": [
+    "d",
+    "p",
+    "g"
+   ],
+   "img": "img/sci5-u5-wind-turbine.svg",
+   "explain": "wind turbine"
+  },
+  {
+   "type": "fill",
+   "q": "hydropower d _ m",
+   "a": "a",
+   "w": [
+    "e",
+    "o",
+    "u"
+   ],
+   "img": "img/sci5-u5-dam.svg",
+   "explain": "hydropower dam"
+  },
+  {
+   "type": "fill",
+   "q": "hydro _ ower",
+   "a": "p",
+   "w": [
+    "b",
+    "d",
+    "q"
+   ],
+   "img": "img/sci5-u5-dam.svg",
+   "explain": "hydropower"
+  },
+  {
+   "type": "fill",
+   "q": "the s _ n",
+   "a": "u",
+   "w": [
+    "o",
+    "a",
+    "i"
+   ],
+   "img": "img/sci5-u5-sun.svg",
+   "explain": "the sun"
+  },
+  {
+   "type": "fill",
+   "q": "the w _ nd",
+   "a": "i",
+   "w": [
+    "e",
+    "a",
+    "o"
+   ],
+   "img": "img/sci5-u5-wind.svg",
+   "explain": "the wind"
+  },
+  {
+   "type": "fill",
+   "q": "fl _ wing water",
+   "a": "o",
+   "w": [
+    "a",
+    "e",
+    "u"
+   ],
+   "img": "img/sci5-u5-water.svg",
+   "explain": "flowing water"
+  },
+  {
+   "type": "fill",
+   "q": "sol _ _ energy",
+   "a": "ar",
+   "w": [
+    "er",
+    "or",
+    "ur"
+   ],
+   "img": "img/sci5-u5-solar-panel.svg",
+   "explain": "solar energy"
+  },
+  {
+   "type": "fill",
+   "q": "wind turb _ _ e",
+   "a": "in",
+   "w": [
+    "an",
+    "on",
+    "un"
+   ],
+   "img": "img/sci5-u5-wind-turbine.svg",
+   "explain": "wind turbine"
+  },
+  {
+   "type": "fill",
+   "q": "electri _ _ ty",
+   "a": "ci",
+   "w": [
+    "si",
+    "ce",
+    "sy"
+   ],
+   "img": "img/sci5-u5-electricity.svg",
+   "explain": "electricity"
+  },
+  {
+   "type": "fill",
+   "q": "f _ _ tory",
+   "a": "ac",
+   "w": [
+    "ak",
+    "ec",
+    "uc"
+   ],
+   "img": "img/sci5-u5-factory.svg",
+   "explain": "factory"
+  },
+  {
+   "type": "fill",
+   "q": "environ _ ent",
+   "a": "m",
+   "w": [
+    "n",
+    "w",
+    "r"
+   ],
+   "img": "img/sci5-u5-earth.svg",
+   "explain": "environment"
+  },
+  {
+   "type": "match",
+   "q": "Match the energy and where it comes from.",
+   "pairs": [
+    [
+     "solar energy",
+     "the sun"
+    ],
+    [
+     "wind energy",
+     "the wind"
+    ],
+    [
+     "hydropower",
+     "flowing water"
+    ]
+   ]
+  },
+  {
+   "type": "match",
+   "q": "Match the energy and the thing that makes it.",
+   "pairs": [
+    [
+     "solar energy",
+     "solar panels"
+    ],
+    [
+     "wind energy",
+     "wind turbines"
+    ],
+    [
+     "hydropower",
+     "hydropower dam"
+    ]
+   ]
+  }
+ ]
+}
