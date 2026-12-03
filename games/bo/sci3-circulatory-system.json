@@ -1,0 +1,617 @@
+{
+  "id": "sci3-circulatory-system",
+  "title": "The circulatory system",
+  "subject": "Science",
+  "grade": "3",
+  "book": "E-project Science",
+  "lang": "en",
+  "status": "approved",
+  "source": "E-project Science lớp 3, The Circulatory System (Part 1 sơ đồ, bài 3 điền từ và Part 2 nối, trang 26 và trang trước), ảnh Clair gửi 03/12/2026; hình bộ phận cắt từ trang 26",
+  "updated": "2026-12-03T01:00:00Z",
+  "questions": [
+    {
+      "type": "mc",
+      "q": "Which part pumps blood throughout the body?",
+      "a": "heart",
+      "w": [
+        "veins",
+        "arteries",
+        "capillaries"
+      ],
+      "pics": {
+        "heart": "img/sci3-heart.jpg",
+        "arteries": "img/sci3-artery.jpg",
+        "veins": "img/sci3-vein.jpg",
+        "capillaries": "img/sci3-capillaries.jpg"
+      }
+    },
+    {
+      "type": "mc",
+      "q": "Which part pumps blood?",
+      "a": "heart",
+      "w": [
+        "veins",
+        "arteries",
+        "capillaries"
+      ],
+      "pics": {
+        "heart": "img/sci3-heart.jpg",
+        "arteries": "img/sci3-artery.jpg",
+        "veins": "img/sci3-vein.jpg",
+        "capillaries": "img/sci3-capillaries.jpg"
+      }
+    },
+    {
+      "type": "mc",
+      "q": "Which part carries oxygen-rich blood away from the heart?",
+      "a": "arteries",
+      "w": [
+        "capillaries",
+        "heart",
+        "veins"
+      ],
+      "pics": {
+        "arteries": "img/sci3-artery.jpg",
+        "heart": "img/sci3-heart.jpg",
+        "veins": "img/sci3-vein.jpg",
+        "capillaries": "img/sci3-capillaries.jpg"
+      }
+    },
+    {
+      "type": "mc",
+      "q": "Which part carries oxygen-rich blood?",
+      "a": "arteries",
+      "w": [
+        "capillaries",
+        "veins",
+        "heart"
+      ],
+      "pics": {
+        "arteries": "img/sci3-artery.jpg",
+        "heart": "img/sci3-heart.jpg",
+        "veins": "img/sci3-vein.jpg",
+        "capillaries": "img/sci3-capillaries.jpg"
+      }
+    },
+    {
+      "type": "mc",
+      "q": "Which part returns oxygen-poor blood back to the heart?",
+      "a": "veins",
+      "w": [
+        "arteries",
+        "capillaries",
+        "heart"
+      ],
+      "pics": {
+        "veins": "img/sci3-vein.jpg",
+        "heart": "img/sci3-heart.jpg",
+        "arteries": "img/sci3-artery.jpg",
+        "capillaries": "img/sci3-capillaries.jpg"
+      }
+    },
+    {
+      "type": "mc",
+      "q": "Which part returns oxygen-poor blood?",
+      "a": "veins",
+      "w": [
+        "heart",
+        "arteries",
+        "capillaries"
+      ],
+      "pics": {
+        "veins": "img/sci3-vein.jpg",
+        "heart": "img/sci3-heart.jpg",
+        "arteries": "img/sci3-artery.jpg",
+        "capillaries": "img/sci3-capillaries.jpg"
+      }
+    },
+    {
+      "type": "mc",
+      "q": "Which ones are tiny vessels where gas exchange occurs?",
+      "a": "capillaries",
+      "w": [
+        "veins",
+        "arteries",
+        "heart"
+      ],
+      "pics": {
+        "capillaries": "img/sci3-capillaries.jpg",
+        "heart": "img/sci3-heart.jpg",
+        "arteries": "img/sci3-artery.jpg",
+        "veins": "img/sci3-vein.jpg"
+      }
+    },
+    {
+      "type": "mc",
+      "q": "Which part helps gas exchange?",
+      "a": "capillaries",
+      "w": [
+        "arteries",
+        "heart",
+        "veins"
+      ],
+      "pics": {
+        "capillaries": "img/sci3-capillaries.jpg",
+        "heart": "img/sci3-heart.jpg",
+        "arteries": "img/sci3-artery.jpg",
+        "veins": "img/sci3-vein.jpg"
+      }
+    },
+    {
+      "type": "mc",
+      "q": "Which vessels are very tiny?",
+      "a": "capillaries",
+      "w": [
+        "arteries",
+        "heart",
+        "veins"
+      ],
+      "pics": {
+        "capillaries": "img/sci3-capillaries.jpg",
+        "heart": "img/sci3-heart.jpg",
+        "arteries": "img/sci3-artery.jpg",
+        "veins": "img/sci3-vein.jpg"
+      }
+    },
+    {
+      "type": "mc",
+      "q": "Which vessels carry blood away from the heart?",
+      "a": "arteries",
+      "w": [
+        "veins",
+        "heart",
+        "capillaries"
+      ],
+      "pics": {
+        "arteries": "img/sci3-artery.jpg",
+        "heart": "img/sci3-heart.jpg",
+        "veins": "img/sci3-vein.jpg",
+        "capillaries": "img/sci3-capillaries.jpg"
+      }
+    },
+    {
+      "type": "mc",
+      "q": "Which vessels carry blood back to the heart?",
+      "a": "veins",
+      "w": [
+        "arteries",
+        "capillaries",
+        "heart"
+      ],
+      "pics": {
+        "veins": "img/sci3-vein.jpg",
+        "heart": "img/sci3-heart.jpg",
+        "arteries": "img/sci3-artery.jpg",
+        "capillaries": "img/sci3-capillaries.jpg"
+      }
+    },
+    {
+      "type": "mc",
+      "q": "Which part is in the middle of the circulatory system?",
+      "a": "heart",
+      "w": [
+        "capillaries",
+        "veins",
+        "arteries"
+      ],
+      "pics": {
+        "heart": "img/sci3-heart.jpg",
+        "arteries": "img/sci3-artery.jpg",
+        "veins": "img/sci3-vein.jpg",
+        "capillaries": "img/sci3-capillaries.jpg"
+      }
+    },
+    {
+      "type": "mc",
+      "q": "Look at the picture. What is it?",
+      "a": "heart",
+      "w": [
+        "arteries",
+        "capillaries",
+        "veins"
+      ],
+      "img": "img/sci3-heart.jpg"
+    },
+    {
+      "type": "mc",
+      "q": "What is this part called?",
+      "a": "heart",
+      "w": [
+        "veins",
+        "capillaries",
+        "arteries"
+      ],
+      "img": "img/sci3-heart.jpg"
+    },
+    {
+      "type": "mc",
+      "q": "Look at the picture. What is it?",
+      "a": "arteries",
+      "w": [
+        "capillaries",
+        "veins",
+        "heart"
+      ],
+      "img": "img/sci3-artery.jpg"
+    },
+    {
+      "type": "mc",
+      "q": "What is this part called?",
+      "a": "arteries",
+      "w": [
+        "veins",
+        "heart",
+        "capillaries"
+      ],
+      "img": "img/sci3-artery.jpg"
+    },
+    {
+      "type": "mc",
+      "q": "Look at the picture. What is it?",
+      "a": "veins",
+      "w": [
+        "arteries",
+        "heart",
+        "capillaries"
+      ],
+      "img": "img/sci3-vein.jpg"
+    },
+    {
+      "type": "mc",
+      "q": "What is this part called?",
+      "a": "veins",
+      "w": [
+        "arteries",
+        "heart",
+        "capillaries"
+      ],
+      "img": "img/sci3-vein.jpg"
+    },
+    {
+      "type": "mc",
+      "q": "Look at the picture. What is it?",
+      "a": "capillaries",
+      "w": [
+        "heart",
+        "veins",
+        "arteries"
+      ],
+      "img": "img/sci3-capillaries.jpg"
+    },
+    {
+      "type": "mc",
+      "q": "What is this part called?",
+      "a": "capillaries",
+      "w": [
+        "heart",
+        "veins",
+        "arteries"
+      ],
+      "img": "img/sci3-capillaries.jpg"
+    },
+    {
+      "type": "mc",
+      "q": "Look at the picture. What does this part do?",
+      "a": "pumps blood",
+      "w": [
+        "help gas exchange",
+        "carry oxygen-rich blood",
+        "return oxygen-poor blood"
+      ],
+      "img": "img/sci3-heart.jpg"
+    },
+    {
+      "type": "mc",
+      "q": "Look at the picture. What does this part do?",
+      "a": "carry oxygen-rich blood",
+      "w": [
+        "help gas exchange",
+        "return oxygen-poor blood",
+        "pumps blood"
+      ],
+      "img": "img/sci3-artery.jpg"
+    },
+    {
+      "type": "mc",
+      "q": "Look at the picture. What does this part do?",
+      "a": "return oxygen-poor blood",
+      "w": [
+        "help gas exchange",
+        "carry oxygen-rich blood",
+        "pumps blood"
+      ],
+      "img": "img/sci3-vein.jpg"
+    },
+    {
+      "type": "mc",
+      "q": "Look at the picture. What does this part do?",
+      "a": "help gas exchange",
+      "w": [
+        "return oxygen-poor blood",
+        "pumps blood",
+        "carry oxygen-rich blood"
+      ],
+      "img": "img/sci3-capillaries.jpg"
+    },
+    {
+      "type": "fill",
+      "q": "___ return oxygen-poor blood back to the heart.",
+      "a": "Veins",
+      "w": [
+        "Capillaries",
+        "Heart",
+        "Arteries"
+      ]
+    },
+    {
+      "type": "fill",
+      "q": "___ are tiny vessels where gas exchange occurs.",
+      "a": "Capillaries",
+      "w": [
+        "Veins",
+        "Heart",
+        "Arteries"
+      ]
+    },
+    {
+      "type": "fill",
+      "q": "___ carry oxygen-rich blood away from the heart.",
+      "a": "Arteries",
+      "w": [
+        "Capillaries",
+        "Veins",
+        "Heart"
+      ]
+    },
+    {
+      "type": "fill",
+      "q": "The ___ pumps blood throughout the body.",
+      "a": "heart",
+      "w": [
+        "capillaries",
+        "veins",
+        "arteries"
+      ]
+    },
+    {
+      "type": "fill",
+      "q": "Arteries carry oxygen-___ blood away from the heart.",
+      "a": "rich",
+      "w": [
+        "poor"
+      ]
+    },
+    {
+      "type": "fill",
+      "q": "Veins return oxygen-___ blood back to the heart.",
+      "a": "poor",
+      "w": [
+        "rich"
+      ]
+    },
+    {
+      "type": "fill",
+      "q": "Arteries carry oxygen-rich blood ___ from the heart.",
+      "a": "away",
+      "w": [
+        "into",
+        "back"
+      ]
+    },
+    {
+      "type": "fill",
+      "q": "Veins return oxygen-poor blood ___ to the heart.",
+      "a": "back",
+      "w": [
+        "away",
+        "out"
+      ]
+    },
+    {
+      "type": "fill",
+      "q": "Capillaries are ___ vessels.",
+      "a": "tiny",
+      "w": [
+        "long",
+        "big"
+      ]
+    },
+    {
+      "type": "fill",
+      "q": "Gas ___ occurs in the capillaries.",
+      "a": "exchange",
+      "w": [
+        "pump",
+        "food"
+      ]
+    },
+    {
+      "type": "fill",
+      "q": "The heart ___ blood throughout the body.",
+      "a": "pumps",
+      "w": [
+        "breathes",
+        "eats"
+      ]
+    },
+    {
+      "type": "fill",
+      "q": "The circulatory system transports ___ throughout the body.",
+      "a": "blood",
+      "w": [
+        "food",
+        "air"
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "The heart pumps blood throughout the body.",
+      "a": true
+    },
+    {
+      "type": "tf",
+      "q": "Veins carry oxygen-rich blood away from the heart.",
+      "a": false
+    },
+    {
+      "type": "tf",
+      "q": "Arteries carry oxygen-rich blood away from the heart.",
+      "a": true
+    },
+    {
+      "type": "tf",
+      "q": "Veins return oxygen-poor blood back to the heart.",
+      "a": true
+    },
+    {
+      "type": "tf",
+      "q": "Capillaries are very big vessels.",
+      "a": false
+    },
+    {
+      "type": "tf",
+      "q": "Gas exchange occurs in the capillaries.",
+      "a": true
+    },
+    {
+      "type": "tf",
+      "q": "Arteries return oxygen-poor blood back to the heart.",
+      "a": false
+    },
+    {
+      "type": "tf",
+      "q": "The circulatory system transports blood throughout the body.",
+      "a": true
+    },
+    {
+      "type": "tf",
+      "q": "Capillaries pump blood.",
+      "a": false
+    },
+    {
+      "type": "tf",
+      "q": "The heart is part of the circulatory system.",
+      "a": true
+    },
+    {
+      "type": "mc",
+      "q": "In the pictures, arteries are…",
+      "a": "red",
+      "w": [
+        "yellow",
+        "green",
+        "blue"
+      ]
+    },
+    {
+      "type": "mc",
+      "q": "In the pictures, veins are…",
+      "a": "blue",
+      "w": [
+        "red",
+        "green",
+        "yellow"
+      ]
+    },
+    {
+      "type": "mc",
+      "q": "What does the circulatory system transport?",
+      "a": "blood",
+      "w": [
+        "water",
+        "food",
+        "air"
+      ]
+    },
+    {
+      "type": "mc",
+      "q": "Blood in the arteries is…",
+      "a": "oxygen-rich",
+      "w": [
+        "oxygen-poor"
+      ]
+    },
+    {
+      "type": "mc",
+      "q": "Blood in the veins is…",
+      "a": "oxygen-poor",
+      "w": [
+        "oxygen-rich"
+      ]
+    },
+    {
+      "type": "mc",
+      "q": "Where does gas exchange occur?",
+      "a": "in the capillaries",
+      "w": [
+        "in the veins",
+        "in the arteries",
+        "in the heart"
+      ]
+    },
+    {
+      "type": "mc",
+      "q": "Where do veins take blood?",
+      "a": "back to the heart",
+      "w": [
+        "to the capillaries only",
+        "out of the body",
+        "away from the heart"
+      ]
+    },
+    {
+      "type": "mc",
+      "q": "Where do arteries take blood?",
+      "a": "away from the heart",
+      "w": [
+        "into the veins only",
+        "out of the body",
+        "back to the heart"
+      ]
+    },
+    {
+      "type": "match",
+      "q": "Match the part of the circulatory system to its function.",
+      "pairs": [
+        [
+          "Capillaries",
+          "Facilitate gas exchange"
+        ],
+        [
+          "Veins",
+          "Return oxygen-poor blood"
+        ],
+        [
+          "Arteries",
+          "Carry oxygen-rich blood"
+        ],
+        [
+          "Heart",
+          "Pumps blood"
+        ]
+      ]
+    },
+    {
+      "type": "match",
+      "q": "Match the part to what it is.",
+      "pairs": [
+        [
+          "Heart",
+          "pumps blood throughout the body"
+        ],
+        [
+          "Arteries",
+          "carry blood away from the heart"
+        ],
+        [
+          "Veins",
+          "return blood back to the heart"
+        ],
+        [
+          "Capillaries",
+          "tiny vessels"
+        ]
+      ]
+    }
+  ]
+}
