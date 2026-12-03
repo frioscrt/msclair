@@ -393,6 +393,7 @@ button.box:hover { transform: translateY(-4px) rotate(-2deg); }
     <section class="settings">
       <div class="field"><span class="label">Teams</span><div class="seg" id="segTeams"></div></div>
       <div class="field" id="teamNamesField"><span class="label">Team names</span><div class="team-names" id="teamNames"></div></div>
+      <div class="field"><span class="label">Pick a student</span><div id="pkField"></div></div>
       <div class="field"><span class="label">Boxes</span><div class="seg" id="segBoxes"></div></div>
       <div class="field"><span class="label">Bad boxes</span><div class="seg" id="segBad"></div></div>
       <div class="field"><span class="label">Time to answer</span><div class="seg" id="segTimer"></div></div>
@@ -486,6 +487,9 @@ button.box:hover { transform: translateY(-4px) rotate(-2deg); }
     <h2 id="tTitle">Teacher's tools</h2>
     <p class="tladder"><b>Too noisy</b> (each time): 1st = yellow card (warning) · 2nd = −10 points · 3rd and more = skip a turn. <b>Quiet +10</b> = a reward for a calm, kind team.</p>
     <div class="teams" id="tRows"></div>
+    <div id="lvTimer"></div>
+    <div id="lvBad"></div>
+    <div id="pkTeacher"></div>
     <div class="tfoot">
       <button class="link" id="btnUndo" disabled>Undo last action</button>
       <button class="btn-big" id="btnTClose">Close</button>
@@ -590,6 +594,19 @@ function setLabel(set) {
    ===================================================================== */
 const PTS = [10, 20, 20, 30, 30, 40, 50];
 const GROUP = { pts: "good", jackpot: "gold", double: "bonus", steal: "bonus", all: "bonus", again: "bonus", bomb: "bad", swap: "bad", zero: "bad" };
+// The teacher changes "Bad boxes" in the middle of a game: only closed boxes change,
+// and never the box a team has just picked.
+function rebad(bad) {
+  const solo = S.teams.length === 1;
+  const free = S.boxes.map((b, i) => i).filter(i => !S.boxes[i].open && i !== aim && i !== S.pend);
+  const isBad = (b) => b.k === "bomb" || b.k === "swap" || b.k === "zero";
+  if (bad === "none") { free.forEach(i => { if (isBad(S.boxes[i])) Object.assign(S.boxes[i], { k: "pts", v: pick(PTS) }); }); return; }
+  if (bad === "soft") free.forEach(i => { if (S.boxes[i].k === "zero") S.boxes[i].k = "bomb"; });
+  // switching on again: put back about the usual share of bad boxes among the closed ones
+  const want = Math.round(free.length * .13), have = free.filter(i => isBad(S.boxes[i])).length;
+  const pts = shuffle(free.filter(i => S.boxes[i].k === "pts"));
+  for (let k = 0; k < want - have && k < pts.length; k++) Object.assign(S.boxes[pts[k]], { k: solo || k % 3 !== 1 ? "bomb" : "swap", v: 20 });
+}
 function makeBoxes(n, bad, teams) {
   const solo = teams === 1, out = [];
   const nBonus = Math.round(n * .25), nBad = bad === "none" ? 0 : Math.round(n * .13);
@@ -715,10 +732,10 @@ function startTimer() {
   const bar = $("qTimerBar"), wrap = $("qTimer");
   if (!S.timer) { wrap.hidden = true; return; }
   wrap.hidden = false;
-  const end = Date.now() + S.timer * 1000;
+  const dur = S.timer * 1000, end = Date.now() + dur;  // a question keeps the time it started with
   bar.style.transform = "scaleX(1)"; bar.style.background = "var(--good)";
   timerId = setInterval(() => {
-    const left = Math.max(0, end - Date.now()) / (S.timer * 1000);
+    const left = Math.max(0, end - Date.now()) / dur;
     bar.style.transform = `scaleX(${left})`;
     bar.style.background = left < .25 ? "var(--bad)" : left < .5 ? "var(--gold)" : "var(--good)";
     if (left <= 0) { clearInterval(timerId); answer(-1); }
@@ -847,6 +864,7 @@ function nextTurn() {
     if (skipped.length) { const now = S.teams[S.turn].name; setTimeout(() => banner(`${skipped.join(", ")}: skip!`, `Now it's ${now}'s turn`, true), 600); }
   }
   save(); render();
+  if (!S.over) KHO.picker.turn();
 }
 
 let bannerT;
@@ -896,6 +914,14 @@ function renderTeacher() {
       <button class="tbtn sm" data-a="p20" data-i="${i}">+20</button>
     </div></div>`).join("");
   $("btnUndo").disabled = !undoSnap;
+  KHO.liveRow($("lvTimer"), { label: "Time to answer", items: TIMERS.map(t => [t, t ? t + " sec" : "Off"]), cur: S.timer,
+    note: "Change any time. A question that is open keeps its time.",
+    onPick: v => { S.timer = prefs.timer = +v; save(); savePrefs(); const open = !$("qOverlay").hidden; return v ? `Saved. ${v} seconds from the next ${open ? "question" : "turn"}.` : "Saved. No timer from the next question."; } });
+  // Bad boxes: only the boxes nobody has opened yet change
+  KHO.liveRow($("lvBad"), { label: "Bad boxes", items: BADS.map(([k, l]) => [k, l === "Yes, but no “lose all”" ? "No “lose all”" : l]), cur: S.bad || "all",
+    note: "Only boxes that are still closed change.",
+    onPick: v => { S.bad = prefs.bad = v; rebad(v); save(); savePrefs(); renderSide(); return "Saved. The closed boxes now follow the new choice."; } });
+  KHO.picker.teacherRow($("pkTeacher"));
 }
 function teacherAct(a, i) {
   undoSnap = JSON.stringify({ teams: S.teams, turn: S.turn, again: S.again });
@@ -1031,7 +1057,8 @@ function renderSetup() {
   seg("segIntro", [[1, "Show before the game"], [0, "Skip"]], prefs.intro, v => { prefs.intro = +v; savePrefs(); renderSetup(); });
   $("teamNamesField").hidden = prefs.teams === 1;
   $("teamNames").innerHTML = Array.from({ length: prefs.teams }, (_, i) => `<input id="tn${i}" maxlength="18" style="--tc:${TEAM_DEFAULT[i][1]}" value="${esc(prefs.names[i] || TEAM_DEFAULT[i][0])}" aria-label="Team ${i + 1} name">`).join("");
-  $("teamNames").querySelectorAll("input").forEach((inp, i) => inp.oninput = () => { prefs.names[i] = inp.value.trim() || TEAM_DEFAULT[i][0]; savePrefs(); });
+  $("teamNames").querySelectorAll("input").forEach((inp, i) => inp.oninput = () => { prefs.names[i] = inp.value.trim() || TEAM_DEFAULT[i][0]; savePrefs(); KHO.picker.field($("pkField"), pkSetupTeams); });
+  KHO.picker.field($("pkField"), pkSetupTeams);
   if ($("customText").value !== prefs.custom) $("customText").value = prefs.custom;
   renderSource();
   const g = store.get(STORE + "-game");
@@ -1059,11 +1086,13 @@ function renderSource() {
   else { $("libStatus").textContent = "Loading…"; loadLib(prefs.lib).then(renderSource); }
 }
 function savePrefs() { store.set(STORE + "-prefs", prefs); }
+const pkSetupTeams = () => Array.from({ length: prefs.teams }, (_, i) => ({ name: prefs.names[i] || TEAM_DEFAULT[i][0], color: TEAM_DEFAULT[i][1] }));
+
 
 /* ----- Events ----- */
 $("libSel").addEventListener("change", (e) => { prefs.lib = e.target.value; savePrefs(); renderSource(); });
 $("customText").addEventListener("input", (e) => { prefs.custom = e.target.value; savePrefs(); renderSource(); });
-$("btnStart").onclick = () => { sfx("none"); newGame(); if (prefs.intro) openIntro(); };
+$("btnStart").onclick = () => { sfx("none"); newGame(); if (prefs.intro) openIntro(() => KHO.picker.turn(0)); else KHO.picker.turn(); };
 $("btnResume").onclick = async () => {
   const g = store.get(STORE + "-game"); if (!g) return;
   if (g.set === "lib" && !(await loadLib(g.lib))) { alert("Can't load this game's question set. Check the internet and try again."); return; }
@@ -1109,7 +1138,7 @@ $("btnEnd").onclick = () => {
   if (S.over) { win(); return; }
   arm($("btnEnd"), "End game", "Click again: end now", (v) => v === undefined ? endArm : (endArm = v), () => win(true));
 };
-$("btnAgain").onclick = () => newGame();
+$("btnAgain").onclick = () => { newGame(); KHO.picker.turn(); };
 $("btnTeacher").onclick = openTeacher;
 $("btnTClose").onclick = () => { $("teacherOverlay").hidden = true; };
 $("btnUndo").onclick = undoTeacher;
@@ -1122,6 +1151,8 @@ $("btnSetup").onclick = () => { $("winOverlay").hidden = true; $("game").hidden 
 $("btnLook").onclick = () => { $("winOverlay").hidden = true; };
 
 /* ----- Boot ----- */
+KHO.picker.init({ sound: () => prefs.sound, current: () => S && !S.over && !$("game").hidden ? { teams: S.teams, i: S.turn } : null,
+  topbar: document.querySelector(".topbar"), before: $("btnTeacher") });
 $("heroGifts").innerHTML = [0, 3, 1].map(i => giftSVG(i)).join("");
 (function start() {
   // a link ending in #bo=<set id> or #custom opens with those questions chosen

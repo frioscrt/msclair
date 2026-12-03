@@ -711,6 +711,7 @@ html[data-look="g"] {
     <section class="settings">
       <div class="field"><span class="label">Teams</span><div class="seg" id="segTeams"></div></div>
       <div class="field" id="teamNamesField"><span class="label">Team names</span><div class="team-names" id="teamNames"></div></div>
+      <div class="field"><span class="label">Pick a student</span><div id="pkField"></div></div>
       <div class="field"><span class="label">Sea size</span><div class="seg" id="segSize"></div></div>
       <div class="field"><span class="label">Time to answer</span><div class="seg" id="segTimer"></div></div>
       <div class="field"><span class="label">Questions</span><div class="seg" id="segSet"></div>
@@ -820,6 +821,8 @@ html[data-look="g"] {
     <h2 id="tTitle">Teacher's tools</h2>
     <p class="tladder"><b>Too noisy</b> (each time): 1st = yellow card (warning) · 2nd = −2 points · 3rd and more = skip a turn. <b>Quiet +1</b> = a reward for a calm, kind team.</p>
     <div class="teams" id="tRows"></div>
+    <div id="lvTimer"></div>
+    <div id="pkTeacher"></div>
     <div class="tfoot">
       <button class="link" id="btnUndo" disabled>Undo last action</button>
       <button class="btn-big" id="btnTClose">Close</button>
@@ -1433,10 +1436,10 @@ function startTimer() {
   const bar = $("qTimerBar"), wrap = $("qTimer");
   if (!S.timer) { wrap.hidden = true; return; }
   wrap.hidden = false;
-  const end = Date.now() + S.timer * 1000;
+  const dur = S.timer * 1000, end = Date.now() + dur;  // a question keeps the time it started with
   bar.style.transform = "scaleX(1)"; bar.style.background = "var(--good)";
   timerId = setInterval(() => {
-    const left = Math.max(0, end - Date.now()) / (S.timer * 1000);
+    const left = Math.max(0, end - Date.now()) / dur;
     bar.style.transform = `scaleX(${left})`;
     bar.style.background = left < .25 ? "var(--bad)" : left < .5 ? "var(--brass)" : "var(--good)";
     if (left <= 0) { clearInterval(timerId); answer(-1); }
@@ -1510,6 +1513,7 @@ function nextTurn() {
     if (skipped.length) { const now = S.teams[S.turn].name; setTimeout(() => banner(`${skipped.join(", ")}: skip!`, `Now it's ${now}'s turn`, true), 1500); }
   }
   save(); render();
+  if (!S.over) KHO.picker.turn(1400);
 }
 
 let bannerT;
@@ -1733,6 +1737,10 @@ function renderTeacher() {
       <button class="tbtn sm" data-a="p2" data-i="${i}">+2</button>
     </div></div>`).join("");
   $("btnUndo").disabled = !undoSnap;
+  KHO.liveRow($("lvTimer"), { label: "Time to answer", items: TIMERS.map(t => [t, t ? t + " sec" : "Off"]), cur: S.timer,
+    note: "Change any time. A question that is open keeps its time.",
+    onPick: v => { S.timer = prefs.timer = +v; save(); savePrefs(); const open = !$("qOverlay").hidden; return v ? `Saved. ${v} seconds from the next ${open ? "question" : "turn"}.` : "Saved. No timer from the next question."; } });
+  KHO.picker.teacherRow($("pkTeacher"));
 }
 function teacherAct(a, i) {
   undoSnap = JSON.stringify({ teams: S.teams, turn: S.turn, free: S.free });
@@ -1898,7 +1906,8 @@ function renderSetup() {
   seg("segIntro", [[1, "Show before the game"], [0, "Skip"]], prefs.intro, v => { prefs.intro = +v; savePrefs(); renderSetup(); });
   $("teamNamesField").hidden = prefs.teams === 1;
   $("teamNames").innerHTML = Array.from({ length: prefs.teams }, (_, i) => `<input id="tn${i}" maxlength="18" style="--tc:${TEAM_DEFAULT[i][1]}" value="${esc(prefs.names[i] || TEAM_DEFAULT[i][0])}" aria-label="Team ${i + 1} name">`).join("");
-  $("teamNames").querySelectorAll("input").forEach((inp, i) => inp.oninput = () => { prefs.names[i] = inp.value.trim() || TEAM_DEFAULT[i][0]; savePrefs(); });
+  $("teamNames").querySelectorAll("input").forEach((inp, i) => inp.oninput = () => { prefs.names[i] = inp.value.trim() || TEAM_DEFAULT[i][0]; savePrefs(); KHO.picker.field($("pkField"), pkSetupTeams); });
+  KHO.picker.field($("pkField"), pkSetupTeams);
   if ($("customText").value !== prefs.custom) $("customText").value = prefs.custom;
   customStatus();
   const g = store.get(STORE + "-game");
@@ -1930,10 +1939,12 @@ function customStatus() {
   if (prefs.set === "custom" && !n) { el.textContent = "Add at least one question, or the game will use the triangle questions."; el.style.color = "var(--bad)"; }
 }
 function savePrefs() { store.set(STORE + "-prefs", prefs); }
+const pkSetupTeams = () => Array.from({ length: prefs.teams }, (_, i) => ({ name: prefs.names[i] || TEAM_DEFAULT[i][0], color: TEAM_DEFAULT[i][1] }));
+
 
 /* ----- Events ----- */
 $("customText").addEventListener("input", (e) => { prefs.custom = e.target.value; savePrefs(); customStatus(); });
-$("btnStart").onclick = () => { sfx("none"); newGame(); if (prefs.intro) openIntro(); };
+$("btnStart").onclick = () => { sfx("none"); newGame(); if (prefs.intro) openIntro(() => KHO.picker.turn(0)); else KHO.picker.turn(); };
 $("btnResume").onclick = async () => {
   const g = store.get(STORE + "-game"); if (!g) return;
   if (g.set === "lib" && !(await loadLib(g.lib))) { alert("Can't load this game's question set. Check the internet and try again."); return; }
@@ -1985,7 +1996,7 @@ $("btnNew").onclick = () => {
   store.set(STORE + "-game", null); S = null;
   $("game").hidden = true; $("setup").hidden = false; renderSetup();
 };
-$("btnAgain").onclick = () => newGame();
+$("btnAgain").onclick = () => { newGame(); KHO.picker.turn(); };
 $("btnEnd").onclick = () => {
   const btn = $("btnEnd");
   if (!S) return;
@@ -2018,6 +2029,8 @@ function setTitle(set) {
   document.title = st.title + " Sea Battle" + (st.grade ? " · " + st.grade : "");
 }
 function start(data) {
+  if (window.KHO) KHO.picker.init({ sound: () => prefs.sound, current: () => S && !S.over && !$("game").hidden ? { teams: S.teams, i: S.turn } : null,
+    topbar: document.querySelector(".topbar"), before: $("btnTeacher") });
   if (data && data.prefs) prefs = Object.assign(prefs, data.prefs);
   // a link ending in #angles or #triangles opens with that question set chosen
   const h = (location.hash || "").slice(1);

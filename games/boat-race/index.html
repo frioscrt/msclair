@@ -369,6 +369,7 @@ details.custom code { background: var(--paper); padding: 1px 5px; border-radius:
     <section class="settings">
       <div class="field"><span class="label">Teams</span><div class="seg" id="segTeams"></div></div>
       <div class="field" id="teamNamesField"><span class="label">Team names</span><div class="team-names" id="teamNames"></div></div>
+      <div class="field"><span class="label">Pick a student</span><div id="pkField"></div></div>
       <div class="field"><span class="label">Race length</span><div class="seg" id="segLen"></div></div>
       <div class="field"><span class="label">Special tiles</span><div class="seg" id="segSp"></div></div>
       <div class="field"><span class="label">Time to answer</span><div class="seg" id="segTimer"></div></div>
@@ -449,6 +450,9 @@ details.custom code { background: var(--paper); padding: 1px 5px; border-radius:
     <h2 id="tTitle">Teacher's tools</h2>
     <p class="tladder"><b>Too noisy</b> (each time): 1st = yellow card (warning) · 2nd = back 1 step · 3rd and more = skip a turn. <b>Quiet +1</b> = sail 1 step forward, a reward for a calm, kind team.</p>
     <div class="teams" id="tRows"></div>
+    <div id="lvTimer"></div>
+    <div id="lvSp"></div>
+    <div id="pkTeacher"></div>
     <div class="tfoot">
       <button class="link" id="btnUndo" disabled>Undo last action</button>
       <button class="btn-big" id="btnTClose">Close</button>
@@ -597,6 +601,17 @@ function newGame() {
   save(); showGame();
 }
 function save() { if (S) store.set(STORE + "-game", S); }
+// The teacher changes "Special tiles" in the middle of a race. Tiles at or behind any boat stay
+// as they are; only the river ahead of every boat changes, so no team gets a tile another team missed.
+function respecial(mode) {
+  S.sp = mode; delete S.spPend;
+  const L = S.L, front = Math.max(...S.teams.map(t => t.pos));
+  const fresh = makeTiles(L, mode);
+  for (let p = front + 1; p < L; p++) S.tiles[p] = fresh[p];
+  // keep the rule "no tile next to another tile"
+  for (let p = front + 1; p < L; p++) if (S.tiles[p] && S.tiles[p - 1]) S.tiles[p] = null;
+  buildRiver(); renderLabels();
+}
 const solo = () => S.teams.length === 1;
 const tName = (i) => solo() ? "Class" : S.teams[i].name;
 
@@ -688,10 +703,10 @@ function startTimer() {
   const bar = $("qTimerBar"), wrap = $("qTimer");
   if (!S.timer) { wrap.hidden = true; return; }
   wrap.hidden = false;
-  const end = Date.now() + S.timer * 1000;
+  const dur = S.timer * 1000, end = Date.now() + dur;  // a question keeps the time it started with
   bar.style.transform = "scaleX(1)"; bar.style.background = "var(--good)";
   timerId = setInterval(() => {
-    const left = Math.max(0, end - Date.now()) / (S.timer * 1000);
+    const left = Math.max(0, end - Date.now()) / dur;
     bar.style.transform = `scaleX(${left})`;
     bar.style.background = left < .25 ? "var(--bad)" : left < .5 ? "var(--gold)" : "var(--good)";
     if (left <= 0) { clearInterval(timerId); answer(-1); }
@@ -804,7 +819,9 @@ function nextTurn() {
     S.pirate = Math.min(S.L, S.pirate + 1);
     setTimeout(() => { banner("Skip!", "The pirates sail 1 step", "miss"); placeBoat("p", S.pirate); hopBoat("p"); if (S.pirate >= S.L) { S.over = true; S.winner = -2; save(); setTimeout(win, 900); } }, 500);
   }
+  if (S.spPend && !S.over) respecial(S.spPend);
   save(); renderLabels();
+  if (!S.over) KHO.picker.turn();
 }
 
 let bannerT;
@@ -856,6 +873,17 @@ function renderTeacher() {
       <button class="tbtn sm" data-a="f2" data-i="${i}">Forward 2</button>
     </div></div>`).join("");
   $("btnUndo").disabled = !undoSnap;
+  KHO.liveRow($("lvTimer"), { label: "Time to answer", items: TIMERS.map(t => [t, t ? t + " sec" : "Off"]), cur: S.timer,
+    note: "Change any time. A question that is open keeps its time.",
+    onPick: v => { S.timer = prefs.timer = +v; save(); savePrefs(); const open = !$("qOverlay").hidden; return v ? `Saved. ${v} seconds from the next ${open ? "question" : "turn"}.` : "Saved. No timer from the next question."; } });
+  KHO.liveRow($("lvSp"), { label: "Special tiles", items: SPS.map(([k, l]) => [k, l]), cur: S.spPend || S.sp,
+    note: "Tiles behind a boat stay. Only tiles that no boat has passed change.",
+    onPick: v => {
+      prefs.sp = v; savePrefs();
+      if (busy || !$("qOverlay").hidden) { S.spPend = v; save(); return "Saved. The tiles change from the next turn."; }
+      respecial(v); save(); return "Saved. The tiles ahead of the boats have changed.";
+    } });
+  KHO.picker.teacherRow($("pkTeacher"));
 }
 function teacherAct(a, i) {
   if (S.over) return;
@@ -995,7 +1023,8 @@ function renderSetup() {
   seg("segIntro", [[1, "Show before the game"], [0, "Skip"]], prefs.intro, v => { prefs.intro = +v; savePrefs(); renderSetup(); });
   $("teamNamesField").hidden = prefs.teams === 1;
   $("teamNames").innerHTML = Array.from({ length: prefs.teams }, (_, i) => `<input id="tn${i}" maxlength="18" style="--tc:${TEAM_DEFAULT[i][1]}" value="${esc(prefs.names[i] || TEAM_DEFAULT[i][0])}" aria-label="Team ${i + 1} name">`).join("");
-  $("teamNames").querySelectorAll("input").forEach((inp, i) => inp.oninput = () => { prefs.names[i] = inp.value.trim() || TEAM_DEFAULT[i][0]; savePrefs(); });
+  $("teamNames").querySelectorAll("input").forEach((inp, i) => inp.oninput = () => { prefs.names[i] = inp.value.trim() || TEAM_DEFAULT[i][0]; savePrefs(); KHO.picker.field($("pkField"), pkSetupTeams); });
+  KHO.picker.field($("pkField"), pkSetupTeams);
   if ($("customText").value !== prefs.custom) $("customText").value = prefs.custom;
   renderSource();
   const g = store.get(STORE + "-game");
@@ -1023,11 +1052,13 @@ function renderSource() {
   else { $("libStatus").textContent = "Loading…"; loadLib(prefs.lib).then(renderSource); }
 }
 function savePrefs() { store.set(STORE + "-prefs", prefs); }
+const pkSetupTeams = () => Array.from({ length: prefs.teams }, (_, i) => ({ name: prefs.names[i] || TEAM_DEFAULT[i][0], color: TEAM_DEFAULT[i][1] }));
+
 
 /* ----- Events ----- */
 $("libSel").addEventListener("change", (e) => { prefs.lib = e.target.value; savePrefs(); renderSource(); });
 $("customText").addEventListener("input", (e) => { prefs.custom = e.target.value; savePrefs(); renderSource(); });
-$("btnStart").onclick = () => { sfx("none"); newGame(); if (prefs.intro) openIntro(); };
+$("btnStart").onclick = () => { sfx("none"); newGame(); if (prefs.intro) openIntro(() => KHO.picker.turn(0)); else KHO.picker.turn(); };
 $("btnResume").onclick = async () => {
   const g = store.get(STORE + "-game"); if (!g) return;
   if (g.set === "lib" && !(await loadLib(g.lib))) { alert("Can't load this game's question set. Check the internet and try again."); return; }
@@ -1067,7 +1098,7 @@ $("btnEnd").onclick = () => {
   if (S.over) { win(); return; }
   arm($("btnEnd"), "End game", "Click again: end now", (v) => v === undefined ? endArm : (endArm = v), () => win(true));
 };
-$("btnAgain").onclick = () => newGame();
+$("btnAgain").onclick = () => { newGame(); KHO.picker.turn(); };
 $("btnTeacher").onclick = openTeacher;
 $("btnTClose").onclick = () => { $("teacherOverlay").hidden = true; };
 $("btnUndo").onclick = undoTeacher;
@@ -1081,6 +1112,8 @@ $("btnLook").onclick = () => { $("winOverlay").hidden = true; };
 addEventListener("resize", () => { if (S && !$("game").hidden) lanes().forEach(ln => placeBoat(ln.key, ln.pos, true)); });
 
 /* ----- Boot ----- */
+KHO.picker.init({ sound: () => prefs.sound, current: () => S && !S.over && !$("game").hidden ? { teams: S.teams, i: S.turn } : null,
+  topbar: document.querySelector(".topbar"), before: $("btnTeacher") });
 $("heroBoats").innerHTML = [["#e0457b", "S"], ["#2563c9", "R"], ["#178a5c", "T"]].map(([c, l]) => boatSVG(c, l)).join("");
 (function start() {
   // a link ending in #bo=<set id> or #custom opens with those questions chosen

@@ -455,6 +455,7 @@ button.hill:hover { transform: translateY(-4px); }
     <section class="settings">
       <div class="field"><span class="label">Teams</span><div class="seg" id="segTeams"></div></div>
       <div class="field" id="teamNamesField"><span class="label">Team names</span><div class="team-names" id="teamNames"></div></div>
+      <div class="field"><span class="label">Pick a student</span><div id="pkField"></div></div>
       <div class="field"><span class="label">Mole hills</span><div class="seg" id="segHills"></div></div>
       <div class="field"><span class="label">Whack time</span><div class="seg" id="segWhack"></div></div>
       <div class="field"><span class="label">Level</span><div class="seg" id="segLevel"></div></div>
@@ -547,6 +548,7 @@ button.hill:hover { transform: translateY(-4px); }
     <div class="teams" id="tRows"></div>
     <div class="ttime"><span class="label">Whack time</span><div class="seg big" id="tWhack"></div><small id="tWhackNote"></small></div>
     <div class="ttime"><span class="label">Level</span><div class="seg big" id="tLevel"></div><small id="tLevelNote"></small></div>
+    <div id="pkTeacher"></div>
     <div class="tfoot">
       <button class="link" id="btnUndo" disabled>Undo last action</button>
       <button class="btn-big" id="btnTClose">Close</button>
@@ -1006,6 +1008,7 @@ function nextTurn(just) {
     if (skipped.length) { const now = S.teams[S.turn].name; setTimeout(() => banner(`${skipped.join(", ")}: skip!`, `Now it's ${now}'s turn`, true), 600); }
   }
   save(); render(just);
+  if (!S.over) KHO.picker.turn();
 }
 
 let bannerT;
@@ -1056,6 +1059,7 @@ function renderTeacher() {
     </div></div>`).join("");
   $("btnUndo").disabled = !undoSnap;
   renderTeacherTime();
+  KHO.picker.teacherRow($("pkTeacher"));
 }
 // The teacher can change how long each whack lasts in the middle of a game.
 // A whack that is already running keeps its time; the new time starts next turn.
@@ -1214,7 +1218,8 @@ function renderSetup() {
   seg("segIntro", [[1, "Show before the game"], [0, "Skip"]], prefs.intro, v => { prefs.intro = +v; savePrefs(); renderSetup(); });
   $("teamNamesField").hidden = prefs.teams === 1;
   $("teamNames").innerHTML = Array.from({ length: prefs.teams }, (_, i) => `<input id="tn${i}" maxlength="18" style="--tc:${TEAM_DEFAULT[i][1]}" value="${esc(prefs.names[i] || TEAM_DEFAULT[i][0])}" aria-label="Team ${i + 1} name">`).join("");
-  $("teamNames").querySelectorAll("input").forEach((inp, i) => inp.oninput = () => { prefs.names[i] = inp.value.trim() || TEAM_DEFAULT[i][0]; savePrefs(); });
+  $("teamNames").querySelectorAll("input").forEach((inp, i) => inp.oninput = () => { prefs.names[i] = inp.value.trim() || TEAM_DEFAULT[i][0]; savePrefs(); KHO.picker.field($("pkField"), pkSetupTeams); });
+  KHO.picker.field($("pkField"), pkSetupTeams);
   if ($("customText").value !== prefs.custom) $("customText").value = prefs.custom;
   renderSource();
   const g = store.get(STORE + "-game");
@@ -1242,11 +1247,13 @@ function renderSource() {
   else { $("libStatus").textContent = "Loading…"; loadLib(prefs.lib).then(renderSource); }
 }
 function savePrefs() { store.set(STORE + "-prefs", prefs); }
+const pkSetupTeams = () => Array.from({ length: prefs.teams }, (_, i) => ({ name: prefs.names[i] || TEAM_DEFAULT[i][0], color: TEAM_DEFAULT[i][1] }));
+
 
 /* ----- Events ----- */
 $("libSel").addEventListener("change", (e) => { prefs.lib = e.target.value; savePrefs(); renderSource(); });
 $("customText").addEventListener("input", (e) => { prefs.custom = e.target.value; savePrefs(); renderSource(); });
-$("btnStart").onclick = () => { sfx("none"); newGame(); if (prefs.intro) openIntro(); };
+$("btnStart").onclick = () => { sfx("none"); newGame(); if (prefs.intro) openIntro(() => KHO.picker.turn(0)); else KHO.picker.turn(); };
 $("btnResume").onclick = async () => {
   const g = store.get(STORE + "-game"); if (!g) return;
   if (g.set === "lib" && !(await loadLib(g.lib))) { alert("Can't load this game's question set. Check the internet and try again."); return; }
@@ -1297,7 +1304,7 @@ $("btnEnd").onclick = () => {
   if (S.over) { win(); return; }
   arm($("btnEnd"), "End game", "Click again: end now", (v) => v === undefined ? endArm : (endArm = v), () => win(true));
 };
-$("btnAgain").onclick = () => newGame();
+$("btnAgain").onclick = () => { newGame(); KHO.picker.turn(); };
 $("btnTeacher").onclick = openTeacher;
 $("btnTClose").onclick = () => { $("teacherOverlay").hidden = true; };
 $("btnUndo").onclick = undoTeacher;
@@ -1310,6 +1317,8 @@ $("btnSetup").onclick = () => { $("winOverlay").hidden = true; $("game").hidden 
 $("btnLook").onclick = () => { $("winOverlay").hidden = true; };
 
 /* ----- Boot ----- */
+KHO.picker.init({ sound: () => prefs.sound, current: () => S && !S.over && !$("game").hidden ? { teams: S.teams, i: S.turn } : null,
+  topbar: document.querySelector(".topbar"), before: $("btnTeacher") });
 $("heroMoles").innerHTML = [0, 1, 2].map(() => moleSVG()).join("");
 (function start() {
   // a link ending in #bo=<set id> or #custom opens with those questions chosen

@@ -374,6 +374,7 @@ details.custom code { background: var(--paper); padding: 1px 5px; border-radius:
     <section class="settings">
       <div class="field"><span class="label">Teams</span><div class="seg" id="segTeams"></div></div>
       <div class="field" id="teamNamesField"><span class="label">Team names</span><div class="team-names" id="teamNames"></div></div>
+      <div class="field"><span class="label">Pick a student</span><div id="pkField"></div></div>
       <div class="field"><span class="label">Turns for each team</span><div class="seg" id="segFrames"></div></div>
       <div class="field"><span class="label">Aiming</span><div class="seg" id="segAim"></div></div>
       <div class="field"><span class="label">Time to answer</span><div class="seg" id="segTimer"></div></div>
@@ -463,6 +464,9 @@ details.custom code { background: var(--paper); padding: 1px 5px; border-radius:
     <h2 id="tTitle">Teacher's tools</h2>
     <p class="tladder"><b>Too noisy</b> (each time): 1st = yellow card (warning) · 2nd = −5 points · 3rd and more = −10 points. <b>Quiet +5</b> = a reward for a calm, kind team.</p>
     <div class="trows" id="tRows"></div>
+    <div id="lvTimer"></div>
+    <div id="lvAim"></div>
+    <div id="pkTeacher"></div>
     <div class="tfoot">
       <button class="link" id="btnUndo" disabled>Undo last action</button>
       <button class="btn-big" id="btnTClose">Close</button>
@@ -864,10 +868,10 @@ function startTimer() {
   const bar = $("qTimerBar"), wrap = $("qTimer");
   if (!S.timer) { wrap.hidden = true; return; }
   wrap.hidden = false;
-  const end = Date.now() + S.timer * 1000;
+  const dur = S.timer * 1000, end = Date.now() + dur;  // a question keeps the time it started with
   bar.style.transform = "scaleX(1)"; bar.style.background = "var(--good)";
   timerId = setInterval(() => {
-    const left = Math.max(0, end - Date.now()) / (S.timer * 1000);
+    const left = Math.max(0, end - Date.now()) / dur;
     bar.style.transform = `scaleX(${left})`;
     bar.style.background = left < .25 ? "var(--bad)" : left < .5 ? "var(--gold)" : "var(--good)";
     if (left <= 0) { clearInterval(timerId); answer(-1); }
@@ -975,10 +979,13 @@ function recordRoll(down, wrong, roll) {
   setTimeout(() => {
     if (phase !== "result") return;
     if (S.over) { phase = "over"; win(); return; }
+    if (frameDone && S.aimPend) setAim(S.aimPend);
     resetView(); phase = "idle"; render();
+    if (frameDone) KHO.picker.turn(solo() ? 300 : 1300);
     if (frameDone && !solo()) banner(`${curTeam().name}'s turn`, `Turn ${S.fi + 1} of ${S.frames}`, "");
   }, 2000);
 }
+function setAim(v) { S.aim = v; delete S.aimPend; bumpersOn = v === "easy"; drawLaneBack(); }
 function advance() {
   S.roll = 0; S.standing = Array(10).fill(true);
   S.turn++;
@@ -1036,6 +1043,18 @@ function renderTeacher() {
       <button class="tbtn sm" data-a="p10" data-i="${i}">+10</button>
     </div></div>`).join("");
   $("btnUndo").disabled = !undoSnap;
+  KHO.liveRow($("lvTimer"), { label: "Time to answer", items: TIMERS.map(t => [t, t ? t + " sec" : "Off"]), cur: S.timer,
+    note: "Change any time. A question that is open keeps its time.",
+    onPick: v => { S.timer = prefs.timer = +v; save(); savePrefs(); const open = !$("qOverlay").hidden; return v ? `Saved. ${v} seconds from the next ${open ? "question" : "turn"}.` : "Saved. No timer from the next question."; } });
+  // Aiming: a team that is in the middle of its turn keeps its lane; the new one starts with the next team
+  KHO.liveRow($("lvAim"), { label: "Aiming", items: AIMS.map(([k, l, n]) => [k, l, n]), cur: S.aimPend || S.aim,
+    note: "Easy = bumpers, slower aim. A team in the middle of its turn keeps its lane.",
+    onPick: v => {
+      prefs.aim = v; savePrefs();
+      if (phase === "idle" && S.roll === 0) { setAim(v); save(); return `Saved. Now playing ${v === "easy" ? "Easy" : "Normal"}.`; }
+      S.aimPend = v; save(); return `Saved. ${v === "easy" ? "Easy" : "Normal"} from the next turn.`;
+    } });
+  KHO.picker.teacherRow($("pkTeacher"));
 }
 function teacherAct(a, i) {
   undoSnap = JSON.stringify(S.teams.map(t => ({ adj: t.adj, noise: t.noise })));
@@ -1184,7 +1203,8 @@ function renderSetup() {
   seg("segIntro", [[1, "Show before the game"], [0, "Skip"]], prefs.intro, v => { prefs.intro = +v; savePrefs(); renderSetup(); });
   $("teamNamesField").hidden = prefs.teams === 1;
   $("teamNames").innerHTML = Array.from({ length: prefs.teams }, (_, i) => `<input id="tn${i}" maxlength="18" style="--tc:${TEAM_DEFAULT[i][1]}" value="${esc(prefs.names[i] || TEAM_DEFAULT[i][0])}" aria-label="Team ${i + 1} name">`).join("");
-  $("teamNames").querySelectorAll("input").forEach((inp, i) => inp.oninput = () => { prefs.names[i] = inp.value.trim() || TEAM_DEFAULT[i][0]; savePrefs(); });
+  $("teamNames").querySelectorAll("input").forEach((inp, i) => inp.oninput = () => { prefs.names[i] = inp.value.trim() || TEAM_DEFAULT[i][0]; savePrefs(); KHO.picker.field($("pkField"), pkSetupTeams); });
+  KHO.picker.field($("pkField"), pkSetupTeams);
   if ($("customText").value !== prefs.custom) $("customText").value = prefs.custom;
   renderSource();
   const g = store.get(STORE + "-game");
@@ -1212,11 +1232,13 @@ function renderSource() {
   else { $("libStatus").textContent = "Loading…"; loadLib(prefs.lib).then(renderSource); }
 }
 function savePrefs() { store.set(STORE + "-prefs", prefs); }
+const pkSetupTeams = () => Array.from({ length: prefs.teams }, (_, i) => ({ name: prefs.names[i] || TEAM_DEFAULT[i][0], color: TEAM_DEFAULT[i][1] }));
+
 
 /* ----- Events ----- */
 $("libSel").addEventListener("change", (e) => { prefs.lib = e.target.value; savePrefs(); renderSource(); });
 $("customText").addEventListener("input", (e) => { prefs.custom = e.target.value; savePrefs(); renderSource(); });
-$("btnStart").onclick = () => { sfx("none"); newGame(); if (prefs.intro) openIntro(); };
+$("btnStart").onclick = () => { sfx("none"); newGame(); if (prefs.intro) openIntro(() => KHO.picker.turn(0)); else KHO.picker.turn(); };
 $("btnResume").onclick = async () => {
   const g = store.get(STORE + "-game"); if (!g) return;
   if (g.set === "lib" && !(await loadLib(g.lib))) { alert("Can't load this game's question set. Check the internet and try again."); return; }
@@ -1264,7 +1286,7 @@ $("btnEnd").onclick = () => {
   if (S.over) { win(); return; }
   arm($("btnEnd"), "End game", "Click again: end now", (v) => v === undefined ? endArm : (endArm = v), () => win(true));
 };
-$("btnAgain").onclick = () => newGame();
+$("btnAgain").onclick = () => { newGame(); KHO.picker.turn(); };
 $("btnTeacher").onclick = openTeacher;
 $("btnTClose").onclick = () => { $("teacherOverlay").hidden = true; };
 $("btnUndo").onclick = undoTeacher;
@@ -1277,6 +1299,8 @@ $("btnSetup").onclick = () => { $("winOverlay").hidden = true; $("game").hidden 
 $("btnLook").onclick = () => { $("winOverlay").hidden = true; };
 
 /* ----- Boot ----- */
+KHO.picker.init({ sound: () => prefs.sound, current: () => S && !S.over && !$("game").hidden ? { teams: S.teams, i: S.turn } : null,
+  topbar: document.querySelector(".topbar"), before: $("btnTeacher") });
 $("heroArt").innerHTML = `<svg viewBox="0 0 300 150"><ellipse cx="150" cy="138" rx="140" ry="10" fill="#e2d8fb"/>
   <g class="hp">${pinAt(205, 136, 2.9)}</g><g class="hp">${pinAt(240, 128, 2.6)}</g><g>${pinAt(268, 122, 2.3)}</g>
   <g class="hb"><circle cx="60" cy="112" r="24" fill="#6c3cf0" stroke="#241d3b" stroke-width="4"/><circle cx="52" cy="104" r="4" fill="#241d3b"/><circle cx="64" cy="101" r="4" fill="#241d3b"/><circle cx="59" cy="115" r="4" fill="#241d3b"/></g></svg>`;
