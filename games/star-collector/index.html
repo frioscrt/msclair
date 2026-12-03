@@ -443,6 +443,7 @@ details.custom code { background: var(--paper); padding: 1px 5px; border-radius:
     <section class="settings">
       <div class="field"><span class="label">Teams</span><div class="seg" id="segTeams"></div></div>
       <div class="field" id="teamNamesField"><span class="label">Team names</span><div class="team-names" id="teamNames"></div></div>
+      <div class="field"><span class="label">Pick a student</span><div id="pkField"></div></div>
       <div class="field"><span class="label">Trip length</span><div class="seg" id="segLen"></div></div>
 <div class="row2">
       <div class="field"><span class="label">Surprise planets</span><div class="seg" id="segSurp"></div></div>
@@ -534,6 +535,10 @@ details.custom code { background: var(--paper); padding: 1px 5px; border-radius:
     <h2 id="tTitle">Teacher's tools</h2>
     <p class="tladder"><b>Too noisy</b> (each time): 1st = yellow card (warning) · 2nd = lose 1 star · 3rd and more = lose 2 stars. <b>Quiet +1</b> = 1 star, a reward for a calm, kind team.</p>
     <div class="teams" id="tRows"></div>
+    <div id="lvTimer"></div>
+    <div id="lvSurp"></div>
+    <div id="lvGold"></div>
+    <div id="pkTeacher"></div>
     <div class="tfoot">
       <button class="link" id="btnUndo" disabled>Undo last action</button>
       <button class="btn-big" id="btnTClose">Close</button>
@@ -809,6 +814,36 @@ function options(ti) {
   if (n.next.length) return n.next;
   return S.nodes.map((m, i) => m.c === n.c && i !== t.at ? i : -1).filter(i => i >= 0);   // far side of the map: move sideways
 }
+// The teacher switches "?" or golden planets on/off in the middle of a game.
+// Only planets nobody has opened change, and never the planet a team is answering on right now.
+function replan(kind, on) {
+  S[kind] = on ? 1 : 0;
+  const busyAt = S.phase === "ask" ? curTeam().at : -1;
+  const free = S.nodes.map((n, i) => i).filter(i => S.nodes[i].by === null && i !== busyAt);
+  const cols = S.cols, colOf = (c) => free.filter(i => S.nodes[i].c === c);
+  if (kind === "surprise") {
+    if (!on) { free.forEach(i => { const n = S.nodes[i]; if (n.q) { n.q = null; n.v = 2; } }); }
+    else {
+      const bag = shuffle(["comet", "comet", "comet", "ufo", "ufo", "meteor", "meteor", "rocket", "rocket", "hole"]);
+      let k = 0;
+      for (let c = 1; c < cols; c++) {
+        if (S.nodes.some(n => n.c === c && n.q)) continue;
+        const cand = colOf(c).filter(i => !S.nodes[i].gold);
+        if (cand.length && Math.random() < (S.rows === 4 ? .85 : .7)) { const n = S.nodes[pick(cand)]; n.q = bag[k++ % bag.length]; n.v = 0; }
+      }
+    }
+  } else {
+    if (!on) free.forEach(i => { S.nodes[i].gold = false; });
+    else if (cols > 2 && !free.some(i => S.nodes[i].gold)) {
+      const want = Math.max(1, Math.round(cols / 4));
+      shuffle(Array.from({ length: cols - 2 }, (_, i) => i + 1)).filter(c => colOf(c).some(i => !S.nodes[i].q)).slice(0, want).forEach(c => {
+        const cand = colOf(c).filter(i => !S.nodes[i].q), big = cand.filter(i => S.nodes[i].v >= 2);
+        S.nodes[pick(big.length ? big : cand)].gold = true;
+      });
+    }
+  }
+  save(); buildMap(); render();   // planet pictures change, so draw the map again
+}
 function endTurn() {
   S.turn++; S.phase = "pick";
   if (S.turn >= S.turns * S.teams.length || !S.nodes.some(n => n.by === null)) S.over = true;
@@ -1012,10 +1047,10 @@ function startTimer() {
   const bar = $("qTimerBar"), wrap = $("qTimer");
   if (!S.timer) { wrap.hidden = true; return; }
   wrap.hidden = false;
-  const end = Date.now() + S.timer * 1000;
+  const dur = S.timer * 1000, end = Date.now() + dur;  // a question keeps the time it started with
   bar.style.transform = "scaleX(1)"; bar.style.background = "var(--good)";
   timerId = setInterval(() => {
-    const left = Math.max(0, end - Date.now()) / (S.timer * 1000);
+    const left = Math.max(0, end - Date.now()) / dur;
     bar.style.transform = `scaleX(${left})`;
     bar.style.background = left < .25 ? "var(--bad)" : left < .5 ? "var(--gold)" : "var(--good)";
     if (left <= 0) { clearInterval(timerId); answer(-1); }
@@ -1062,7 +1097,7 @@ function afterTurn() {
   busy = false; render();
   if (S.over) { setTimeout(finish, 500); return; }
   if (S.phase === "boost") setTimeout(() => banner("Rocket boost!", "Pick one more planet", "gold"), 250);
-  else if (!solo()) setTimeout(() => banner(curTeam().name, "your turn", "soft"), 250);
+  else { if (!solo()) setTimeout(() => banner(curTeam().name, "your turn", "soft"), 250); KHO.picker.turn(solo() ? 400 : 1300); }
 }
 function cancelQuestion() {
   clearInterval(timerId); S.q = Math.max(0, S.q - 1);
@@ -1222,6 +1257,16 @@ function renderTeacher() {
       <button class="tbtn sm" data-a="p2" data-i="${i}">+2 stars</button>
     </div></div>`).join("");
   $("btnUndo").disabled = !undoSnap;
+  KHO.liveRow($("lvTimer"), { label: "Time to answer", items: TIMERS.map(t => [t, t ? t + " sec" : "Off"]), cur: S.timer,
+    note: "Change any time. A question that is open keeps its time.",
+    onPick: v => { S.timer = prefs.timer = +v; save(); savePrefs(); const open = !$("qOverlay").hidden; return v ? `Saved. ${v} seconds from the next ${open ? "question" : "turn"}.` : "Saved. No timer from the next question."; } });
+  KHO.liveRow($("lvSurp"), { label: "Surprise planets", items: [[1, "Yes", "? gifts"], [0, "No"]], cur: S.surprise ? 1 : 0,
+    note: "Only planets nobody has opened yet change.",
+    onPick: v => { prefs.surprise = +v; savePrefs(); replan("surprise", +v); return +v ? "Saved. Some planets ahead are now ? planets." : "Saved. No more ? planets."; } });
+  KHO.liveRow($("lvGold"), { label: "Golden planets", items: [[1, "Yes", "double stars"], [0, "No"]], cur: S.gold ? 1 : 0,
+    note: "Only planets nobody has opened yet change.",
+    onPick: v => { prefs.gold = +v; savePrefs(); replan("gold", +v); return +v ? "Saved. Some planets ahead are now golden." : "Saved. No more golden planets."; } });
+  KHO.picker.teacherRow($("pkTeacher"));
 }
 function teacherAct(a, i) {
   if (S.over) return;
@@ -1380,7 +1425,8 @@ function renderSetup() {
   seg("segIntro", [[1, "Show before the game"], [0, "Skip"]], prefs.intro, v => { prefs.intro = +v; savePrefs(); renderSetup(); });
   $("teamNamesField").hidden = T === 1;
   $("teamNames").innerHTML = Array.from({ length: T }, (_, i) => `<input id="tn${i}" maxlength="18" style="--tc:${TEAM_DEFAULT[i][1]}" value="${esc(prefs.names[i] || TEAM_DEFAULT[i][0])}" aria-label="Team ${i + 1} name">`).join("");
-  $("teamNames").querySelectorAll("input").forEach((inp, i) => inp.oninput = () => { prefs.names[i] = inp.value.trim() || TEAM_DEFAULT[i][0]; savePrefs(); });
+  $("teamNames").querySelectorAll("input").forEach((inp, i) => inp.oninput = () => { prefs.names[i] = inp.value.trim() || TEAM_DEFAULT[i][0]; savePrefs(); KHO.picker.field($("pkField"), pkSetupTeams); });
+  KHO.picker.field($("pkField"), pkSetupTeams);
   if ($("customText").value !== prefs.custom) $("customText").value = prefs.custom;
   renderSource();
   const g = store.get(STORE + "-game");
@@ -1408,11 +1454,13 @@ function renderSource() {
   else { $("libStatus").textContent = "Loading…"; loadLib(prefs.lib).then(renderSource); }
 }
 function savePrefs() { store.set(STORE + "-prefs", prefs); }
+const pkSetupTeams = () => Array.from({ length: prefs.teams }, (_, i) => ({ name: prefs.names[i] || TEAM_DEFAULT[i][0], color: TEAM_DEFAULT[i][1] }));
+
 
 /* ----- Events ----- */
 $("libSel").addEventListener("change", (e) => { prefs.lib = e.target.value; savePrefs(); renderSource(); });
 $("customText").addEventListener("input", (e) => { prefs.custom = e.target.value; savePrefs(); renderSource(); });
-$("btnStart").onclick = () => { sfx("none"); newGame(); if (prefs.intro) openIntro(); };
+$("btnStart").onclick = () => { sfx("none"); newGame(); if (prefs.intro) openIntro(() => KHO.picker.turn(0)); else KHO.picker.turn(); };
 $("btnResume").onclick = async () => {
   const g = store.get(STORE + "-game"); if (!g) return;
   if (g.set === "lib" && !(await loadLib(g.lib))) { alert("Can't load this game's question set. Check the internet and try again."); return; }
@@ -1455,7 +1503,7 @@ $("btnEnd").onclick = () => {
   if (S.over) { finish(); return; }
   arm($("btnEnd"), "End game", "Click again: end now", (v) => v === undefined ? endArm : (endArm = v), () => finish(true));
 };
-$("btnAgain").onclick = () => { clearInterval(countT); newGame(); };
+$("btnAgain").onclick = () => { clearInterval(countT); newGame(); KHO.picker.turn(); };
 $("btnTeacher").onclick = openTeacher;
 $("btnTClose").onclick = () => { $("teacherOverlay").hidden = true; };
 $("btnUndo").onclick = undoTeacher;
@@ -1470,6 +1518,8 @@ let resizeT;
 addEventListener("resize", () => { clearTimeout(resizeT); resizeT = setTimeout(() => { if (S && !$("game").hidden && !busy) layoutMap(); }, 250); });
 
 /* ----- Boot ----- */
+KHO.picker.init({ sound: () => prefs.sound, calm: () => calm(), current: () => S && !S.over && !$("game").hidden ? { teams: S.teams, i: curTi() } : null,
+  topbar: document.querySelector(".topbar"), before: $("btnTeacher") });
 document.body.insertAdjacentHTML("afterbegin", defsSVG());
 applyCalm();
 $("heroScene").innerHTML = sceneSVG(400, 200, dash(70, 120, 160, 80) + dash(160, 80, 260, 120) + dash(260, 120, 350, 80)

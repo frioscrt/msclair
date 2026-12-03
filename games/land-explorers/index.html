@@ -357,6 +357,11 @@ details.custom code { background: var(--paper); padding: 1px 5px; border-radius:
     </div>
 
     <div class="card">
+      <h3>Pick a student</h3>
+      <div id="pkField"></div>
+    </div>
+
+    <div class="card">
       <h3>Timer</h3>
       <div class="row" id="timerPick" role="group" aria-label="Timer">
         <button class="pill" data-t="0">No timer</button>
@@ -491,6 +496,10 @@ details.custom code { background: var(--paper); padding: 1px 5px; border-radius:
     <h2 id="tTitle">🧑‍🏫 Teacher's tools</h2>
     <p class="tladder"><b>Too noisy</b> (each time): 1st = yellow card (warning) · 2nd = −50 points · 3rd and more = −100 points. <b>Quiet +50</b> = a reward for a calm, kind team.</p>
     <div class="trows" id="tRows"></div>
+    <div id="lvTimer"></div>
+    <div id="lvSteal"></div>
+    <div id="lvTreasure"></div>
+    <div id="pkTeacher"></div>
     <div class="qfoot" style="justify-content:space-between">
       <button class="link" id="tUndo" disabled>Undo last action</button>
       <button class="btn" id="tClose">Close</button>
@@ -988,7 +997,9 @@ function renderSetup() {
   document.querySelectorAll("#roundsPick .pill").forEach(b => b.setAttribute("aria-pressed", +b.dataset.r === S.rounds));
   $("teamNames").innerHTML = Array.from({ length: S.n }, (_, i) =>
     `<label style="--tc:${TEAM_COLORS[i]}"><span class="dot"></span><input data-i="${i}" value="${esc(S.names[i])}" maxlength="18" aria-label="Team ${i + 1} name"></label>`).join("");
+  KHO.picker.field($("pkField"), pkSetupTeams);
 }
+const pkSetupTeams = () => Array.from({ length: S.n }, (_, i) => ({ name: (S.names[i] || "").trim() || DEFAULT_NAMES[i], color: TEAM_COLORS[i] }));
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 $("teamCount").onclick = e => { const b = e.target.closest("[data-n]"); if (b) { S.n = +b.dataset.n; renderSetup(); } };
 $("timerPick").onclick = e => { const b = e.target.closest("[data-t]"); if (b) { S.timer = +b.dataset.t; renderSetup(); } };
@@ -1003,15 +1014,16 @@ $("customText").oninput = e => {
   renderLib();
 };
 $("roundsPick").onclick = e => { const b = e.target.closest("[data-r]"); if (b) { S.rounds = +b.dataset.r; renderSetup(); } };
-$("teamNames").oninput = e => { if (e.target.dataset.i) S.names[+e.target.dataset.i] = e.target.value; };
+$("teamNames").oninput = e => { if (e.target.dataset.i) { S.names[+e.target.dataset.i] = e.target.value; KHO.picker.field($("pkField"), pkSetupTeams); } };
 
 function startGame() {
   if (chosen !== UNITS && !LIB.byKind) return;
   S.teams = Array.from({ length: S.n }, (_, i) => ({ name: (S.names[i] || "").trim() || DEFAULT_NAMES[i], color: TEAM_COLORS[i], pts: 0, land: 0, adj: 0, noise: 0 }));
   S.owners = {}; S.locked = {}; S.shield = {}; S.bonus = {}; S.turn = 0; S.turnsTaken = 0; S.used = {};
   LIB.piles = {}; undoSnap = null;
+  delete S.stealPend;
   showGame(); save(); sfx("start");
-  if (introOn) openIntro();
+  if (introOn) openIntro(() => KHO.picker.turn(0)); else KHO.picker.turn();
 }
 function showGame() {
   const units = chosen === UNITS;
@@ -1096,8 +1108,10 @@ function endTurn() {
     for (const p of PLACES) if (S.owners[p.id] == null && (S.bonus[p.id] || 0) < TREASURE_MAX) { S.bonus[p.id] = Math.min(TREASURE_MAX, (S.bonus[p.id] || 0) + TREASURE_STEP); grew = true; }
   }
   S.turn = (S.turn + 1) % n;
+  if (S.stealPend !== undefined) { S.steal = S.stealPend; delete S.stealPend; }
   save(); renderBoard();
   if (grew) sfx("treasure");
+  KHO.picker.turn();
 }
 function canRaid(id) {
   const o = S.owners[id];
@@ -1285,6 +1299,21 @@ function renderTeacher() {
       <button class="tbtn sm" data-a="p100" data-i="${i}">+${BONUS_PICK}</button>
     </div></div>`).join("");
   $("tUndo").disabled = !undoSnap;
+  const qOpen = () => $("qOverlay").classList.contains("on") && Q && !Q.done;
+  KHO.liveRow($("lvTimer"), { label: "Time to answer", items: [0, 20, 30, 45].map(t => [t, t ? t + " sec" : "Off"]), cur: S.timer,
+    note: "Change any time. A question that is open keeps its time.",
+    onPick: v => { S.timer = +v; save(); return v ? `Saved. ${v} seconds from the next ${qOpen() ? "question" : "turn"}.` : "Saved. No timer from the next question."; } });
+  KHO.liveRow($("lvSteal"), { label: "Steal", items: [[1, "On", "half points"], [0, "Off"]], cur: (S.stealPend !== undefined ? S.stealPend : S.steal) ? 1 : 0,
+    note: "Wrong answer → the next team may steal. Raid can't change in the middle of a game.",
+    onPick: v => {
+      const on = !!+v;
+      if (qOpen()) { S.stealPend = on; save(); return `Saved. Steal ${on ? "on" : "off"} from the next turn.`; }
+      S.steal = on; delete S.stealPend; save(); renderBoard(); return `Saved. Steal is ${on ? "on" : "off"}.`;
+    } });
+  KHO.liveRow($("lvTreasure"), { label: "Treasure", items: [[1, "On", "💰 empty countries"], [0, "Off"]], cur: S.treasure ? 1 : 0,
+    note: "Treasure already on the map stays. Off = no new treasure.",
+    onPick: v => { S.treasure = !!+v; save(); renderBoard(); return S.treasure ? "Saved. Treasure grows at the end of each round." : "Saved. No new treasure. Treasure on the map stays."; } });
+  KHO.picker.teacherRow($("pkTeacher"));
 }
 function teacherAct(a, i) {
   undoSnap = JSON.stringify(S.teams.map(t => ({ pts: t.pts, adj: t.adj, noise: t.noise })));
@@ -1349,7 +1378,9 @@ function introSlides() {
   return sl;
 }
 let iIdx = 0;
-function openIntro() {
+let introAfter = null;
+function openIntro(after) {
+  introAfter = typeof after === "function" ? after : null;
   const sl = introSlides();
   $("iSlides").innerHTML = sl.map(([h, says, art]) => `<div class="slide"><div class="txt"><h2>${h}</h2>${says.map(x => `<p class="say">${x}</p>`).join("")}</div><div class="art" aria-hidden="true">${art}</div></div>`).join("");
   $("iDots").innerHTML = sl.map(() => "<i></i>").join("");
@@ -1368,7 +1399,7 @@ function showSlide(i) {
   $("iNext").textContent = iIdx === n - 1 ? "Let's play! ▶" : "Next";
   $("iNext").focus({ preventScroll: true });
 }
-function closeIntro() { $("intro").classList.remove("on"); }
+function closeIntro() { $("intro").classList.remove("on"); const f = introAfter; introAfter = null; if (f) f(); }
 $("howBtn").onclick = openIntro;
 $("iSkip").onclick = closeIntro;
 $("iBack").onclick = () => showSlide(iIdx - 1);
@@ -1437,6 +1468,8 @@ $("heroMap").innerHTML = worldSVG() + ["usa", "brazil", "uk", "egypt", "india", 
   if (chosen === CUSTOM) $("customBox").open = true;
   if (chosen !== UNITS) await loadLib(chosen);
 })();
+KHO.picker.init({ sound: () => S.sound, current: () => $("game").classList.contains("on") && S.teams.length ? { teams: S.teams, i: S.turn } : null,
+  topbar: $("teacherBtn").parentNode, before: $("teacherBtn"), toolClass: "btn ghost small" });
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("../sw.js").catch(() => {});
 </script>
 </body>
