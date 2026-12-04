@@ -1,0 +1,1531 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fort Battle</title>
+<meta name="description" content="Classroom game: each team has a fort. Answer right, spin the wheel, fire at the other forts. No touch screen needed.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap">
+<style>
+/* One screen for a classroom TV, played from the laptop (mouse + keyboard).
+   Forts in the corners, question + wheel in the middle. Light look for projectors. */
+:root {
+  color-scheme: light;
+  --paper: #eef7ff;
+  --ink: #2b2340;
+  --ink-soft: #625a74;
+  --line: #cfdcec;
+  --card: #ffffff;
+  --accent: #ef5b2a;
+  --gold: #ffc93c;
+  --good: #17915f;
+  --bad: #d63650;
+  --display: "Fredoka", "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif;
+  --body: "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+[hidden] { display: none !important; }
+html, body { height: 100%; margin: 0; }
+body {
+  background: var(--paper); color: var(--ink);
+  font-family: var(--body); font-weight: 700; font-size: 16px;
+  padding-left: max(14px, env(safe-area-inset-left, 0px));
+  padding-right: max(14px, env(safe-area-inset-right, 0px));
+}
+*, *::before, *::after { box-sizing: border-box; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 4px solid var(--gold); outline-offset: 2px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; margin: 0; letter-spacing: .01em; text-wrap: balance; }
+kbd { font-family: var(--body); font-weight: 900; font-size: .55em; vertical-align: middle; padding: 2px 7px; margin-left: 8px; border-radius: 7px; background: rgba(255,255,255,.28); border: 2px solid rgba(255,255,255,.55); letter-spacing: .04em; }
+.alt kbd, .tbtn kbd, .pick kbd { background: rgba(43,35,64,.08); border-color: rgba(43,35,64,.25); }
+
+/* ---------- Setup ---------- */
+#setup { min-height: 100%; display: flex; align-items: center; justify-content: center; padding-block: 24px; }
+.setup-card {
+  width: min(1000px, 100%);
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 32px;
+  background: var(--card); border: 3px solid var(--ink); border-radius: 22px;
+  box-shadow: 8px 8px 0 var(--ink); padding: clamp(18px, 3vw, 36px);
+}
+.hero { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.hero h1 { font-size: clamp(2.6rem, 5.4vw, 4rem); line-height: .95; }
+.hero h1 span { color: var(--accent); display: block; }
+.hero .forts { display: flex; gap: 10px; max-width: 360px; align-items: flex-end; }
+.hero .forts svg { flex: 1; height: auto; animation: bob 1.8s ease-in-out infinite alternate; }
+.hero .forts svg:nth-child(2) { animation-delay: .4s; transform: scaleX(-1); animation-name: bobR; }
+@keyframes bob { to { transform: translateY(-6px); } }
+@keyframes bobR { from { transform: scaleX(-1); } to { transform: scaleX(-1) translateY(-6px); } }
+.howto { margin: 0; padding-left: 1.2em; color: var(--ink-soft); line-height: 1.5; font-size: 1.05rem; }
+.howto b { color: var(--ink); }
+.settings { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.field { display: flex; flex-direction: column; gap: 7px; }
+.field > .label { font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); font-weight: 900; }
+.seg { display: flex; flex-wrap: wrap; gap: 8px; }
+.seg button { border: 2.5px solid var(--ink); background: var(--card); border-radius: 12px; padding: 8px 14px; font-weight: 800; font-size: 1rem; }
+.seg button small { display: block; font-size: .72rem; color: var(--ink-soft); font-weight: 700; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.seg button[aria-pressed="true"] small { color: #e6dcf5; }
+.team-names { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.team-names input { width: 100%; font: inherit; font-weight: 800; padding: 8px 10px; border-radius: 10px; border: 2.5px solid var(--tc, var(--ink)); background: #fff; color: var(--ink); }
+details.custom { border: 2px dashed var(--line); border-radius: 12px; padding: 10px 12px; }
+details.custom summary { cursor: pointer; font-weight: 800; }
+details.custom p { margin: 8px 0; color: var(--ink-soft); font-size: .92rem; line-height: 1.45; }
+details.custom code { background: var(--paper); padding: 1px 5px; border-radius: 5px; font-size: .88rem; }
+#customText { width: 100%; min-height: 130px; font: 600 .95rem/1.45 ui-monospace, Menlo, Consolas, monospace; border: 2px solid var(--line); border-radius: 10px; padding: 8px; color: var(--ink); background: #fff; }
+#customStatus, #libStatus { font-size: .9rem; font-weight: 800; color: var(--ink-soft); }
+.lib-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+#libSel { font: inherit; font-weight: 800; padding: 8px 10px; border-radius: 12px; border: 2.5px solid var(--ink); background: var(--card); color: var(--ink); max-width: 100%; }
+.start-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; align-items: center; }
+.to-kho { font-size: .9rem; font-weight: 800; color: var(--ink-soft); text-decoration: none; }
+.btn-big {
+  font-family: var(--display); font-weight: 600; font-size: 1.6rem; letter-spacing: .02em;
+  padding: 12px 26px; border-radius: 16px; border: 3px solid var(--ink);
+  background: var(--accent); color: #fff; box-shadow: 4px 4px 0 var(--ink);
+  transition: transform .08s, box-shadow .08s;
+}
+.btn-big:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
+.btn-big.alt { background: var(--card); color: var(--ink); }
+.btn-big:disabled { opacity: .45; cursor: default; }
+
+/* ---------- Game ---------- */
+#game { height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 8px; padding-block: 8px; }
+.topbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.topbar h2 { font-size: clamp(1.3rem, 2.2vw, 1.9rem); margin-right: auto; display: flex; align-items: baseline; gap: 8px; }
+.topbar h2 small { font-family: var(--body); font-size: .55em; color: var(--ink-soft); font-weight: 800; }
+.topbar h2 .rnd { font-family: var(--body); font-size: .58em; font-weight: 900; background: var(--ink); color: #fff; padding: 2px 9px; border-radius: 8px; }
+.tool { border: 2.5px solid var(--ink); background: var(--card); border-radius: 10px; padding: 6px 12px; font-weight: 800; font-size: .95rem; }
+.tool.warn { background: var(--bad); color: #fff; border-color: var(--bad); }
+.tool.teacher { background: var(--gold); }
+.tool.endg { background: var(--ink); color: #fff; }
+.tool.endg.warn { background: var(--bad); border-color: var(--bad); }
+
+/* The battlefield */
+.arena {
+  position: relative; min-height: 0; overflow: hidden; border-radius: 22px; border: 3px solid var(--ink);
+  background: linear-gradient(#bfe3ff 0%, #e4f4ff 46%, #a8dc7e 46.2%, #8fcf63 100%);
+  container-type: size;
+}
+.arena .sun { position: absolute; left: 50%; top: 3%; width: 7cqmin; height: 7cqmin; margin-left: -3.5cqmin; border-radius: 50%; background: #ffe27a; box-shadow: 0 0 0 1.4cqmin rgba(255,226,122,.35); animation: sun 4s ease-in-out infinite alternate; }
+@keyframes sun { to { box-shadow: 0 0 0 2.4cqmin rgba(255,226,122,.18); } }
+.cloud { position: absolute; width: 14cqw; height: 5cqw; background: #fff; border-radius: 50px; opacity: .9; animation: drift linear infinite; }
+.cloud::before, .cloud::after { content: ""; position: absolute; background: #fff; border-radius: 50%; }
+.cloud::before { width: 6cqw; height: 6cqw; left: 2.5cqw; top: -3cqw; }
+.cloud::after { width: 4.5cqw; height: 4.5cqw; left: 7cqw; top: -2cqw; }
+.cloud.c1 { top: 8%; animation-duration: 70s; animation-delay: -20s; }
+.cloud.c2 { top: 20%; width: 10cqw; height: 3.6cqw; animation-duration: 95s; animation-delay: -60s; opacity: .75; }
+.cloud.c3 { top: 4%; width: 8cqw; height: 3cqw; animation-duration: 120s; animation-delay: -5s; opacity: .7; }
+@keyframes drift { from { transform: translateX(-20cqw); } to { transform: translateX(120cqw); } }
+.grass-tuft { position: absolute; bottom: 0; left: 0; right: 0; height: 8%; background: repeating-linear-gradient(90deg, transparent 0 22px, rgba(60,140,50,.25) 22px 26px); pointer-events: none; }
+
+/* Forts */
+.fort {
+  position: absolute; width: clamp(150px, 22cqw, 340px); display: flex; flex-direction: column; align-items: center; gap: 4px;
+  z-index: 3; border: none; background: none; padding: 0; text-align: center;
+}
+.fort.p0 { left: 1.2%; top: 2%; }
+.fort.p1 { right: 1.2%; bottom: 2%; flex-direction: column-reverse; }
+.fort.p2 { right: 1.2%; top: 2%; }
+.fort.p3 { left: 1.2%; bottom: 2%; flex-direction: column-reverse; }
+.castle { position: relative; width: 100%; height: clamp(90px, 27cqh, 300px); display: flex; align-items: flex-end; justify-content: center; }
+.castle svg { height: 100%; width: auto; max-width: 100%; overflow: visible; display: block; filter: drop-shadow(0 5px 0 rgba(43,35,64,.18)); }
+.fort.p1 .castle svg, .fort.p2 .castle svg { transform: scaleX(-1); }
+.castle .flag { transform-box: fill-box; transform-origin: 0% 50%; animation: wave 1.1s ease-in-out infinite alternate; }
+@keyframes wave { from { transform: skewY(-6deg) scaleX(.92); } to { transform: skewY(6deg) scaleX(1.04); } }
+.castle .barrel { transform-box: fill-box; transform-origin: 15% 50%; animation: aimB 3s ease-in-out infinite alternate; }
+@keyframes aimB { from { transform: rotate(-4deg); } to { transform: rotate(5deg); } }
+.fcard {
+  width: 100%; background: rgba(255,255,255,.94); border: 3px solid var(--tc); border-radius: 16px; padding: 5px 10px 6px;
+  box-shadow: 0 4px 0 var(--tc-d, var(--ink)); display: flex; flex-direction: column; align-items: center; gap: 2px; position: relative;
+}
+.fname { font-family: var(--display); font-weight: 600; font-size: clamp(1rem, 2.1cqw, 1.8rem); color: var(--tc-d); line-height: 1.05; max-width: 100%; overflow-wrap: anywhere; }
+.fname .no { display: inline-block; min-width: 1.4em; margin-right: 6px; padding: 0 4px; border-radius: 7px; background: var(--tc); color: #fff; font-size: .75em; vertical-align: 2px; }
+.hearts { display: flex; flex-wrap: wrap; justify-content: center; gap: 1px; font-size: clamp(1rem, 2.3cqw, 2rem); line-height: 1.1; }
+.hearts .h { display: inline-block; }
+.hearts .h.off { filter: grayscale(1); opacity: .28; }
+.hearts .h.pop { animation: hpop .9s ease-out both; }
+@keyframes hpop { 0% { filter: none; opacity: 1; transform: scale(1); } 35% { transform: scale(1.8) rotate(-15deg); filter: none; opacity: 1; } 100% { transform: scale(1); filter: grayscale(1); opacity: .28; } }
+.hearts .h.gain { animation: hgain .8s cubic-bezier(.2,1.6,.5,1) both; }
+@keyframes hgain { from { transform: scale(0); } }
+.badges { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; font-size: clamp(.75rem, 1.3cqw, 1.05rem); font-weight: 900; min-height: 0; }
+.badges span { padding: 1px 8px; border-radius: 8px; background: #e3f4ff; color: #0b5c86; }
+.badges span.poi { background: #e6f7c9; color: #3f6b06; }
+.badges span.dead { background: #3a3150; color: #ffd6e0; }
+.badges span.skp { background: var(--bad); color: #fff; }
+.badges span.nz { background: var(--gold); color: var(--ink); }
+.fort.now .fcard { background: var(--tc); }
+.fort.now .fname { color: #fff; }
+.fort.now .fname .no { background: #fff; color: var(--tc-d); }
+.fort.now .fcard::after { content: "YOUR TURN"; position: absolute; left: 50%; transform: translateX(-50%); top: -13px; font-size: .68rem; letter-spacing: .12em; background: var(--ink); color: #fff; padding: 2px 8px; border-radius: 7px; white-space: nowrap; }
+.fort.p1.now .fcard::after, .fort.p3.now .fcard::after { top: auto; bottom: -13px; }
+.fort.now .castle svg { animation: nowBob 1s ease-in-out infinite alternate; }
+@keyframes nowBob { to { translate: 0 -5px; } }
+/* aim mode: pick a fort to fire at */
+.arena.aiming .fort.can { cursor: crosshair; }
+.arena.aiming .fort.can .castle::after { content: ""; position: absolute; left: 50%; top: 50%; width: 70%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; border: 5px dashed var(--bad); animation: aimRing 1.4s linear infinite; pointer-events: none; }
+@keyframes aimRing { to { transform: translate(-50%, -50%) rotate(360deg); } }
+.arena.aiming .fort.can:hover .castle svg { transform: scale(1.04); }
+.arena.aiming .fort.p1.can:hover .castle svg, .arena.aiming .fort.p2.can:hover .castle svg { transform: scaleX(-1) scale(1.04); }
+/* shield dome: faint while the fort has a shield, bright when it blocks */
+.dome { position: absolute; left: 50%; bottom: -4%; width: 108%; aspect-ratio: 1.25; transform: translateX(-50%); border-radius: 50% 50% 8% 8% / 70% 70% 8% 8%;
+  border: 4px solid rgba(76,201,240,.75); background: radial-gradient(ellipse at 50% 30%, rgba(255,255,255,.55), rgba(76,201,240,.18) 60%, rgba(76,201,240,.08)); opacity: 0; pointer-events: none; transition: opacity .3s; }
+.fort.shielded .dome { opacity: .75; animation: shimmer 2.2s ease-in-out infinite alternate; }
+@keyframes shimmer { to { opacity: .45; filter: hue-rotate(25deg); } }
+.fort.block .dome { opacity: 1 !important; animation: domeHit .8s ease-out; border-color: #fff; box-shadow: 0 0 30px 10px rgba(76,201,240,.7); }
+@keyframes domeHit { 0% { transform: translateX(-50%) scale(.9); } 30% { transform: translateX(-50%) scale(1.08); } 100% { transform: translateX(-50%) scale(1); } }
+/* poison: green bubbles rising */
+.bubbles { position: absolute; inset: 0; pointer-events: none; display: none; }
+.fort.poisoned .bubbles { display: block; }
+.bubbles i { position: absolute; bottom: 12%; width: 9%; aspect-ratio: 1; border-radius: 50%; background: rgba(138,201,38,.7); border: 2px solid rgba(63,107,6,.6); animation: bub 2.2s ease-in infinite; }
+.bubbles i:nth-child(1) { left: 22%; } .bubbles i:nth-child(2) { left: 48%; animation-delay: .7s; width: 6%; } .bubbles i:nth-child(3) { left: 70%; animation-delay: 1.4s; } .bubbles i:nth-child(4) { left: 36%; animation-delay: 1.1s; width: 5%; }
+@keyframes bub { from { transform: translateY(0); opacity: 0; } 20% { opacity: 1; } to { transform: translateY(-140%); opacity: 0; } }
+.fort.poisoned .castle svg { filter: drop-shadow(0 5px 0 rgba(43,35,64,.18)) hue-rotate(40deg) saturate(1.3); }
+.fort.shake .castle { animation: shake .6s; }
+@keyframes shake { 15% { transform: translate(-9px, 3px) rotate(-3deg); } 30% { transform: translate(8px, -3px) rotate(3deg); } 45% { transform: translate(-7px, 2px) rotate(-2deg); } 60% { transform: translate(5px, -1px) rotate(1deg); } 80% { transform: translate(-2px, 0); } }
+.fort.collapse .castle svg { animation: collapse 1.1s ease-in forwards; }
+@keyframes collapse { 0% { transform: none; } 20% { transform: rotate(-3deg); } 40% { transform: rotate(3deg) translateY(4%); } 100% { transform: translateY(45%) scaleY(.3) rotate(-4deg); opacity: .2; } }
+.fort.p1.collapse .castle svg, .fort.p2.collapse .castle svg { animation-name: collapseR; }
+@keyframes collapseR { 0% { transform: scaleX(-1); } 20% { transform: scaleX(-1) rotate(-3deg); } 40% { transform: scaleX(-1) rotate(3deg) translateY(4%); } 100% { transform: scaleX(-1) translateY(45%) scaleY(.3) rotate(-4deg); opacity: .2; } }
+.fort.fallen .castle svg.ruin { animation: ruinIn .6s ease-out; }
+@keyframes ruinIn { from { opacity: 0; transform: translateY(10%); } }
+.fort.p1.fallen .castle svg.ruin, .fort.p2.fallen .castle svg.ruin { animation-name: ruinInR; }
+@keyframes ruinInR { from { opacity: 0; transform: scaleX(-1) translateY(10%); } }
+.ghost { position: absolute; top: 2%; left: 50%; font-size: clamp(1.4rem, 3.4cqw, 3rem); animation: ghost 2.4s ease-in-out infinite; pointer-events: none; }
+@keyframes ghost { 0%, 100% { transform: translate(-80%, 0) rotate(-8deg); } 50% { transform: translate(-20%, -18%) rotate(8deg); } }
+.smoke { position: absolute; bottom: 30%; width: 14%; aspect-ratio: 1; border-radius: 50%; background: rgba(120,110,130,.45); animation: smoke 3s ease-out infinite; pointer-events: none; }
+.smoke.s2 { left: 60%; animation-delay: 1.5s; } .smoke.s1 { left: 30%; }
+@keyframes smoke { from { transform: translateY(0) scale(.5); opacity: .8; } to { transform: translateY(-160%) scale(1.6); opacity: 0; } }
+
+/* Effects layer */
+.fx { position: absolute; inset: 0; pointer-events: none; z-index: 8; }
+.shot { position: absolute; left: 0; top: 0; font-size: clamp(2rem, 5cqmin, 4rem); line-height: 1; will-change: transform; filter: drop-shadow(0 4px 2px rgba(0,0,0,.25)); }
+.shot.big { font-size: clamp(3rem, 8cqmin, 6rem); filter: drop-shadow(0 0 12px rgba(232,69,44,.9)); }
+.shot.poi { filter: drop-shadow(0 0 10px rgba(138,201,38,.95)); }
+.puff { position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; background: rgba(140,130,150,.55); animation: puff .9s ease-out forwards; }
+.puff.poi { background: rgba(138,201,38,.55); }
+.puff.big { width: 34px; height: 34px; margin: -17px 0 0 -17px; background: rgba(255,140,66,.5); }
+@keyframes puff { from { transform: scale(.4); opacity: .9; } to { transform: scale(2.2); opacity: 0; } }
+.boom { position: absolute; width: 0; height: 0; }
+.boom b { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); font-size: clamp(4rem, 13cqmin, 9rem); animation: boomE .8s ease-out forwards; }
+.boom.big b { font-size: clamp(6rem, 20cqmin, 14rem); }
+.boom i { position: absolute; left: 0; top: 0; width: 20px; height: 20px; margin: -10px; border-radius: 50%; border: 6px solid #ffb703; animation: ring .7s ease-out forwards; }
+.boom.poi i { border-color: #8ac926; } .boom.poi b { filter: hue-rotate(60deg); }
+@keyframes boomE { 0% { transform: translate(-50%, -50%) scale(.2); opacity: 1; } 50% { transform: translate(-50%, -50%) scale(1.15); opacity: 1; } 100% { transform: translate(-50%, -50%) scale(1.3); opacity: 0; } }
+@keyframes ring { to { transform: scale(14); opacity: 0; border-width: 1px; } }
+.spark { position: absolute; width: 8px; height: 8px; margin: -4px; border-radius: 50%; background: #fff; box-shadow: 0 0 10px 3px #4cc9f0; animation: spark .7s ease-out forwards; }
+@keyframes spark { to { transform: translate(var(--dx), var(--dy)); opacity: 0; } }
+.float { position: absolute; transform: translate(-50%, -50%); font-family: var(--display); font-weight: 700; font-size: clamp(1.6rem, 5cqmin, 3.4rem); color: var(--bad); -webkit-text-stroke: 2px #fff; paint-order: stroke; white-space: nowrap; animation: floatUp 1.6s ease-out forwards; }
+.float.good { color: var(--good); } .float.blue { color: #0b7fb3; } .float.poi { color: #4d8a06; }
+@keyframes floatUp { 0% { transform: translate(-50%, -20%) scale(.6); opacity: 0; } 15% { transform: translate(-50%, -50%) scale(1.15); opacity: 1; } 75% { opacity: 1; } 100% { transform: translate(-50%, -150%) scale(1); opacity: 0; } }
+.rise { position: absolute; font-size: clamp(1.4rem, 4cqmin, 2.6rem); animation: rise 1.4s ease-out forwards; }
+@keyframes rise { from { transform: translate(-50%, 0) scale(.4); opacity: 0; } 20% { opacity: 1; } to { transform: translate(calc(-50% + var(--dx)), -160px) scale(1.1); opacity: 0; } }
+.bolt { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.bolt path { fill: none; stroke: #fff36b; stroke-width: 9; stroke-linejoin: round; filter: drop-shadow(0 0 10px #ffd000) drop-shadow(0 0 4px #fff); animation: boltA .7s steps(2, end) forwards; }
+@keyframes boltA { 0% { opacity: 1; } 40% { opacity: .3; } 60% { opacity: 1; } 100% { opacity: 0; } }
+.flash { position: absolute; inset: 0; background: #fffbd6; animation: flash .5s ease-out forwards; }
+@keyframes flash { from { opacity: .85; } to { opacity: 0; } }
+.dust { position: absolute; width: 40px; height: 40px; margin: -20px; border-radius: 50%; background: rgba(170,150,130,.7); animation: dust 1.3s ease-out forwards; }
+@keyframes dust { from { transform: translate(0, 0) scale(.5); opacity: .9; } to { transform: translate(var(--dx), var(--dy)) scale(2.6); opacity: 0; } }
+
+/* Centre: whose turn, the wheel, what happened */
+.center {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 5;
+  width: min(46cqw, 640px); max-height: 96%; overflow: hidden auto;
+  background: rgba(255,255,255,.95); border: 4px solid var(--ink); border-radius: 26px; box-shadow: 8px 8px 0 var(--ink);
+  padding: clamp(10px, 2cqmin, 22px); display: flex; flex-direction: column; align-items: center; gap: clamp(6px, 1.4cqmin, 14px); text-align: center;
+}
+.cteam { font-family: var(--display); font-weight: 600; font-size: clamp(1.4rem, 3.4cqw, 2.8rem); color: #fff; background: var(--tc); padding: 2px 20px; border-radius: 14px; max-width: 100%; overflow-wrap: anywhere; line-height: 1.15; }
+.csay { font-size: clamp(1.1rem, 2.4cqw, 2rem); font-weight: 900; margin: 0; line-height: 1.25; text-wrap: balance; }
+.cnote { font-size: clamp(.9rem, 1.5cqw, 1.2rem); color: var(--ink-soft); margin: 0; line-height: 1.35; }
+.revenge { font-weight: 900; color: #fff; background: #3a3150; padding: 3px 12px; border-radius: 10px; font-size: clamp(.85rem, 1.5cqw, 1.15rem); }
+.cbtn { font-size: clamp(1.3rem, 2.6cqw, 2.1rem); }
+.wheel-wrap { position: relative; width: min(46cqh, 34cqw, 360px); aspect-ratio: 1; flex-shrink: 0; }
+.wheel-wrap .wheel { width: 100%; height: 100%; display: block; transition: transform 3.6s cubic-bezier(.12,.75,.12,1); }
+.wheel-wrap .pin { position: absolute; left: 50%; top: -4%; width: 13%; transform: translateX(-50%); z-index: 2; filter: drop-shadow(0 3px 0 rgba(0,0,0,.25)); }
+.wheel-wrap .pin.tick { animation: pinTick .12s; }
+@keyframes pinTick { 50% { transform: translateX(-50%) rotate(-18deg); } }
+.wheel-wrap.idle .wheel { animation: wheelIdle 8s linear infinite; }
+@keyframes wheelIdle { from { rotate: 0deg; } to { rotate: 360deg; } }
+.prize { display: flex; flex-direction: column; align-items: center; gap: 6px; animation: prizeIn .55s cubic-bezier(.2,1.7,.5,1); }
+@keyframes prizeIn { from { transform: scale(.2) translateY(40px); opacity: 0; } }
+.prize .chip { display: inline-flex; align-items: center; gap: 12px; font-family: var(--display); font-weight: 600; font-size: clamp(2rem, 5.4cqw, 4.4rem); line-height: 1; padding: 8px 24px; border-radius: 20px; border: 4px solid var(--ink); background: var(--ic); color: var(--ink); box-shadow: 0 6px 0 var(--ink); }
+.prize .chip .e { font-size: 1.15em; }
+.targets { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.pick { font-family: var(--display); font-weight: 600; font-size: clamp(1.1rem, 2.2cqw, 1.7rem); padding: 8px 16px; border-radius: 14px; border: 3px solid var(--ink); background: var(--tc); color: #fff; box-shadow: 0 4px 0 var(--ink); line-height: 1.1; }
+.pick small { display: block; font-family: var(--body); font-size: .62em; font-weight: 900; opacity: .95; }
+.pick:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
+.pick kbd { background: rgba(255,255,255,.28); border-color: rgba(255,255,255,.55); margin: 0 6px 0 0; }
+.log { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; font-size: clamp(1rem, 1.9cqw, 1.5rem); font-weight: 900; }
+.log li { animation: fadeUp .4s both; }
+.log li:nth-child(2) { animation-delay: .15s; } .log li:nth-child(3) { animation-delay: .3s; } .log li:nth-child(4) { animation-delay: .45s; }
+@keyframes fadeUp { from { transform: translateY(14px); opacity: 0; } }
+.keys { font-size: .82rem; color: var(--ink-soft); margin: 0; }
+
+/* ---------- Overlays + question ---------- */
+.overlay {
+  position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 20; display: flex; align-items: center; justify-content: center;
+  background: rgba(43, 35, 64, .55);
+  padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+}
+.qbox {
+  width: min(1180px, 100%); max-height: 100%; overflow-y: auto;
+  background: var(--card); border: 4px solid var(--ink); border-radius: 24px; box-shadow: 10px 10px 0 var(--ink);
+  padding: clamp(16px, 2.6vw, 34px); display: flex; flex-direction: column; gap: 18px;
+  animation: pop .22s ease-out;
+}
+@keyframes pop { from { transform: scale(.94); opacity: 0; } to { transform: none; opacity: 1; } }
+.qhead { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.qteam { font-family: var(--display); font-weight: 600; font-size: clamp(1.2rem, 2vw, 1.7rem); color: #fff; background: var(--tc); padding: 4px 14px; border-radius: 12px; }
+.qnum { color: var(--ink-soft); margin-right: auto; }
+.qkeys { color: var(--ink-soft); font-size: .9rem; }
+.timer { width: 100%; height: 10px; border-radius: 6px; background: var(--paper); overflow: hidden; }
+.timer i { display: block; height: 100%; width: 100%; background: var(--good); transform-origin: left; }
+.qbody { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: center; }
+.qbody.has-fig { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+.fig { background: var(--paper); border-radius: 18px; padding: 10px; display: flex; justify-content: center; }
+.fig svg { width: 100%; height: auto; max-height: 46vh; }
+.fig img { max-width: 100%; max-height: 40vh; border-radius: 12px; display: block; margin: 0 auto; }
+.qmain { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.qtext { font-size: clamp(1.6rem, 3.1vw, 2.7rem); line-height: 1.2; font-weight: 900; margin: 0; text-wrap: balance; }
+.opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.opt {
+  display: flex; align-items: center; gap: 14px; text-align: left;
+  border: 3px solid var(--ink); background: #fff; border-radius: 16px; padding: 12px 16px;
+  font-size: clamp(1.25rem, 2.3vw, 2rem); font-weight: 900; line-height: 1.15; min-height: 3.2em;
+  box-shadow: 0 4px 0 var(--ink); transition: transform .08s, box-shadow .08s, background .15s;
+}
+.opt:hover:not(:disabled) { background: #fff3dc; }
+.opt:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
+.opt .k { flex-shrink: 0; width: 1.7em; height: 1.7em; border-radius: 10px; display: flex; align-items: center; justify-content: center; background: var(--ink); color: #fff; font-family: var(--display); font-weight: 600; font-size: .8em; }
+.opt .ot { min-width: 0; overflow-wrap: anywhere; }
+.opt:disabled { cursor: default; }
+.opt.right { background: #d8f5e7; border-color: var(--good); box-shadow: 0 4px 0 var(--good); }
+.opt.right .k { background: var(--good); }
+.opt.wrong { background: #fde0e3; border-color: var(--bad); box-shadow: 0 4px 0 var(--bad); }
+.opt.wrong .k { background: var(--bad); }
+.opt.dim { opacity: .45; }
+.feedback { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding: 14px 18px; border-radius: 16px; }
+.feedback.ok { background: #d8f5e7; color: #0d5a3c; }
+.feedback.no { background: #fde0e3; color: #8a1c2a; }
+.feedback .big { font-family: var(--display); font-weight: 600; font-size: clamp(1.6rem, 3vw, 2.4rem); }
+.feedback .why { font-size: clamp(1.05rem, 1.7vw, 1.4rem); flex: 1 1 260px; min-width: 0; }
+.feedback .btn-big { font-size: 1.3rem; padding: 8px 18px; }
+.qfoot { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
+.link { background: none; border: none; color: var(--ink-soft); text-decoration: underline; font-weight: 800; padding: 4px; }
+
+/* ---------- Banner + win ---------- */
+.banner {
+  position: fixed; left: 50%; top: 38%; z-index: 30; transform: translate(-50%, -50%);
+  font-family: var(--display); font-weight: 600; font-size: clamp(2rem, 6vw, 5rem); color: #fff; text-align: center;
+  background: var(--accent); border: 5px solid var(--ink); border-radius: 22px; padding: 14px 34px;
+  box-shadow: 8px 8px 0 var(--ink); pointer-events: none; max-width: calc(100% - 32px);
+  animation: bannerIn .35s cubic-bezier(.2, 1.6, .5, 1);
+}
+.banner.miss { background: #fff; color: var(--ink); }
+.banner.dark { background: #3a3150; color: #ffd6e0; }
+.banner small { display: block; font-size: .4em; font-family: var(--body); font-weight: 900; }
+@keyframes bannerIn { from { transform: translate(-50%, -50%) scale(.3) rotate(-6deg); opacity: 0; } }
+.winbox { text-align: center; align-items: center; }
+.winbox h2 { font-size: clamp(2.4rem, 6vw, 4.6rem); color: var(--accent); }
+.rank { display: flex; flex-direction: column; gap: 8px; width: min(560px, 100%); }
+.rteam { display: grid; grid-template-columns: 2.2em minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 14px; border: 3px solid var(--tc); background: var(--tc-l); text-align: left; }
+.rteam .pl { font-family: var(--display); font-weight: 600; font-size: 1.6rem; color: var(--tc-d); }
+.rteam .nm { font-weight: 900; font-size: 1.3rem; overflow-wrap: anywhere; }
+.rteam .nm small { display: block; font-size: .8rem; color: var(--ink-soft); }
+.rteam .hp { font-size: 1.3rem; white-space: nowrap; }
+.rteam.top { box-shadow: 0 0 0 4px var(--gold); }
+#confetti { position: fixed; top: 0; left: 0; pointer-events: none; z-index: 40; width: 100%; height: 100%; }
+
+/* ---------- Teacher panel + cards ---------- */
+.tbox { width: min(1000px, 100%); }
+.tbox h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); }
+.trows { display: flex; flex-direction: column; gap: 8px; }
+.trow { display: grid; grid-template-columns: minmax(130px, 1.1fr) auto auto; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 16px; background: var(--tc-l, #f6f2fb); border: 3px solid var(--tc-m, #ddd); }
+.trow .tn { font-family: var(--display); font-weight: 600; font-size: 1.5rem; color: var(--tc-d, var(--ink)); min-width: 0; overflow-wrap: anywhere; }
+.trow .tn small { display: block; font-family: var(--body); font-size: .8rem; color: var(--ink-soft); font-weight: 800; }
+.tbtn { border: 3px solid var(--ink); border-radius: 14px; padding: 10px 14px; font-weight: 900; font-size: 1.1rem; background: #fff; box-shadow: 0 4px 0 var(--ink); line-height: 1.1; }
+.tbtn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
+.tbtn:disabled { opacity: .4; cursor: default; }
+.tbtn small { display: block; font-size: .7rem; font-weight: 800; opacity: .8; }
+.tbtn.noisy { background: var(--gold); }
+.tbtn.good { background: #2ecc71; color: #fff; }
+.tbtn.sm { padding: 6px 10px; font-size: .95rem; box-shadow: 0 3px 0 var(--ink); }
+.tmore { display: flex; gap: 6px; flex-wrap: wrap; grid-column: 1 / -1; justify-content: flex-end; }
+.tmore span { align-self: center; font-size: .8rem; color: var(--ink-soft); font-weight: 800; margin-right: 4px; }
+.tladder { margin: 0; color: var(--ink-soft); font-size: 1rem; line-height: 1.45; }
+.tladder b { color: var(--ink); }
+.tfoot { display: flex; gap: 10px; justify-content: space-between; flex-wrap: wrap; align-items: center; }
+.fxlayer { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 36; display: flex; align-items: center; justify-content: center; padding: 16px; cursor: pointer; background: rgba(20,15,35,.55); }
+.tcard { width: min(420px, 80vw); padding: 28px 24px 30px; border-radius: 26px; border: 6px solid #fff; box-shadow: 0 18px 40px rgba(0,0,0,.4); text-align: center; color: var(--ink); animation: cardIn .6s cubic-bezier(.2,1.5,.5,1); }
+.tcard .ct { font-family: var(--display); font-weight: 600; font-size: clamp(1rem, 2vw, 1.4rem); letter-spacing: .14em; text-transform: uppercase; opacity: .8; }
+.tcard .cn { font-family: var(--display); font-weight: 600; font-size: clamp(2.2rem, 6vw, 4rem); line-height: 1.05; margin: 10px 0; overflow-wrap: anywhere; }
+.tcard .cw { font-size: clamp(1.4rem, 3.4vw, 2.4rem); font-weight: 900; }
+.tcard.warn { background: #ffd23f; }
+.tcard.minus { background: #ff9f43; }
+.tcard.skip { background: #e8452c; color: #fff; }
+.tcard.praise { background: #2ecc71; color: #fff; }
+@keyframes cardIn { from { transform: translateY(-60vh) rotate(-25deg); } 70% { transform: rotate(4deg); } }
+
+/* ---------- How to play ---------- */
+#intro { z-index: 25; }
+.ibox { width: min(1120px, 100%); min-height: min(620px, 100%); }
+.ihead { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.ihead .step { font-weight: 900; color: var(--ink-soft); letter-spacing: .1em; text-transform: uppercase; font-size: .9rem; }
+#iSlides { flex: 1; display: flex; align-items: center; }
+.slide { display: none; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: center; flex: 1; width: 100%; }
+.slide.on { display: grid; }
+.slide h2 { font-size: clamp(2.2rem, 5vw, 4rem); line-height: 1.02; color: var(--accent); margin-bottom: 14px; }
+.slide .say { font-size: clamp(1.4rem, 2.8vw, 2.3rem); font-weight: 900; line-height: 1.3; margin: 0; }
+.slide .say + .say { margin-top: 12px; color: var(--ink-soft); font-size: clamp(1.15rem, 2.2vw, 1.8rem); }
+.slide .art { background: var(--paper); border-radius: 22px; padding: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; min-height: 260px; }
+.slide .art svg { width: 100%; height: auto; max-height: 40vh; overflow: visible; }
+.slide.on .txt { animation: fadeUp .45s both; }
+.slide.on .art { animation: pop .4s .1s both; }
+.idots { display: flex; gap: 8px; justify-content: center; }
+.idots i { width: 14px; height: 14px; border-radius: 50%; background: var(--line); display: block; }
+.idots i.on { background: var(--accent); width: 34px; border-radius: 8px; }
+.inav { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.art-forts { display: flex; gap: 18px; align-items: flex-end; width: 100%; max-width: 460px; }
+.art-forts > div { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.art-forts .hearts { font-size: clamp(1rem, 2vw, 1.6rem); }
+.art-forts svg.r { transform: scaleX(-1); }
+.items-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; }
+.items-list div { display: flex; align-items: center; gap: 10px; background: #fff; border: 3px solid var(--line); border-radius: 14px; padding: 6px 10px; font-size: clamp(.9rem, 1.6vw, 1.2rem); font-weight: 800; line-height: 1.2; text-align: left; }
+.items-list div b { font-size: 1.7em; }
+.items-list div span strong { display: block; font-family: var(--display); font-weight: 600; font-size: 1.1em; }
+.slide.on .items-list div { animation: fadeUp .4s both; }
+.slide.on .items-list div:nth-child(2) { animation-delay: .1s; } .slide.on .items-list div:nth-child(3) { animation-delay: .2s; } .slide.on .items-list div:nth-child(4) { animation-delay: .3s; }
+.slide.on .items-list div:nth-child(5) { animation-delay: .4s; } .slide.on .items-list div:nth-child(6) { animation-delay: .5s; } .slide.on .items-list div:nth-child(7) { animation-delay: .6s; }
+.cards-art { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: 100%; }
+.cards-art div { border-radius: 16px; padding: 14px 10px; text-align: center; font-weight: 900; font-size: clamp(1rem, 1.9vw, 1.45rem); border: 4px solid #fff; box-shadow: 0 6px 14px rgba(0,0,0,.18); line-height: 1.2; }
+.cards-art div small { display: block; font-size: .7em; opacity: .8; letter-spacing: .08em; text-transform: uppercase; }
+.cards-art .c1 { background: #ffd23f; } .cards-art .c2 { background: #ff9f43; } .cards-art .c3 { background: #e8452c; color: #fff; } .cards-art .c4 { background: #2ecc71; color: #fff; }
+.slide.on .cards-art div { animation: cardIn .6s both cubic-bezier(.2,1.5,.5,1); }
+.slide.on .cards-art div:nth-child(2) { animation-delay: .35s; }
+.slide.on .cards-art div:nth-child(3) { animation-delay: .7s; }
+.slide.on .cards-art div:nth-child(4) { animation-delay: 1.05s; }
+.pts-list { display: grid; gap: 10px; width: 100%; }
+.pts-list div { display: flex; justify-content: space-between; gap: 12px; align-items: center; background: #fff; border-radius: 14px; padding: 10px 16px; font-size: clamp(1.05rem, 2vw, 1.55rem); font-weight: 900; border: 3px solid var(--line); text-align: left; }
+.pts-list div b { font-family: var(--display); font-weight: 600; color: var(--good); font-size: 1.1em; white-space: nowrap; }
+.slide.on .pts-list div { animation: fadeUp .4s both; }
+.slide.on .pts-list div:nth-child(2) { animation-delay: .25s; }
+.slide.on .pts-list div:nth-child(3) { animation-delay: .5s; }
+.a-shot { animation: aShot 2.4s ease-in-out infinite; }
+@keyframes aShot { 0% { transform: translate(0, 0); opacity: 0; } 10% { opacity: 1; } 50% { transform: translate(130px, -70px); } 85% { transform: translate(260px, 0); opacity: 1; } 90%, 100% { transform: translate(260px, 0); opacity: 0; } }
+.a-boom { transform-box: fill-box; transform-origin: center; animation: aBoom 2.4s infinite; }
+@keyframes aBoom { 0%, 82% { transform: scale(0); opacity: 0; } 88% { transform: scale(1.2); opacity: 1; } 100% { transform: scale(1.4); opacity: 0; } }
+
+@media (min-width: 861px) and (max-height: 820px) {
+  #setup { padding-block: 10px; }
+  .setup-card { width: min(1120px, 100%); grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr); gap: 22px; padding: 16px 24px; }
+  .hero { gap: 8px; }
+  .hero h1 { font-size: clamp(2rem, 4vw, 3rem); }
+  .hero .forts { max-width: 230px; }
+  .howto { font-size: .95rem; line-height: 1.4; }
+  .settings { gap: 8px; }
+  .field { gap: 5px; }
+  .seg { gap: 6px; }
+  .seg button { padding: 5px 11px; font-size: .95rem; }
+  .seg button small { display: inline; margin-left: 4px; }
+  .team-names input { padding: 5px 8px; }
+  details.custom { padding: 6px 10px; }
+  .btn-big { font-size: 1.35rem; padding: 9px 22px; }
+}
+@media (min-width: 861px) and (max-height: 640px) { .hero .forts { display: none; } }
+@media (max-width: 860px) {
+  .setup-card { grid-template-columns: minmax(0, 1fr); }
+  .qbody.has-fig { grid-template-columns: minmax(0, 1fr); }
+  .slide { grid-template-columns: minmax(0, 1fr); }
+  .slide .art { min-height: 0; }
+  .trow { grid-template-columns: minmax(0, 1fr); }
+  .center { width: min(56cqw, 640px); }
+}
+@media (max-width: 520px) {
+  .opts { grid-template-columns: minmax(0, 1fr); }
+  .team-names { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+<main id="setup">
+  <div class="setup-card">
+    <section class="hero">
+      <h1>Fort<span>Battle</span></h1>
+      <div class="forts" id="heroForts" aria-hidden="true"></div>
+      <ol class="howto">
+        <li>Every team has a <b>fort</b> with hearts.</li>
+        <li>Answer <b>correctly</b> to spin the wheel. Wrong answer: no spin.</li>
+        <li>Fire cannonballs, bombs, lightning or poison at other forts. Or get a shield or a potion!</li>
+        <li>0 hearts: the fort falls, but the team can still take <b>revenge</b>.</li>
+        <li><b>Last fort standing</b> wins. Time's up: most hearts wins.</li>
+      </ol>
+    </section>
+    <section class="settings">
+      <div class="field"><span class="label">Teams</span><div class="seg" id="segTeams"></div></div>
+      <div class="field"><span class="label">Team names</span><div class="team-names" id="teamNames"></div></div>
+      <div class="field"><span class="label">Pick a student</span><div id="pkField"></div></div>
+      <div class="field"><span class="label">Hearts per fort</span><div class="seg" id="segHearts"></div></div>
+      <div class="field"><span class="label">Rounds</span><div class="seg" id="segRounds"></div></div>
+      <div class="field"><span class="label">Time to answer</span><div class="seg" id="segTimer"></div></div>
+      <div class="field"><span class="label">Questions</span><div class="seg" id="segSet"></div>
+        <div class="lib-row" id="libRow" hidden><select id="libSel" aria-label="Question set from the library"></select><span id="libStatus"></span></div></div>
+      <div class="field"><span class="label">How to play</span><div class="seg" id="segIntro"></div></div>
+      <details class="custom" id="customBox">
+        <summary>Write my own questions</summary>
+        <p>One question per line: <code>question | right answer | wrong answer | wrong answer</code>. You can add 1 to 3 wrong answers. Saved on this device only.</p>
+        <textarea id="customText" spellcheck="false" placeholder="What is 7 × 8? | 56 | 54 | 64 | 48&#10;What is the past tense of &quot;go&quot;? | went | goed | gone"></textarea>
+        <div id="customStatus"></div>
+      </details>
+      <div class="start-row">
+        <button class="btn-big" id="btnStart">Start game</button>
+        <button class="btn-big alt" id="btnResume" hidden>Continue last game</button>
+        <a class="to-kho" href="../">← Game library</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div id="game" hidden>
+  <header class="topbar">
+    <h2><span>Fort Battle</span><span class="rnd" id="roundTag"></span><small class="setname" id="setName"></small></h2>
+    <button class="tool teacher" id="btnTeacher">Teacher</button>
+    <button class="tool" id="btnHow">How to play</button>
+    <button class="tool" id="btnSound">Sound: on</button>
+    <button class="tool" id="btnFull">Full screen</button>
+    <button class="tool endg" id="btnEnd">End game</button>
+    <button class="tool" id="btnNew">New game</button>
+  </header>
+  <div class="arena" id="arena">
+    <div class="sun"></div><div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div><div class="grass-tuft"></div>
+    <div id="forts"></div>
+    <div class="center" id="center"></div>
+    <div class="fx" id="fx"></div>
+  </div>
+</div>
+
+<div class="overlay" id="qOverlay" hidden>
+  <div class="qbox" role="dialog" aria-modal="true" aria-labelledby="qText">
+    <div class="qhead">
+      <span class="qteam" id="qTeam"></span>
+      <span class="qnum" id="qNum"></span>
+      <span class="qkeys">Keys 1–4 or A–D</span>
+    </div>
+    <div class="timer" id="qTimer" hidden><i id="qTimerBar"></i></div>
+    <div class="qbody" id="qBody">
+      <div class="fig" id="qFig" hidden></div>
+      <div class="qmain">
+        <p class="qtext" id="qText"></p>
+        <div class="opts" id="qOpts"></div>
+      </div>
+    </div>
+    <div class="feedback" id="qFeedback" hidden></div>
+    <div class="qfoot" id="qFoot">
+      <button class="link" id="btnSwap">Different question</button>
+      <button class="link" id="btnCancel">Not now</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="winOverlay" hidden>
+  <div class="qbox winbox" role="dialog" aria-modal="true" aria-labelledby="winTitle">
+    <h2 id="winTitle"></h2>
+    <p class="qtext" id="winSub" style="font-size:clamp(1.2rem,2.2vw,1.8rem)"></p>
+    <div class="rank" id="winRank"></div>
+    <div class="start-row" style="justify-content:center">
+      <button class="btn-big" id="btnAgain">Play again</button>
+      <button class="btn-big alt" id="btnSetup">Settings</button>
+      <button class="btn-big alt" id="btnLook">See the forts</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="teacherOverlay" hidden>
+  <div class="qbox tbox" role="dialog" aria-modal="true" aria-labelledby="tTitle">
+    <h2 id="tTitle">Teacher's tools</h2>
+    <p class="tladder"><b>Too noisy</b> (each time): 1st = yellow card (warning) · 2nd = −1 heart · 3rd and more = skip a turn. <b>Quiet: +1 shield</b> = a reward for a calm, kind team.</p>
+    <div class="trows" id="tRows"></div>
+    <div id="lvTimer"></div>
+    <div id="lvRounds"></div>
+    <div id="lvHearts"></div>
+    <div id="pkTeacher"></div>
+    <div class="tfoot">
+      <button class="link" id="btnUndo" disabled>Undo last action</button>
+      <button class="btn-big" id="btnTClose">Close</button>
+    </div>
+  </div>
+</div>
+
+<div class="fxlayer" id="cardFx" hidden></div>
+
+<div class="overlay" id="intro" hidden>
+  <div class="qbox ibox" role="dialog" aria-modal="true" aria-label="How to play">
+    <div class="ihead"><span class="step" id="iStep"></span><button class="link" id="btnISkip">Skip</button></div>
+    <div id="iSlides"></div>
+    <div class="idots" id="iDots"></div>
+    <div class="inav">
+      <button class="btn-big alt" id="btnIBack">Back</button>
+      <button class="btn-big" id="btnINext">Next</button>
+    </div>
+  </div>
+</div>
+<canvas id="confetti" hidden></canvas>
+
+<script src="../kho.js"></script>
+<script>
+"use strict";
+const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const $ = (id) => document.getElementById(id);
+const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+const wait = (ms) => new Promise(r => setTimeout(r, reduced() ? Math.min(ms, 120) : ms));
+
+/* =====================================================================
+   SETTINGS
+   ===================================================================== */
+const TEAM_DEFAULT = [["Stars", "#e0457b"], ["Rockets", "#2563c9"], ["Turtles", "#178a5c"], ["Tigers", "#e0661b"]];
+const TIMERS = [0, 20, 30, 45];
+const HEARTS = [3, 5, 7];
+const ROUNDS = [[5, "5"], [8, "8"], [10, "10"], [15, "15"], [0, "No limit"]];
+const STORE = "fort-battle-v1";
+
+/* The wheel. Each entry is one slice, so an item that appears more often comes up more often.
+   Attack items are a bit more common than shield / potion, so a game does not drag on. */
+const ITEMS = {
+  cannon:    { ic: "💣", name: "Cannonball", say: "Fire at a fort: −1 heart", col: "#ffb37a", target: true, dmg: 1 },
+  bomb:      { ic: "💥", name: "Big Bomb", say: "Fire at a fort: −2 hearts", col: "#ff7b6b", target: true, dmg: 2 },
+  lightning: { ic: "⚡", name: "Lightning", say: "Every other fort: −1 heart", col: "#ffe066" },
+  poison:    { ic: "☠️", name: "Poison", say: "A fort loses 1 heart on each of its next 2 turns", col: "#b8e07a", target: true },
+  shield:    { ic: "🛡️", name: "Shield", say: "Blocks the next shot at your fort", col: "#8fd8f5" },
+  potion:    { ic: "❤️", name: "Potion", say: "+1 heart for your fort", col: "#ffb3cb" },
+  oops:      { ic: "😅", name: "Oops", say: "Nothing this time!", col: "#e4def0" },
+};
+const WHEEL = ["cannon", "shield", "bomb", "potion", "cannon", "poison", "lightning", "shield", "cannon", "potion", "poison", "oops"];
+const WHEEL_REVENGE = ["cannon", "bomb", "poison", "cannon", "lightning", "oops", "cannon", "poison", "bomb", "cannon"];
+
+const store = {
+  get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+};
+let prefs = Object.assign({ teams: 4, hearts: 5, rounds: 8, timer: 0, set: "lib", lib: "", names: TEAM_DEFAULT.map(t => t[0]), custom: "", sound: true, intro: 1 }, store.get(STORE + "-prefs") || {});
+if (prefs.teams < 2) prefs.teams = 2;
+let S = null;               // game state (saved on this device)
+let curQ = null, locked = false, timerId = null, newArm = 0, endArm = 0, busy = false;
+
+function mixHex(a, b, t) {
+  const p = (h) => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  const A = p(a), B = p(b);
+  return "#" + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, "0")).join("");
+}
+const teamStyle = (c) => `--tc:${c};--tc-l:${mixHex(c, "#ffffff", .87)};--tc-m:${mixHex(c, "#ffffff", .65)};--tc-d:${mixHex(c, "#000000", .35)}`;
+
+/* =====================================================================
+   QUESTIONS: library sets (games/bo/, read by kho.js) or the teacher's own
+   ===================================================================== */
+const LIB = { list: null, id: "", set: null, deck: null, err: "" };
+async function loadLibList() {
+  if (!window.KHO) { LIB.list = []; return; }
+  try { LIB.list = await KHO.list(); } catch (e) { LIB.list = []; LIB.err = "Can't load the library. Check the internet."; }
+}
+async function loadLib(id) {
+  if (!id || !window.KHO) return false;
+  if (LIB.id === id && LIB.deck && LIB.deck.size) return true;
+  try {
+    const set = await KHO.load(id), deck = KHO.deck(set);
+    if (!deck.size) throw new Error("empty");
+    Object.assign(LIB, { id, set, deck, err: "" });
+    return true;
+  } catch (e) { Object.assign(LIB, { id, set: null, deck: null, err: "Can't load this question set. Check the internet." }); return false; }
+}
+function parseCustom(text) {
+  return String(text || "").split("\n").map(l => l.split("|").map(s => s.trim())).filter(p => p.length >= 3 && p[0] && p[1] && p.slice(2).some(Boolean))
+    .map(p => ({ q: p[0], a: p[1], w: p.slice(2, 5).filter(Boolean) }));
+}
+let customDeck = [];
+function customQuestion(list) {
+  if (!customDeck.length) customDeck = shuffle(list);
+  const it = customDeck.pop(), opts = shuffle([it.a, ...it.w]);
+  return { text: it.q, options: opts, answer: opts.indexOf(it.a), explain: it.a };
+}
+function nextQuestion() {
+  if (S.set === "custom") { const list = parseCustom(prefs.custom); return list.length ? customQuestion(list) : null; }
+  return LIB.deck ? LIB.deck.next() : null;
+}
+function setLabel(set) {
+  if (set === "custom") return "My questions";
+  return LIB.set ? (LIB.set.short || LIB.set.title || "") : "";
+}
+
+/* =====================================================================
+   PICTURES: fort, ruins, wheel
+   ===================================================================== */
+function fortSVG(color) {
+  const ink = "#2b2340", st = "#cdc6db", st2 = "#b6aec8";
+  const bat = (x, y, w) => { let d = ""; for (let k = 0; k < w; k += 12) d += `<rect x="${x + k}" y="${y - 9}" width="7" height="10" fill="${st}" stroke="${ink}" stroke-width="2.5"/>`; return d; };
+  return `<svg viewBox="0 0 220 180" aria-hidden="true">
+    <ellipse cx="110" cy="172" rx="104" ry="9" fill="rgba(43,35,64,.18)"/>
+    <g class="barrel"><rect x="150" y="74" width="54" height="16" rx="7" fill="#3a3150" stroke="${ink}" stroke-width="3"/><rect x="196" y="71" width="9" height="22" rx="3" fill="#3a3150" stroke="${ink}" stroke-width="3"/></g>
+    <circle cx="160" cy="94" r="11" fill="#7a5235" stroke="${ink}" stroke-width="3"/>
+    <rect x="58" y="78" width="104" height="92" fill="${st2}" stroke="${ink}" stroke-width="3.5"/>
+    ${bat(60, 78, 100)}
+    <rect x="16" y="40" width="50" height="130" rx="3" fill="${st}" stroke="${ink}" stroke-width="3.5"/>
+    ${bat(17, 40, 48)}
+    <rect x="154" y="58" width="44" height="112" rx="3" fill="${st}" stroke="${ink}" stroke-width="3.5"/>
+    ${bat(155, 58, 42)}
+    <path d="M90 170v-34a20 20 0 0 1 40 0v34z" fill="#6b4630" stroke="${ink}" stroke-width="3.5"/>
+    <path d="M98 170v-30M110 170v-36M122 170v-30" stroke="${ink}" stroke-width="2" opacity=".5"/>
+    <rect x="34" y="70" width="14" height="22" rx="7" fill="#3a3150"/><rect x="169" y="88" width="13" height="20" rx="6.5" fill="#3a3150"/>
+    <path d="M64 92h92v18H64z" fill="${color}" stroke="${ink}" stroke-width="3"/>
+    <path d="M70 110l8 12 8-12M134 110l8 12 8-12" fill="${color}" stroke="${ink}" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M20 120h44M20 146h44M156 130h40M60 140h28M132 150h26" stroke="${ink}" stroke-width="2" opacity=".25"/>
+    <path d="M41 30V4" stroke="${ink}" stroke-width="3.5" stroke-linecap="round"/>
+    <path class="flag" d="M43 5h34l-8 9 8 9H43z" fill="${color}" stroke="${ink}" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M176 48V26" stroke="${ink}" stroke-width="3" stroke-linecap="round"/>
+    <path class="flag" d="M178 27h22l-6 7 6 7h-22z" fill="${color}" stroke="${ink}" stroke-width="2.6" stroke-linejoin="round"/>
+  </svg>`;
+}
+function ruinSVG(color) {
+  const ink = "#2b2340", st = "#bdb5cb", st2 = "#a39bb5";
+  return `<svg class="ruin" viewBox="0 0 220 180" aria-hidden="true">
+    <ellipse cx="110" cy="172" rx="104" ry="9" fill="rgba(43,35,64,.18)"/>
+    <path d="M16 170V112l10-8 8 10 10-14 8 9 14-5v66z" fill="${st}" stroke="${ink}" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M58 170v-30l14 6 12-10 16 8 14-6 18 10 16-4 14 8v18z" fill="${st2}" stroke="${ink}" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M154 170v-46l12 6 10-12 12 10 10-4v46z" fill="${st}" stroke="${ink}" stroke-width="3.5" stroke-linejoin="round"/>
+    <g fill="${st}" stroke="${ink}" stroke-width="2.5"><rect x="70" y="156" width="18" height="12" rx="3" transform="rotate(-12 79 162)"/><rect x="112" y="158" width="15" height="11" rx="3" transform="rotate(18 119 163)"/><rect x="138" y="160" width="13" height="10" rx="3"/><rect x="32" y="160" width="14" height="10" rx="3" transform="rotate(25 39 165)"/></g>
+    <path d="M100 166l40-22" stroke="${ink}" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M140 144l18 6-4 10-18-4z" fill="${color}" stroke="${ink}" stroke-width="2.6" stroke-linejoin="round" opacity=".85"/>
+    <path d="M28 150l12-10M170 150l10-8M88 156l8-6" stroke="${ink}" stroke-width="2" opacity=".35"/>
+  </svg>`;
+}
+function wheelSVG(slices) {
+  const n = slices.length, R = 100, seg = 360 / n;
+  const pt = (a, r) => [110 + r * Math.sin(a * Math.PI / 180), 110 - r * Math.cos(a * Math.PI / 180)];
+  let out = "";
+  slices.forEach((k, i) => {
+    const a0 = i * seg, a1 = a0 + seg, [x0, y0] = pt(a0, R), [x1, y1] = pt(a1, R), [tx, ty] = pt(a0 + seg / 2, R * .66);
+    out += `<path d="M110 110L${x0.toFixed(2)} ${y0.toFixed(2)}A${R} ${R} 0 0 1 ${x1.toFixed(2)} ${y1.toFixed(2)}Z" fill="${ITEMS[k].col}" stroke="#2b2340" stroke-width="2.5"/>`
+      + `<text x="${tx.toFixed(2)}" y="${ty.toFixed(2)}" font-size="${n > 10 ? 24 : 27}" text-anchor="middle" dominant-baseline="central" transform="rotate(${(a0 + seg / 2).toFixed(2)} ${tx.toFixed(2)} ${ty.toFixed(2)})">${ITEMS[k].ic}</text>`;
+  });
+  const dots = Array.from({ length: n }, (_, i) => { const [x, y] = pt(i * seg, R + 5); return `<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="3.4" fill="#ffc93c" stroke="#2b2340" stroke-width="1.5"/>`; }).join("");
+  return `<svg class="wheel" viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="109" fill="#2b2340"/>${out}${dots}<circle cx="110" cy="110" r="16" fill="#fff" stroke="#2b2340" stroke-width="4"/><circle cx="110" cy="110" r="6" fill="#ef5b2a"/></svg>`;
+}
+const PIN = `<svg class="pin" viewBox="0 0 40 50" aria-hidden="true"><path d="M20 48L4 14a16 16 0 1 1 32 0z" fill="#ef5b2a" stroke="#2b2340" stroke-width="3.5" stroke-linejoin="round"/><circle cx="20" cy="15" r="6" fill="#fff" stroke="#2b2340" stroke-width="2.5"/></svg>`;
+
+/* =====================================================================
+   GAME STATE
+   phase: ready (waiting for the question) · q (question open) · wheel (right answer, spin)
+          · target (item won, pick a fort) · next (turn done) · over
+   ===================================================================== */
+function newGame() {
+  const n = Math.max(2, Math.min(4, +prefs.teams || 2)), hp = +prefs.hearts || 5;
+  S = {
+    set: prefs.set, lib: prefs.lib, timer: prefs.timer, hearts: hp, rounds: +prefs.rounds || 0,
+    teams: Array.from({ length: n }, (_, i) => ({ name: (prefs.names[i] || TEAM_DEFAULT[i][0]).slice(0, 18), color: TEAM_DEFAULT[i][1],
+      hp, shield: 0, poison: 0, fallen: false, fellAt: 0, right: 0, wrong: 0, hits: 0, noise: 0, skip: 0 })),
+    turn: 0, round: 1, q: 0, phase: "ready", item: null, rot: 0, log: [], fallSeq: 0, over: false, how: "",
+  };
+  customDeck = [];
+  save(); showGame();
+}
+function save() { if (S) store.set(STORE + "-game", S); }
+const cur = () => S.teams[S.turn];
+const standing = () => S.teams.filter(t => !t.fallen);
+const targetsFor = (ti) => S.teams.map((t, j) => j).filter(j => j !== ti && !S.teams[j].fallen);
+
+/* =====================================================================
+   DRAWING
+   ===================================================================== */
+function heartsHTML(t, mark) {
+  let s = "";
+  for (let k = 0; k < S.hearts; k++) {
+    const on = k < t.hp, cls = mark && mark.lost && k >= t.hp && k < t.hp + mark.lost ? " pop" : mark && mark.gain && on && k >= t.hp - mark.gain ? " gain" : "";
+    s += `<span class="h${on ? "" : " off"}${cls}">❤️</span>`;
+  }
+  return s;
+}
+function fortHTML(t, i, mark) {
+  const now = !S.over && i === S.turn;
+  const aimable = S.phase === "target" && !busy && targetsFor(S.turn).includes(i);
+  const cls = ["fort", "p" + i, now ? "now" : "", t.fallen ? "fallen" : "", t.shield ? "shielded" : "", t.poison ? "poisoned" : "", aimable ? "can" : ""].join(" ");
+  const badges = [];
+  if (t.fallen) badges.push(`<span class="dead">Fallen · revenge</span>`);
+  if (t.shield) badges.push(`<span>🛡️ ×${t.shield}</span>`);
+  if (t.poison) badges.push(`<span class="poi">☠️ ${t.poison} turn${t.poison > 1 ? "s" : ""}</span>`);
+  if (t.skip) badges.push(`<span class="skp">Skip next</span>`);
+  if (t.noise) badges.push(`<span class="nz">Noisy ×${t.noise}</span>`);
+  return `<div class="${cls}" data-i="${i}" style="${teamStyle(t.color)}" ${aimable ? `role="button" tabindex="0" aria-label="Fire at ${esc(t.name)}"` : ""}>
+    <div class="castle">${t.fallen ? ruinSVG(t.color) + `<span class="smoke s1"></span><span class="smoke s2"></span><span class="ghost">👻</span>` : fortSVG(t.color)}<div class="dome"></div><div class="bubbles"><i></i><i></i><i></i><i></i></div></div>
+    <div class="fcard"><div class="fname"><span class="no">${i + 1}</span>${esc(t.name)}</div>
+      <div class="hearts" aria-label="${t.hp} of ${S.hearts} hearts">${heartsHTML(t, mark && mark[i])}</div>
+      <div class="badges">${badges.join("")}</div></div>
+  </div>`;
+}
+function renderForts(mark) {
+  $("forts").innerHTML = S.teams.map((t, i) => fortHTML(t, i, mark)).join("");
+  $("arena").classList.toggle("aiming", S.phase === "target" && !busy);
+}
+function updateFort(i, mark) {
+  const el = document.querySelector(`.fort[data-i="${i}"]`);
+  if (!el) return renderForts(mark ? { [i]: mark } : null);
+  el.outerHTML = fortHTML(S.teams[i], i, mark ? { [i]: mark } : null);
+}
+const fortEl = (i) => document.querySelector(`.fort[data-i="${i}"]`);
+function roundTag() {
+  $("roundTag").textContent = S.rounds ? `Round ${Math.min(S.round, S.rounds)} of ${S.rounds}` : `Round ${S.round}`;
+}
+const kbd = (k) => `<kbd>${k}</kbd>`;
+function renderCenter() {
+  const c = $("center"), t = cur();
+  c.style.cssText = teamStyle(t.color);
+  const head = `<span class="cteam">${esc(t.name)}</span>` + (t.fallen && !S.over ? `<span class="revenge">👻 Revenge mode: attack items only</span>` : "");
+  if (S.over) {
+    c.innerHTML = `<p class="csay">Game over!</p><button class="btn-big cbtn" id="cMain">See results</button>`;
+  } else if (S.phase === "ready") {
+    c.innerHTML = `${head}<p class="csay">Get ready!</p><p class="cnote">Answer right to spin the wheel.</p>
+      <div class="wheel-wrap idle">${PIN}${wheelSVG(t.fallen ? WHEEL_REVENGE : WHEEL)}</div>
+      <button class="btn-big cbtn" id="cMain">Question${kbd("Space")}</button>`;
+  } else if (S.phase === "wheel") {
+    c.innerHTML = `${head}<p class="csay">Correct! Spin the wheel!</p>
+      <div class="wheel-wrap" id="wheelWrap">${PIN}${wheelSVG(t.fallen ? WHEEL_REVENGE : WHEEL)}</div>
+      <button class="btn-big cbtn" id="cMain">Spin${kbd("Space")}</button>`;
+    const w = c.querySelector(".wheel"); w.style.transition = "none"; w.style.transform = `rotate(${S.rot}deg)`;
+  } else if (S.phase === "target") {
+    const it = ITEMS[S.item], tg = targetsFor(S.turn);
+    c.innerHTML = `${head}<div class="prize"><span class="chip" style="--ic:${it.col}"><span class="e">${it.ic}</span>${esc(it.name)}</span></div>
+      <p class="csay">${it.dmg ? `−${it.dmg} heart${it.dmg > 1 ? "s" : ""}! ` : ""}Choose a fort to ${S.item === "poison" ? "poison" : "fire at"}:</p>
+      <div class="targets">${tg.map(j => { const o = S.teams[j]; return `<button class="pick" data-j="${j}" style="${teamStyle(o.color)}">${kbd(j + 1)}${esc(o.name)}<small>${"❤️".repeat(o.hp)}${o.shield ? " · 🛡️" + o.shield : ""}</small></button>`; }).join("")}</div>
+      <p class="keys">Click a team, click its fort, or press its number.</p>`;
+  } else if (S.phase === "next") {
+    c.innerHTML = `${head}<ul class="log">${(S.log || []).map(l => `<li>${esc(l)}</li>`).join("")}</ul>
+      <button class="btn-big cbtn" id="cMain">Next team${kbd("Space")}</button>`;
+  } else if (S.phase === "busy") {
+    const it = S.item && ITEMS[S.item];
+    c.innerHTML = `${head}${it ? `<div class="prize"><span class="chip" style="--ic:${it.col}"><span class="e">${it.ic}</span>${esc(it.name)}</span></div><p class="cnote">${esc(it.say)}</p>` : ""}`;
+  } else {
+    c.innerHTML = head;
+  }
+  const m = $("cMain"); if (m) m.onclick = mainAction;
+  c.querySelectorAll(".pick").forEach(b => b.onclick = () => chooseTarget(+b.dataset.j));
+}
+function render() { roundTag(); renderForts(); renderCenter(); }
+
+function showGame() {
+  $("setName").textContent = setLabel(S.set) ? "· " + setLabel(S.set) : "";
+  document.title = "Fort Battle" + (setLabel(S.set) ? " · " + setLabel(S.set) : "");
+  $("setup").hidden = true; $("game").hidden = false;
+  ["winOverlay", "qOverlay", "teacherOverlay", "cardFx"].forEach(id => $(id).hidden = true);
+  curQ = null; undoSnap = null; newArm = endArm = 0; busy = false; $("fx").innerHTML = "";
+  $("btnEnd").textContent = "End game"; $("btnEnd").classList.remove("warn");
+  $("btnNew").textContent = "New game"; $("btnNew").classList.remove("warn");
+  $("btnSound").textContent = "Sound: " + (prefs.sound ? "on" : "off");
+  // a game saved in the middle of a shot or a question goes back to a safe step
+  if (S.phase === "busy") S.phase = S.item ? "target" : "next";
+  if (S.phase === "q") S.phase = "ready";
+  if (S.phase === "target" && S.item && !ITEMS[S.item].target) { render(); useItem(S.item); return; }
+  render();
+}
+
+/* The one big button in the middle (also Space / Enter) */
+function mainAction() {
+  if (busy || !S) return;
+  if (S.over) { showWin(); return; }
+  if (S.phase === "ready") openQuestion();
+  else if (S.phase === "wheel") spin();
+  else if (S.phase === "next") nextTurn();
+}
+
+/* ----- Question ----- */
+function openQuestion() {
+  curQ = nextQuestion(); locked = false;
+  if (!curQ) { alert("No questions to show. Go to Settings and choose a question set."); return; }
+  S.q++; S.phase = "q";
+  const t = cur();
+  $("qTeam").textContent = t.name + (t.fallen ? " 👻" : "");
+  $("qTeam").style.cssText = teamStyle(t.color);
+  $("qNum").textContent = "Question " + S.q;
+  $("qText").textContent = curQ.text;
+  const fig = $("qFig");
+  if (curQ.figure) { fig.innerHTML = curQ.figure; fig.hidden = false; $("qBody").classList.add("has-fig"); }
+  else { fig.innerHTML = ""; fig.hidden = true; $("qBody").classList.remove("has-fig"); }
+  $("qOpts").innerHTML = curQ.options.map((o, i) => `<button class="opt" data-i="${i}"><span class="k">${"ABCDE"[i]}</span><span class="ot">${KHO.optHTML(curQ, o)}</span></button>`).join("");
+  $("qFeedback").hidden = true; $("qFoot").hidden = false;
+  $("qOverlay").hidden = false;
+  startTimer(); save();
+}
+function startTimer() {
+  clearInterval(timerId);
+  const bar = $("qTimerBar"), wrap = $("qTimer");
+  if (!S.timer) { wrap.hidden = true; return; }
+  wrap.hidden = false;
+  const dur = S.timer * 1000, end = Date.now() + dur;   // a question keeps the time it started with
+  bar.style.transform = "scaleX(1)"; bar.style.background = "var(--good)";
+  timerId = setInterval(() => {
+    const left = Math.max(0, end - Date.now()) / dur;
+    bar.style.transform = `scaleX(${left})`;
+    bar.style.background = left < .25 ? "var(--bad)" : left < .5 ? "var(--gold)" : "var(--good)";
+    if (left <= 0) { clearInterval(timerId); answer(-1); }
+  }, 100);
+}
+function answer(i) {
+  if (locked || !curQ) return;
+  locked = true; clearInterval(timerId);
+  const ok = i === curQ.answer, t = cur();
+  document.querySelectorAll(".opt").forEach((b, j) => { b.disabled = true; b.classList.add(j === curQ.answer ? "right" : j === i ? "wrong" : "dim"); });
+  $("qFoot").hidden = true;
+  const fb = $("qFeedback");
+  fb.hidden = false;
+  if (ok) {
+    t.right++;
+    fb.className = "feedback ok";
+    fb.innerHTML = `<span class="big">Correct!</span><span class="why">Spin the wheel!</span>`;
+    sfx("good"); S.phase = "wheel"; save();
+    setTimeout(() => { $("qOverlay").hidden = true; curQ = null; render(); const m = $("cMain"); if (m) m.focus(); }, 1100);
+  } else {
+    t.wrong++;
+    fb.className = "feedback no";
+    fb.innerHTML = `<span class="big">${i < 0 ? "Time's up!" : "Not this time!"}</span><span class="why">Answer: ${esc(curQ.explain)}. No spin.</span><button class="btn-big" id="btnNext">Next team</button>`;
+    sfx("bad"); S.phase = "next"; S.log = [`${t.name}: wrong answer, no spin.`]; save();
+    $("btnNext").focus();
+    $("btnNext").onclick = () => { $("qOverlay").hidden = true; curQ = null; nextTurn(); };
+  }
+}
+function cancelQuestion() {
+  clearInterval(timerId); S.q = Math.max(0, S.q - 1); S.phase = "ready";
+  $("qOverlay").hidden = true; curQ = null; save(); render();
+}
+function swapQuestion() { S.q = Math.max(0, S.q - 1); openQuestion(); }
+
+/* ----- The wheel ----- */
+function spin() {
+  if (busy || S.phase !== "wheel") return;
+  const t = cur(), slices = t.fallen ? WHEEL_REVENGE : WHEEL, n = slices.length, seg = 360 / n;
+  const k = Math.floor(Math.random() * n), item = slices[k];
+  // land the pointer (at the top) inside slice k, not on a line
+  const inSlice = (k + .2 + Math.random() * .6) * seg;
+  const base = Math.ceil(S.rot / 360) * 360;
+  const rot = base + 360 * 5 + (360 - inSlice);
+  busy = true; S.item = item; S.phase = "busy"; S.rot = rot % 360;
+  // save the result first: a reload in the middle of the spin goes straight to the item
+  const saved = Object.assign({}, S, { phase: "target" }); store.set(STORE + "-game", saved);
+  const w = document.querySelector("#wheelWrap .wheel"), pin = document.querySelector("#wheelWrap .pin");
+  const m = $("cMain"); if (m) m.remove();
+  const dur = reduced() ? 50 : 3600;
+  if (w) { w.style.transition = `transform ${dur}ms cubic-bezier(.12,.75,.12,1)`; void w.offsetWidth; w.style.transform = `rotate(${rot}deg)`; }
+  // ticking: fast then slow, following the wheel
+  const t0 = performance.now();
+  let lastSlice = -1;
+  const ease = (x) => 1 - Math.pow(1 - x, 3.2);
+  (function tick() {
+    const p = Math.min(1, (performance.now() - t0) / dur), a = rot * ease(p), sl = Math.floor(a / seg);
+    if (sl !== lastSlice) { lastSlice = sl; sfx("tick"); if (pin) { pin.classList.remove("tick"); void pin.offsetWidth; pin.classList.add("tick"); } }
+    if (p < 1) requestAnimationFrame(tick);
+  })();
+  setTimeout(() => {
+    busy = false;
+    sfx(item === "oops" ? "oops" : "prize");
+    useItem(item);
+  }, dur + 250);
+}
+
+/* ----- Using what the wheel gave ----- */
+function useItem(item) {
+  const it = ITEMS[item], ti = S.turn;
+  S.item = item;
+  if (it.target) {
+    const tg = targetsFor(ti);
+    if (!tg.length) { finishAction([`${it.ic} ${it.name}, but no fort to fire at!`]); return; }
+    S.phase = "target"; save(); render();
+    if (tg.length === 1) { setTimeout(() => { if (S.phase === "target" && !busy) chooseTarget(tg[0]); }, 1300); }
+    return;
+  }
+  S.phase = "busy"; busy = true; save(); render();
+  (async () => {
+    await wait(700);
+    const t = cur(), log = [];
+    if (item === "lightning") log.push(...await lightning(ti));
+    else if (item === "shield") {
+      t.shield = Math.min(3, t.shield + 1);
+      updateFort(ti); const el = fortEl(ti); el.classList.add("block"); sfx("shield");
+      floatAt(centerOf(el.querySelector(".castle")), "+1 🛡️", "blue");
+      log.push(`🛡️ ${t.name} got a shield!`, "It blocks the next shot.");
+      await wait(1100);
+    } else if (item === "potion") {
+      const at = centerOf(fortEl(ti).querySelector(".castle"));
+      for (let k = 0; k < 6; k++) rise(at, "❤️", (k - 2.5) * 22, k * 90);
+      sfx("heal");
+      if (t.hp < S.hearts) { t.hp++; updateFort(ti, { gain: 1 }); floatAt(at, "+1 ❤️", "good"); log.push(`❤️ ${t.name}: +1 heart!`); }
+      else { floatAt(at, "Full!", "good"); log.push(`❤️ ${t.name}: hearts are already full!`); }
+      await wait(1300);
+    } else if (item === "oops") {
+      const at = centerOf(fortEl(ti).querySelector(".castle"));
+      floatAt(at, "😅 Oops!", "blue");
+      log.push(`😅 Oops! Nothing this time.`);
+      await wait(900);
+    }
+    busy = false;
+    finishAction(log);
+  })();
+}
+function chooseTarget(j) {
+  if (busy || S.phase !== "target" || !targetsFor(S.turn).includes(j)) return;
+  const item = S.item, ti = S.turn;
+  busy = true; S.phase = "busy"; render();
+  (async () => {
+    const log = await fire(ti, j, item);
+    busy = false;
+    finishAction(log);
+  })();
+}
+function finishAction(log) {
+  S.item = null; S.log = log; S.phase = "next";
+  save();
+  if (standing().length <= 1) { render(); setTimeout(() => endGame("last"), 900); return; }
+  render();
+  const m = $("cMain"); if (m) m.focus();
+}
+
+/* ----- Effects ----- */
+function centerOf(el) {
+  const a = $("arena").getBoundingClientRect(), r = el.getBoundingClientRect();
+  return { x: r.left - a.left + r.width / 2, y: r.top - a.top + r.height / 2 };
+}
+function fxEl(cls, at, html) {
+  const d = document.createElement("div"); d.className = cls;
+  if (at) { d.style.left = at.x + "px"; d.style.top = at.y + "px"; }
+  if (html) d.innerHTML = html;
+  $("fx").appendChild(d);
+  return d;
+}
+function floatAt(at, text, cls) { const d = fxEl("float " + (cls || ""), at); d.textContent = text; setTimeout(() => d.remove(), 1700); }
+function rise(at, ch, dx, delay) {
+  setTimeout(() => { const d = fxEl("rise", { x: at.x + dx * .4, y: at.y }); d.textContent = ch; d.style.setProperty("--dx", dx + "px"); setTimeout(() => d.remove(), 1500); }, delay || 0);
+}
+function boom(at, kind) {
+  const d = fxEl("boom " + (kind || ""), at, `<i></i><b>💥</b>`);
+  setTimeout(() => d.remove(), 900);
+}
+function sparks(at) {
+  for (let k = 0; k < 14; k++) {
+    const a = (k / 14) * Math.PI * 2, r = 60 + Math.random() * 60;
+    const d = fxEl("spark", at); d.style.setProperty("--dx", Math.cos(a) * r + "px"); d.style.setProperty("--dy", Math.sin(a) * r + "px");
+    setTimeout(() => d.remove(), 800);
+  }
+}
+function dust(at, w) {
+  for (let k = 0; k < 16; k++) {
+    const d = fxEl("dust", { x: at.x + (Math.random() - .5) * w, y: at.y + Math.random() * 30 });
+    d.style.setProperty("--dx", (Math.random() - .5) * 160 + "px"); d.style.setProperty("--dy", -20 - Math.random() * 90 + "px");
+    d.style.animationDelay = Math.random() * .3 + "s";
+    setTimeout(() => d.remove(), 1700);
+  }
+}
+// A cannonball (or bomb / poison bottle) flies in an arc from one fort to another
+function fly(from, to, ch, kind, ms) {
+  return new Promise(res => {
+    const d = fxEl("shot " + (kind || "")); d.textContent = ch;
+    const dist = Math.hypot(to.x - from.x, to.y - from.y), h = Math.max(90, dist * .38);
+    const dur = reduced() ? 60 : (ms || 1000), t0 = performance.now();
+    let lastPuff = 0;
+    (function step(now) {
+      const p = Math.min(1, (now - t0) / dur);
+      const x = from.x + (to.x - from.x) * p, y = from.y + (to.y - from.y) * p - h * 4 * p * (1 - p);
+      const w = d.offsetWidth || 40;
+      d.style.transform = `translate(${x - w / 2}px, ${y - w / 2}px) rotate(${p * 720 * (to.x > from.x ? 1 : -1)}deg)`;
+      if (now - lastPuff > 45 && p < .97) { lastPuff = now; const pf = fxEl("puff " + (kind || ""), { x, y }); setTimeout(() => pf.remove(), 950); }
+      if (p < 1) requestAnimationFrame(step); else { d.remove(); res(); }
+    })(t0);
+  });
+}
+// A shot hits fort j: the shield blocks it, or the fort loses hearts
+async function hit(j, dmg, kind) {
+  const t = S.teams[j], el = fortEl(j), at = centerOf(el.querySelector(".castle"));
+  if (t.shield > 0) {
+    t.shield--;
+    el.classList.add("block"); sparks(at); sfx("shield");
+    floatAt(at, "Blocked! 🛡️", "blue");
+    await wait(900);
+    updateFort(j);
+    return { blocked: true };
+  }
+  if (kind === "poi") {
+    t.poison = 2;
+    boom(at, "poi"); sfx("poison");
+    updateFort(j); fortEl(j).classList.add("shake");
+    floatAt(at, "Poisoned! ☠️", "poi");
+    await wait(1000);
+    return { poisoned: true };
+  }
+  const lost = Math.min(dmg, t.hp);
+  t.hp -= lost; t.hits++;
+  boom(at, kind === "big" ? "big" : ""); sfx(kind === "big" ? "bigboom" : "boom");
+  updateFort(j, { lost }); fortEl(j).classList.add("shake");
+  floatAt(at, `−${lost} ❤️`);
+  await wait(900);
+  if (t.hp <= 0) { await topple(j); return { lost, fell: true }; }
+  return { lost };
+}
+async function topple(j) {
+  const t = S.teams[j];
+  t.fallen = true; t.fellAt = ++S.fallSeq; t.poison = 0; t.shield = 0;
+  const el = fortEl(j), at = centerOf(el.querySelector(".castle"));
+  el.classList.add("collapse"); sfx("collapse");
+  dust({ x: at.x, y: at.y + 30 }, el.offsetWidth * .7);
+  await wait(1150);
+  updateFort(j);
+  banner(`Fort ${t.name} has fallen!`, "Revenge mode: they can still attack", "dark");
+  await wait(1500);
+}
+async function fire(ti, j, item) {
+  const it = ITEMS[item], src = fortEl(ti).querySelector(".castle"), dst = fortEl(j).querySelector(".castle");
+  const from = centerOf(src), to = centerOf(dst), o = S.teams[j], me = S.teams[ti];
+  from.y -= src.offsetHeight * .15;
+  const kind = item === "bomb" ? "big" : item === "poison" ? "poi" : "";
+  sfx(item === "poison" ? "throw" : "cannon");
+  await fly(from, to, item === "poison" ? "🧪" : "💣", kind, item === "bomb" ? 1250 : 1000);
+  const r = await hit(j, it.dmg || 0, kind);
+  if (r.blocked) return [`${it.ic} ${me.name} → ${o.name}`, `🛡️ Blocked by the shield of ${o.name}!`];
+  if (r.poisoned) return [`☠️ ${me.name} poisoned ${o.name}!`, `${o.name} loses 1 heart on each of its next 2 turns.`];
+  const out = [`${it.ic} ${me.name} → ${o.name}: −${r.lost} heart${r.lost > 1 ? "s" : ""}!`];
+  if (r.fell) out.push(`🏚️ Fort ${o.name} has fallen!`);
+  return out;
+}
+async function lightning(ti) {
+  const me = S.teams[ti], tg = targetsFor(ti), a = $("arena").getBoundingClientRect();
+  sfx("thunder");
+  fxEl("flash"); setTimeout(() => $("fx").querySelectorAll(".flash").forEach(f => f.remove()), 600);
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("class", "bolt"); svg.setAttribute("viewBox", `0 0 ${a.width} ${a.height}`);
+  svg.innerHTML = tg.map(j => {
+    const to = centerOf(fortEl(j).querySelector(".castle"));
+    let x = to.x + (Math.random() - .5) * 120, y = 0, d = `M${x.toFixed(0)} 0`;
+    const steps = 7;
+    for (let s = 1; s <= steps; s++) { y = to.y * s / steps; x = s === steps ? to.x : x + (to.x - x) / (steps - s + 1) + (Math.random() - .5) * 70; d += ` L${x.toFixed(0)} ${y.toFixed(0)}`; }
+    return `<path d="${d}"/>`;
+  }).join("");
+  $("fx").appendChild(svg); setTimeout(() => svg.remove(), 800);
+  await wait(250);
+  const results = await Promise.all(tg.map(j => hit(j, 1, "")));
+  const log = [`⚡ Lightning from ${me.name}!`];
+  const lostL = [], blockL = [], fellL = [];
+  tg.forEach((j, k) => { const r = results[k], n = S.teams[j].name; if (r.blocked) blockL.push(n); else lostL.push(n); if (r.fell) fellL.push(n); });
+  if (lostL.length) log.push(`${lostL.join(", ")}: −1 heart`);
+  if (blockL.length) log.push(`🛡️ Blocked: ${blockL.join(", ")}`);
+  if (fellL.length) log.push(`🏚️ Fallen: ${fellL.join(", ")}`);
+  return log;
+}
+
+/* ----- Turns ----- */
+function nextTurn() {
+  if (busy || S.over) return;
+  const n = S.teams.length, skipped = [];
+  let i = S.turn;
+  for (let guard = 0; guard < n * 3; guard++) {
+    i = (i + 1) % n;
+    if (i === 0) {
+      S.round++;
+      if (S.rounds && S.round > S.rounds) { S.round = S.rounds; save(); endGame("rounds"); return; }
+    }
+    if (S.teams[i].skip > 0) { S.teams[i].skip--; skipped.push(S.teams[i].name); continue; }
+    break;
+  }
+  S.turn = i; S.phase = "ready"; S.log = []; S.item = null;
+  save(); render();
+  if (skipped.length) banner(`${skipped.join(", ")}: skip!`, `Now it's ${cur().name}'s turn`, "miss");
+  beginTurn(skipped.length ? 1500 : 0);
+}
+// Start of a turn: poison works first, then the spin screen to pick a student
+async function beginTurn(delay) {
+  const t = cur(), ti = S.turn;
+  if (t.poison > 0 && !t.fallen) {
+    busy = true; S.phase = "busy"; renderCenter();
+    await wait(600 + (delay || 0));
+    const el = fortEl(ti), at = centerOf(el.querySelector(".castle"));
+    t.poison--;
+    const lost = Math.min(1, t.hp); t.hp -= lost;
+    sfx("poison"); for (let k = 0; k < 5; k++) rise(at, "🫧", (k - 2) * 26, k * 80);
+    updateFort(ti, { lost }); fortEl(ti).classList.add("shake");
+    floatAt(at, "−1 ❤️ ☠️", "poi");
+    await wait(1100);
+    if (t.hp <= 0) await topple(ti);
+    busy = false; S.phase = "ready"; save();
+    if (standing().length <= 1) { render(); endGame("last"); return; }
+    render();
+  }
+  KHO.picker.turn(delay ? delay + 200 : undefined);
+  const m = $("cMain"); if (m) m.focus();
+}
+
+let bannerT;
+function banner(msg, sub, kind) {
+  document.querySelectorAll(".banner").forEach(b => b.remove());
+  const d = document.createElement("div");
+  d.className = "banner" + (kind ? " " + kind : "");
+  d.innerHTML = esc(msg) + (sub ? `<small>${esc(sub)}</small>` : "");
+  document.body.appendChild(d);
+  clearTimeout(bannerT); bannerT = setTimeout(() => d.remove(), 1900);
+}
+
+/* ----- End of the game -----
+   last: only one fort is still standing · rounds: the rounds are over · early: the teacher pressed End game.
+   Ranking: standing forts by hearts, then fallen forts (the one that fell last ranks higher). */
+function ranking() {
+  return S.teams.slice().sort((a, b) => (a.fallen - b.fallen) || (a.fallen ? b.fellAt - a.fellAt : b.hp - a.hp) || (b.right - a.right));
+}
+function winners() {
+  const st = standing();
+  if (st.length) { const top = Math.max(...st.map(t => t.hp)); return st.filter(t => t.hp === top); }
+  const last = Math.max(...S.teams.map(t => t.fellAt)); return S.teams.filter(t => t.fellAt === last);
+}
+function endGame(how) {
+  if (S.over) { showWin(); return; }
+  S.over = true; S.how = how; S.phase = "over"; busy = false;
+  clearInterval(timerId); $("qOverlay").hidden = true; KHO.picker.close();
+  save(); render();
+  setTimeout(showWin, how === "last" ? 400 : 0);
+}
+function showWin() {
+  const w = winners(), names = w.map(t => t.name), how = S.how;
+  const lead = how === "rounds" ? "Rounds are over! " : how === "early" ? "Time's up! " : "";
+  $("winTitle").textContent = how === "last" && w.length === 1 ? `${names[0]} win!` : w.length > 1 ? `${lead}It's a tie!` : `${lead}${names[0]} win!`;
+  $("winSub").textContent = how === "last" ? (w.length === 1 ? "Last fort standing!" : "The last forts fell together!")
+    : w.length > 1 ? `${names.join(" & ")} share the win.` : "Most hearts left!";
+  const r = ranking(), top = new Set(w);
+  $("winRank").innerHTML = r.map((t, k) => `<div class="rteam${top.has(t) ? " top" : ""}" style="${teamStyle(t.color)}"><span class="pl">${top.has(t) ? "🏆" : k + 1}</span>
+    <span class="nm">${esc(t.name)}<small>${t.right} right · ${t.wrong} wrong${t.fallen ? " · fort fallen" : ""}</small></span>
+    <span class="hp">${t.fallen ? "🏚️" : "❤️ " + t.hp}</span></div>`).join("");
+  $("winOverlay").hidden = false;
+  sfx("win"); confetti();
+}
+
+/* ----- Teacher's tools ----- */
+let undoSnap = null, cardT = null;
+function noiseNext(t) {
+  const n = (t.noise || 0) + 1;
+  return n === 1 ? "warning" : n === 2 && !t.fallen ? "−1 heart" : "skip a turn";
+}
+function openTeacher() { if (!S) return; renderTeacher(); $("teacherOverlay").hidden = false; }
+function renderTeacher() {
+  $("tRows").innerHTML = S.teams.map((t, i) => `<div class="trow" style="${teamStyle(t.color)}">
+    <span class="tn">${esc(t.name)}<small>${t.fallen ? "fort fallen" : `${t.hp} of ${S.hearts} hearts`}${t.shield ? ` · ${t.shield} shield` : ""} · noisy: ${t.noise || 0}${t.skip ? " · skips next turn" : ""}</small></span>
+    <button class="tbtn noisy" data-a="noisy" data-i="${i}" ${S.over ? "disabled" : ""}>Too noisy!<small>next: ${noiseNext(t)}</small></button>
+    <button class="tbtn good" data-a="quiet" data-i="${i}" ${t.fallen || S.over ? "disabled" : ""}>Quiet: +1 🛡️<small>reward</small></button>
+    <div class="tmore"><span>Or pick one:</span>
+      <button class="tbtn sm" data-a="warn" data-i="${i}">Warning</button>
+      <button class="tbtn sm" data-a="m1" data-i="${i}" ${t.fallen || S.over ? "disabled" : ""}>−1 ❤️</button>
+      <button class="tbtn sm" data-a="p1" data-i="${i}" ${t.fallen || S.over || t.hp >= S.hearts ? "disabled" : ""}>+1 ❤️</button>
+      <button class="tbtn sm" data-a="skip" data-i="${i}" ${S.over ? "disabled" : ""}>Skip turn</button>
+    </div></div>`).join("");
+  $("btnUndo").disabled = !undoSnap;
+  KHO.liveRow($("lvTimer"), { label: "Time to answer", items: TIMERS.map(t => [t, t ? t + " sec" : "Off"]), cur: S.timer,
+    note: "Change any time. A question that is open keeps its time.",
+    onPick: v => { S.timer = prefs.timer = +v; save(); savePrefs(); const open = !$("qOverlay").hidden; return v ? `Saved. ${v} seconds from the next ${open ? "question" : "turn"}.` : "Saved. No timer from the next question."; } });
+  // Rounds: never fewer than the round being played now
+  KHO.liveRow($("lvRounds"), { label: "Rounds", items: ROUNDS.map(([v, l]) => [v, l, v && v < S.round ? "too few" : ""]), cur: S.rounds,
+    note: `Now: round ${S.round}. The game ends after the last round.`,
+    onPick: v => {
+      v = +v;
+      if (v && v < S.round) { renderTeacher(); return ""; }
+      S.rounds = prefs.rounds = v; save(); savePrefs(); roundTag();
+      return v ? `Saved. The game ends after round ${v}.` : "Saved. No round limit: play until one fort stands or you press End game.";
+    } });
+  // Hearts: more hearts → every standing fort gets the extra hearts; fewer → no fort goes above the new number (none falls)
+  KHO.liveRow($("lvHearts"), { label: "Hearts per fort", items: HEARTS.map(h => [h, String(h)]), cur: S.hearts,
+    note: "More hearts: standing forts get the extra hearts. Fewer: no fort falls because of it.",
+    onPick: v => {
+      v = +v; const d = v - S.hearts;
+      S.teams.forEach(t => { if (t.fallen) return; t.hp = d > 0 ? t.hp + d : Math.max(1, Math.min(t.hp, v)); });
+      S.hearts = prefs.hearts = v; save(); savePrefs(); renderForts();
+      return d > 0 ? `Saved. Standing forts got +${d} heart${d > 1 ? "s" : ""}.` : d < 0 ? `Saved. Forts now have at most ${v} hearts.` : "";
+    } });
+  KHO.picker.teacherRow($("pkTeacher"));
+}
+function teacherAct(a, i) {
+  if (busy) return;
+  undoSnap = JSON.stringify({ teams: S.teams, turn: S.turn, phase: S.phase, fallSeq: S.fallSeq, log: S.log });
+  const t = S.teams[i];
+  let kind, title, what;
+  if (a === "noisy") { t.noise = (t.noise || 0) + 1; a = t.noise === 1 ? "warn" : t.noise === 2 && !t.fallen ? "m1" : "skip"; }
+  if (a === "warn") { kind = "warn"; title = "Yellow card"; what = "Too noisy! This is a warning."; }
+  else if (a === "m1") { kind = "minus"; title = "Too noisy"; what = "−1 heart"; }
+  else if (a === "skip") { kind = "skip"; title = "Red card"; what = skipTeam(i) ? "Skip this turn!" : "Skip the next turn!"; }
+  else if (a === "quiet") { t.shield = Math.min(3, t.shield + 1); kind = "praise"; title = "Great team!"; what = "Quiet and kind: +1 shield 🛡️"; }
+  else if (a === "p1") { t.hp = Math.min(S.hearts, t.hp + 1); kind = "praise"; title = "Great team!"; what = "+1 heart ❤️"; }
+  save(); $("teacherOverlay").hidden = true; render();
+  showCard(kind, title, t.name, what);
+  if (a === "m1" && !t.fallen) setTimeout(() => teacherHit(i), 900);
+}
+// −1 heart from the teacher: the fort may fall, and that may end the game
+async function teacherHit(i) {
+  const t = S.teams[i];
+  if (t.fallen || busy || S.over) return;
+  busy = true;
+  const el = fortEl(i), at = centerOf(el.querySelector(".castle"));
+  t.hp = Math.max(0, t.hp - 1);
+  updateFort(i, { lost: 1 }); fortEl(i).classList.add("shake"); floatAt(at, "−1 ❤️"); sfx("boom");
+  await wait(900);
+  if (t.hp <= 0) await topple(i);
+  busy = false; save();
+  if (standing().length <= 1) { render(); endGame("last"); return; }
+  render();
+}
+// true when the team loses the turn it is playing right now
+function skipTeam(i) {
+  if (i === S.turn && S.phase === "ready" && !busy && !S.over) { setTimeout(() => { S.log = []; S.phase = "next"; nextTurn(); }, 50); return true; }
+  S.teams[i].skip = (S.teams[i].skip || 0) + 1; return false;
+}
+function undoTeacher() {
+  if (!undoSnap || busy) return;
+  const u = JSON.parse(undoSnap); undoSnap = null;
+  Object.assign(S, u);
+  if (S.over && standing().length > 1 && S.how === "last") { S.over = false; S.how = ""; $("winOverlay").hidden = true; }
+  save(); render(); renderTeacher();
+}
+function showCard(kind, title, name, what) {
+  const fx = $("cardFx");
+  fx.innerHTML = `<div class="tcard ${kind}"><div class="ct">${title}</div><div class="cn">${esc(name)}</div><div class="cw">${what}</div></div>`;
+  fx.hidden = false;
+  sfx(kind === "praise" ? "praise" : "card");
+  clearTimeout(cardT);
+  const hide = () => { clearTimeout(cardT); fx.hidden = true; fx.innerHTML = ""; };
+  fx.onclick = hide; cardT = setTimeout(hide, 2600);
+}
+
+/* ----- How to play (slides) ----- */
+function introSlides() {
+  const hp = S ? S.hearts : prefs.hearts;
+  const h = (n, of) => Array.from({ length: of }, (_, k) => `<span class="h${k < n ? "" : " off"}">❤️</span>`).join("");
+  const art1 = `<div class="art-forts"><div>${fortSVG("#e0457b")}<div class="hearts">${h(hp, hp)}</div></div><div>${fortSVG("#2563c9").replace("<svg", '<svg class="r"')}<div class="hearts">${h(hp, hp)}</div></div></div>`;
+  const art2 = `<div class="wheel-wrap idle" style="width:min(260px,34vh)">${PIN}${wheelSVG(WHEEL)}</div>`;
+  const art3 = `<div class="items-list">${["cannon", "bomb", "lightning", "poison", "shield", "potion", "oops"].map(k => `<div><b>${ITEMS[k].ic}</b><span><strong>${ITEMS[k].name}</strong>${ITEMS[k].say}</span></div>`).join("")}</div>`;
+  const art4 = `<svg viewBox="0 0 420 200"><g transform="translate(0 40) scale(.7)">${ruinSVG("#e0457b").replace(/^<svg[^>]*>|<\/svg>\s*$/g, "")}</g>
+    <text x="80" y="48" font-size="40" text-anchor="middle">👻</text>
+    <g transform="translate(270 40) scale(.68)"><g transform="translate(220 0) scale(-1 1)">${fortSVG("#2563c9").replace(/^<svg[^>]*>|<\/svg>\s*$/g, "")}</g></g>
+    <g class="a-shot"><text x="100" y="110" font-size="36" text-anchor="middle">💣</text></g>
+    <g class="a-boom"><text x="360" y="120" font-size="70" text-anchor="middle" dominant-baseline="central">💥</text></g></svg>`;
+  const art5 = `<div class="pts-list"><div>Only one fort left <b>🏆 it wins</b></div><div>Rounds are over <b>most ❤️ wins</b></div><div>Teacher presses End game <b>most ❤️ wins</b></div></div>`;
+  const art6 = `<div class="cards-art"><div class="c1"><small>1st time</small>Warning</div><div class="c2"><small>2nd time</small>−1 heart</div><div class="c3"><small>3rd time</small>Skip a turn</div><div class="c4"><small>Quiet &amp; kind</small>+1 shield</div></div>`;
+  return [
+    ["Build your fort!", [`Every team has a fort with ${hp} hearts.`, "Keep your fort standing!"], art1],
+    ["Answer, then spin!", ["Right answer: spin the wheel!", "Wrong answer: no spin. Next team!"], art2],
+    ["What's on the wheel?", ["Fire at other forts, or protect your own.", "You use it right away."], art3],
+    ["Fallen? Take revenge!", ["0 hearts: your fort falls.", "You still answer. Right answer: spin for attacks only! Nobody can shoot a fallen fort."], art4],
+    ["How to win", ["The last fort standing wins!", "Time's up? The fort with the most hearts wins."], art5],
+    ["Teacher's cards", ["Too noisy? The teacher gives your team a card.", "Quiet and kind teams get a shield!"], art6],
+  ];
+}
+let iIdx = 0, iAfter = null;
+function openIntro(after) {
+  const sl = introSlides();
+  $("iSlides").innerHTML = sl.map(([hd, says, art]) => `<div class="slide"><div class="txt"><h2>${hd}</h2>${says.map(x => `<p class="say">${x}</p>`).join("")}</div><div class="art">${art}</div></div>`).join("");
+  $("iDots").innerHTML = sl.map(() => "<i></i>").join("");
+  iAfter = after || null;
+  $("intro").hidden = false;
+  showSlide(0);
+}
+function showSlide(i) {
+  const slides = $("iSlides").children, n = slides.length;
+  iIdx = Math.max(0, Math.min(n - 1, i));
+  Array.from(slides).forEach(s => s.classList.remove("on"));
+  void $("iSlides").offsetWidth;
+  slides[iIdx].classList.add("on");
+  Array.from($("iDots").children).forEach((d, j) => d.classList.toggle("on", j === iIdx));
+  $("iStep").textContent = `How to play · ${iIdx + 1} of ${n}`;
+  $("btnIBack").style.visibility = iIdx ? "visible" : "hidden";
+  $("btnINext").textContent = iIdx === n - 1 ? "Let's play!" : "Next";
+  $("btnINext").focus();
+}
+function closeIntro() { $("intro").hidden = true; const f = iAfter; iAfter = null; if (f) f(); }
+
+/* ----- Sound (made in the browser, no files) ----- */
+let AC = null, NOISE = null;
+function sfx(kind) {
+  if (!prefs.sound) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    if (AC.state === "suspended") AC.resume();
+    const now = AC.currentTime;
+    const tone = (f, t0, d, type = "sine", vol = .25, f2) => {
+      const o = AC.createOscillator(), g = AC.createGain(); o.type = type; o.frequency.setValueAtTime(f, now + t0);
+      if (f2) o.frequency.exponentialRampToValueAtTime(f2, now + t0 + d);
+      g.gain.setValueAtTime(vol, now + t0); g.gain.exponentialRampToValueAtTime(.001, now + t0 + d);
+      o.connect(g).connect(AC.destination); o.start(now + t0); o.stop(now + t0 + d + .02);
+    };
+    const noise = (t0, d, vol = .4, freq = 800, q = .7) => {
+      if (!NOISE) { NOISE = AC.createBuffer(1, AC.sampleRate * 1.5, AC.sampleRate); const ch = NOISE.getChannelData(0); for (let i = 0; i < ch.length; i++) ch[i] = Math.random() * 2 - 1; }
+      const s = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain();
+      s.buffer = NOISE; f.type = "lowpass"; f.frequency.value = freq; f.Q.value = q;
+      g.gain.setValueAtTime(vol, now + t0); g.gain.exponentialRampToValueAtTime(.001, now + t0 + d);
+      s.connect(f).connect(g).connect(AC.destination); s.start(now + t0); s.stop(now + t0 + d + .02);
+    };
+    if (kind === "good") { tone(660, 0, .15, "triangle"); tone(990, .12, .25, "triangle"); }
+    else if (kind === "bad") { tone(220, 0, .25, "square", .12); tone(165, .18, .35, "square", .12); }
+    else if (kind === "tick") tone(1500, 0, .03, "square", .04);
+    else if (kind === "prize") [784, 988, 1175, 1568].forEach((f, i) => tone(f, i * .08, .22, "triangle", .2));
+    else if (kind === "oops") { tone(392, 0, .2, "sawtooth", .08); tone(330, .18, .2, "sawtooth", .08); tone(247, .36, .45, "sawtooth", .08); }
+    else if (kind === "cannon") { noise(0, .35, .7, 500); tone(110, 0, .3, "sine", .5, 50); tone(900, .1, .9, "sine", .05, 300); }
+    else if (kind === "throw") { tone(500, 0, .8, "sine", .08, 1200); }
+    else if (kind === "boom") { noise(0, .7, .8, 900); tone(90, 0, .5, "sine", .5, 40); }
+    else if (kind === "bigboom") { noise(0, 1.2, 1, 700); tone(70, 0, .9, "sine", .6, 30); noise(.15, .8, .5, 2000); }
+    else if (kind === "shield") { tone(1400, 0, .5, "sine", .2, 2400); tone(2100, .05, .45, "triangle", .12); }
+    else if (kind === "poison") { for (let i = 0; i < 6; i++) tone(300 + Math.random() * 500, i * .08, .12, "sine", .12, 900); }
+    else if (kind === "heal") [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, i * .07, .3, "sine", .14));
+    else if (kind === "thunder") { noise(0, .25, .9, 6000, 1); noise(.1, 1.4, .8, 400); tone(60, .1, 1.2, "sine", .4, 35); }
+    else if (kind === "collapse") { noise(0, 1.6, .7, 300); for (let i = 0; i < 6; i++) noise(.15 + i * .18, .2, .4, 1500); tone(80, 0, 1.4, "sine", .4, 30); }
+    else if (kind === "card") { tone(2100, 0, .14, "sine", .18); tone(2100, .2, .4, "sine", .18); }
+    else if (kind === "praise") [1047, 1319, 1568, 2093].forEach((f, i) => tone(f, i * .08, .3, "sine", .16));
+    else if (kind === "win") [523, 659, 784, 1047].forEach((f, i) => tone(f, i * .14, .35, "triangle", .22));
+  } catch {}
+}
+function confetti() {
+  if (reduced()) return;
+  const cv = $("confetti"), ctx = cv.getContext("2d");
+  cv.hidden = false; cv.width = innerWidth; cv.height = innerHeight;
+  const cols = ["#ef5b2a", "#ffc93c", "#4cc9f0", "#7b61ff", "#2ec4b6"];
+  const ps = Array.from({ length: 160 }, () => ({ x: Math.random() * cv.width, y: -20 - Math.random() * cv.height * .5, vx: (Math.random() - .5) * 4, vy: 2 + Math.random() * 4, s: 6 + Math.random() * 8, r: Math.random() * 6, c: pick(cols) }));
+  let f = 0;
+  (function step() {
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    ps.forEach(p => { p.x += p.vx; p.y += p.vy; p.r += .1; ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.fillStyle = p.c; ctx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); ctx.restore(); });
+    if (++f < 260) requestAnimationFrame(step); else cv.hidden = true;
+  })();
+}
+
+/* ----- Setup screen ----- */
+function seg(id, items, curV, onPick) {
+  const el = $(id);
+  el.innerHTML = items.map(([v, label, note]) => `<button data-v="${v}" aria-pressed="${String(v) === String(curV)}">${label}${note ? `<small>${note}</small>` : ""}</button>`).join("");
+  el.onclick = (e) => { const b = e.target.closest("button"); if (!b) return; onPick(b.dataset.v); };
+}
+function renderSetup() {
+  document.title = "Fort Battle";
+  seg("segTeams", [[2, "2 teams"], [3, "3 teams"], [4, "4 teams"]], prefs.teams, v => { prefs.teams = +v; savePrefs(); renderSetup(); });
+  seg("segHearts", HEARTS.map(h => [h, h + " hearts", h === 3 ? "short game" : h === 7 ? "long game" : ""]), prefs.hearts, v => { prefs.hearts = +v; savePrefs(); renderSetup(); });
+  seg("segRounds", ROUNDS.map(([v, l]) => [v, l, v ? `about ${v * prefs.teams} questions` : "until one fort stands"]), prefs.rounds, v => { prefs.rounds = +v; savePrefs(); renderSetup(); });
+  seg("segTimer", TIMERS.map(t => [t, t ? t + " seconds" : "No timer"]), prefs.timer, v => { prefs.timer = +v; savePrefs(); renderSetup(); });
+  seg("segSet", [["lib", "Library", "pick a set"], ["custom", "My questions", "written below"]], prefs.set, v => { prefs.set = v; savePrefs(); renderSetup(); if (v === "custom") $("customBox").open = true; });
+  seg("segIntro", [[1, "Show before the game"], [0, "Skip"]], prefs.intro, v => { prefs.intro = +v; savePrefs(); renderSetup(); });
+  $("teamNames").innerHTML = Array.from({ length: prefs.teams }, (_, i) => `<input id="tn${i}" maxlength="18" style="--tc:${TEAM_DEFAULT[i][1]}" value="${esc(prefs.names[i] || TEAM_DEFAULT[i][0])}" aria-label="Team ${i + 1} name">`).join("");
+  $("teamNames").querySelectorAll("input").forEach((inp, i) => inp.oninput = () => { prefs.names[i] = inp.value.trim() || TEAM_DEFAULT[i][0]; savePrefs(); KHO.picker.field($("pkField"), pkSetupTeams); });
+  KHO.picker.field($("pkField"), pkSetupTeams);
+  if ($("customText").value !== prefs.custom) $("customText").value = prefs.custom;
+  renderSource();
+  const g = store.get(STORE + "-game");
+  $("btnResume").hidden = !(g && !g.over && g.teams);
+}
+// Start is only possible once the chosen questions are ready
+function renderSource() {
+  const lib = prefs.set === "lib";
+  $("libRow").hidden = !lib;
+  const n = parseCustom(prefs.custom).length, cs = $("customStatus");
+  cs.textContent = n ? `${n} question${n > 1 ? "s" : ""} ready.` : prefs.set === "custom" ? "Add at least one question to start." : "No questions yet.";
+  cs.style.color = n ? "var(--good)" : prefs.set === "custom" ? "var(--bad)" : "var(--ink-soft)";
+  if (!lib) { $("btnStart").disabled = !n; return; }
+  if (LIB.list === null) { $("libStatus").textContent = "Loading…"; $("btnStart").disabled = true; loadLibList().then(renderSource); return; }
+  const list = LIB.list.slice();
+  if (prefs.lib && LIB.set && LIB.id === prefs.lib && !list.some(s => s.id === prefs.lib)) list.unshift({ id: prefs.lib, title: LIB.set.title, n: (LIB.set.questions || []).length });
+  const opt = s => `<option value="${esc(s.id)}" ${s.id === prefs.lib ? "selected" : ""}>${esc(s.title)}${s.n ? " · " + s.n : ""}</option>`;
+  $("libSel").innerHTML = `<option value="">Choose a set…</option>` + (window.KHO ? KHO.setOptions(list, opt) : list.map(opt).join(""));
+  const ready = prefs.lib && LIB.id === prefs.lib && LIB.deck;
+  $("btnStart").disabled = !ready;
+  if (!list.length) $("libStatus").textContent = LIB.err || "No sets in the library yet. Use “My questions”.";
+  else if (!prefs.lib) $("libStatus").textContent = "";
+  else if (ready) $("libStatus").textContent = LIB.deck.size + " questions ready.";
+  else if (LIB.id === prefs.lib && LIB.err) $("libStatus").textContent = LIB.err;
+  else { $("libStatus").textContent = "Loading…"; loadLib(prefs.lib).then(renderSource); }
+}
+function savePrefs() { store.set(STORE + "-prefs", prefs); }
+const pkSetupTeams = () => Array.from({ length: prefs.teams }, (_, i) => ({ name: prefs.names[i] || TEAM_DEFAULT[i][0], color: TEAM_DEFAULT[i][1] }));
+
+/* ----- Events ----- */
+$("libSel").addEventListener("change", (e) => { prefs.lib = e.target.value; savePrefs(); renderSource(); });
+$("customText").addEventListener("input", (e) => { prefs.custom = e.target.value; savePrefs(); renderSource(); });
+$("btnStart").onclick = () => { sfx("none"); newGame(); if (prefs.intro) openIntro(() => beginTurn()); else beginTurn(); };
+$("btnResume").onclick = async () => {
+  const g = store.get(STORE + "-game"); if (!g) return;
+  if (g.set === "lib" && !(await loadLib(g.lib))) { alert("Can't load this game's question set. Check the internet and try again."); return; }
+  S = g; showGame();
+};
+$("forts").addEventListener("click", (e) => { const f = e.target.closest(".fort.can"); if (f) chooseTarget(+f.dataset.i); });
+$("forts").addEventListener("keydown", (e) => { const f = e.target.closest(".fort.can"); if (f && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); chooseTarget(+f.dataset.i); } });
+$("qOpts").addEventListener("click", (e) => { const b = e.target.closest(".opt"); if (b) answer(+b.dataset.i); });
+$("btnCancel").onclick = cancelQuestion;
+$("btnSwap").onclick = swapQuestion;
+const pickerOpen = () => !!document.querySelector(".kho-pk:not([hidden])");
+document.addEventListener("keydown", (e) => {
+  if (!$("intro").hidden) {
+    if (e.key === "ArrowRight") { e.preventDefault(); iIdx === $("iSlides").children.length - 1 ? closeIntro() : showSlide(iIdx + 1); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); showSlide(iIdx - 1); }
+    else if (e.key === "Escape") closeIntro();
+    return;
+  }
+  if (!$("teacherOverlay").hidden) { if (e.key === "Escape") $("teacherOverlay").hidden = true; return; }
+  if (pickerOpen() || !$("cardFx").hidden || !$("winOverlay").hidden) return;
+  if (!S || $("game").hidden) return;
+  if (!$("qOverlay").hidden) {
+    if (!curQ || locked) return;
+    const i = "12345".indexOf(e.key) >= 0 ? "12345".indexOf(e.key) : "abcde".indexOf(e.key.toLowerCase());
+    if (e.key.length === 1 && i >= 0 && i < curQ.options.length) { e.preventDefault(); answer(i); }
+    if (e.key === "Escape") cancelQuestion();
+    return;
+  }
+  if (e.target.closest && e.target.closest("input, textarea, select")) return;
+  if (S.phase === "target" && "1234".includes(e.key) && e.key.length === 1) { e.preventDefault(); chooseTarget(+e.key - 1); return; }
+  if (e.key === " " || e.key === "Enter") {
+    // Space / Enter = the big button in the middle (unless another button has the focus)
+    const f = document.activeElement;
+    if (e.key === "Enter" && f && f.tagName === "BUTTON" && f.id !== "cMain") return;
+    if (f && f.tagName === "BUTTON" && f.id !== "cMain" && !f.closest(".center")) f.blur();
+    e.preventDefault(); mainAction();
+  }
+});
+$("btnSound").onclick = () => { prefs.sound = !prefs.sound; savePrefs(); $("btnSound").textContent = "Sound: " + (prefs.sound ? "on" : "off"); };
+$("btnFull").onclick = () => { try { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(() => {}); } catch {} };
+function arm(btn, label, armedLabel, flag, go) {
+  if (!flag()) { flag(1); btn.textContent = armedLabel; btn.classList.add("warn"); setTimeout(() => { if (flag()) { flag(0); btn.textContent = label; btn.classList.remove("warn"); } }, 3000); return; }
+  flag(0); btn.textContent = label; btn.classList.remove("warn"); go();
+}
+$("btnNew").onclick = () => {
+  const go = () => { store.set(STORE + "-game", null); S = null; busy = false; KHO.picker.close(); $("game").hidden = true; $("setup").hidden = false; renderSetup(); };
+  if (S && S.over) return go();
+  arm($("btnNew"), "New game", "Click again: end this game", (v) => v === undefined ? newArm : (newArm = v), go);
+};
+$("btnEnd").onclick = () => {
+  if (!S) return;
+  if (S.over) { showWin(); return; }
+  if (busy) return;
+  arm($("btnEnd"), "End game", "Click again: end now", (v) => v === undefined ? endArm : (endArm = v), () => endGame("early"));
+};
+$("btnAgain").onclick = () => { newGame(); beginTurn(); };
+$("btnTeacher").onclick = openTeacher;
+$("btnTClose").onclick = () => { $("teacherOverlay").hidden = true; };
+$("btnUndo").onclick = undoTeacher;
+$("tRows").addEventListener("click", (e) => { const b = e.target.closest("[data-a]"); if (b && !b.disabled) teacherAct(b.dataset.a, +b.dataset.i); });
+$("btnHow").onclick = () => openIntro();
+$("btnISkip").onclick = closeIntro;
+$("btnIBack").onclick = () => showSlide(iIdx - 1);
+$("btnINext").onclick = () => { iIdx === $("iSlides").children.length - 1 ? closeIntro() : showSlide(iIdx + 1); };
+$("btnSetup").onclick = () => { $("winOverlay").hidden = true; $("game").hidden = true; $("setup").hidden = false; renderSetup(); };
+$("btnLook").onclick = () => { $("winOverlay").hidden = true; };
+addEventListener("resize", () => { if (S && !$("game").hidden && !busy) renderForts(); });
+
+/* ----- Boot ----- */
+KHO.picker.init({ sound: () => prefs.sound, calm: reduced, current: () => S && !S.over && !$("game").hidden && $("qOverlay").hidden ? { teams: S.teams, i: S.turn } : null,
+  topbar: document.querySelector(".topbar"), before: $("btnTeacher") });
+$("heroForts").innerHTML = fortSVG("#e0457b") + fortSVG("#2563c9");
+(function start() {
+  // a link ending in #bo=<set id> or #custom opens with those questions chosen
+  const h = (location.hash || "").slice(1);
+  if (h === "custom") prefs.set = "custom";
+  else if (h.startsWith("bo=")) { prefs.set = "lib"; prefs.lib = decodeURIComponent(h.slice(3)); }
+  if (h) { savePrefs(); history.replaceState(null, "", location.pathname + location.search); }
+  renderSetup();
+  if (prefs.set === "custom") $("customBox").open = true;
+})();
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("../sw.js").catch(() => {});
+</script>
+</body>
+</html>

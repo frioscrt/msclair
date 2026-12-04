@@ -256,6 +256,10 @@ const GAMES = [
     builtin: [
       { title: "My questions", note: "Questions you type in the game (saved on that device only)", url: "star-collector/#custom" },
     ] },
+  { id: "fort", name: "Fort Battle", note: "No touch screen needed: the teacher clicks on the laptop. Each team has a fort; answer right, spin the wheel, fire at the other forts. Last fort standing wins", icon: "fort-battle/icon.svg", url: (id) => "fort-battle/#bo=" + encodeURIComponent(id),
+    builtin: [
+      { title: "My questions", note: "Questions you type in the game (saved on that device only)", url: "fort-battle/#custom" },
+    ] },
 ];
 
 let sets = [], game = null;
