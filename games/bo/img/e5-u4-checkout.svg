@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200"><rect width="320" height="200" fill="#f3f7fb"/>
+<circle cx="240" cy="46" r="20" fill="#f5c9a0" stroke="#1f2a44" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M220 42 q20 -30 40 0 q-4 -18 -20 -18 q-16 0 -20 18Z" fill="#5a3825" stroke="#1f2a44" stroke-width="2"/>
+<circle cx="233" cy="46" r="2.5" fill="#1f2a44"/><circle cx="247" cy="46" r="2.5" fill="#1f2a44"/>
+<path d="M234 55 q6 5 12 0" stroke="#1f2a44" stroke-width="2" fill="none"/>
+<path d="M210 110 V84 q0 -16 30 -16 q30 0 30 16 V110 Z" fill="#3fa34d" stroke="#1f2a44" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="232" y="76" width="16" height="10" fill="#ffffff" stroke="#1f2a44" stroke-width="1.5"/>
+<rect x="20" y="110" width="290" height="70" fill="#8a96a8" stroke="#1f2a44" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="20" y="104" width="190" height="14" rx="7" fill="#2d3748" stroke="#1f2a44" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M40 111 h10 M70 111 h10 M100 111 h10 M130 111 h10 M160 111 h10" stroke="#718096" stroke-width="3"/>
+<rect x="34" y="70" width="34" height="34" fill="#f28c28" stroke="#1f2a44" stroke-width="2"/>
+<path d="M80 104 V72 l10 -10 l10 10 V104 Z" fill="#ffffff" stroke="#1f2a44" stroke-width="2"/>
+<circle cx="132" cy="90" r="14" fill="#e63946" stroke="#1f2a44" stroke-width="2"/>
+<rect x="152" y="80" width="40" height="24" fill="#ffd93b" stroke="#1f2a44" stroke-width="2"/>
+<path d="M118 110 V72 q-30 -6 -30 0" stroke="none" fill="none"/>
+<rect x="232" y="88" width="66" height="24" rx="3" fill="#4a5568" stroke="#1f2a44" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="250" y="60" width="44" height="26" rx="3" fill="#2d3748" stroke="#1f2a44" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="272" y="78" font-family="Arial,sans-serif" font-weight="bold" font-size="12" fill="#9be15d" text-anchor="middle">$12.50</text>
+<path d="M238 96 h8 M250 96 h8 M262 96 h8 M238 104 h8 M250 104 h8 M262 104 h8" stroke="#cbd5e0" stroke-width="3"/>
+<path d="M70 140 H250" stroke="#6b7789" stroke-width="3"/>
+</svg>

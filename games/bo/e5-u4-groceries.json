@@ -1,0 +1,694 @@
+{
+ "id": "e5-u4-groceries",
+ "title": "Unit 4 · Shopping for groceries",
+ "subject": "English",
+ "grade": "5",
+ "book": "Communication",
+ "lang": "en",
+ "status": "approved",
+ "source": "Sách Communication lớp 5, Unit 4 Shopping for groceries, trang Reading and Writing bài 1 (ảnh Clair gửi 04/12/2026): cereal, canned, produce, beverages, cart, dairy, list, frozen, checkout, meat. Hình SVG Claude vẽ.",
+ "updated": "2026-12-04T03:00:00Z",
+ "questions": [
+  {
+   "type": "mc",
+   "q": "Look at the picture. Which word is it?",
+   "a": "produce",
+   "w": [
+    "dairy",
+    "meat",
+    "beverages"
+   ],
+   "img": "img/e5-u4-produce.svg"
+  },
+  {
+   "type": "mc",
+   "q": "Look at the picture. Which word is it?",
+   "a": "dairy",
+   "w": [
+    "cereal",
+    "canned food",
+    "checkout"
+   ],
+   "img": "img/e5-u4-dairy.svg"
+  },
+  {
+   "type": "mc",
+   "q": "Look at the picture. Which word is it?",
+   "a": "cereal",
+   "w": [
+    "meat",
+    "frozen food",
+    "cart"
+   ],
+   "img": "img/e5-u4-cereal.svg"
+  },
+  {
+   "type": "mc",
+   "q": "Look at the picture. Which word is it?",
+   "a": "meat",
+   "w": [
+    "canned food",
+    "beverages",
+    "shopping list"
+   ],
+   "img": "img/e5-u4-meat.svg"
+  },
+  {
+   "type": "mc",
+   "q": "Look at the picture. Which word is it?",
+   "a": "canned food",
+   "w": [
+    "frozen food",
+    "checkout",
+    "produce"
+   ],
+   "img": "img/e5-u4-canned.svg"
+  },
+  {
+   "type": "mc",
+   "q": "Look at the picture. Which word is it?",
+   "a": "frozen food",
+   "w": [
+    "beverages",
+    "cart",
+    "dairy"
+   ],
+   "img": "img/e5-u4-frozen.svg"
+  },
+  {
+   "type": "mc",
+   "q": "Look at the picture. Which word is it?",
+   "a": "beverages",
+   "w": [
+    "checkout",
+    "shopping list",
+    "cereal"
+   ],
+   "img": "img/e5-u4-beverages.svg"
+  },
+  {
+   "type": "mc",
+   "q": "Look at the picture. Which word is it?",
+   "a": "checkout",
+   "w": [
+    "cart",
+    "produce",
+    "meat"
+   ],
+   "img": "img/e5-u4-checkout.svg"
+  },
+  {
+   "type": "mc",
+   "q": "Look at the picture. Which word is it?",
+   "a": "cart",
+   "w": [
+    "shopping list",
+    "dairy",
+    "canned food"
+   ],
+   "img": "img/e5-u4-cart.svg"
+  },
+  {
+   "type": "mc",
+   "q": "Look at the picture. Which word is it?",
+   "a": "shopping list",
+   "w": [
+    "produce",
+    "cereal",
+    "frozen food"
+   ],
+   "img": "img/e5-u4-list.svg"
+  },
+  {
+   "type": "mc",
+   "q": "Fill in the missing letter: c _ r t",
+   "a": "a",
+   "w": [
+    "e",
+    "o",
+    "u"
+   ],
+   "img": "img/e5-u4-cart.svg",
+   "explain": "cart"
+  },
+  {
+   "type": "mc",
+   "q": "Fill in the missing letter: m e _ t",
+   "a": "a",
+   "w": [
+    "e",
+    "i",
+    "o"
+   ],
+   "img": "img/e5-u4-meat.svg",
+   "explain": "meat"
+  },
+  {
+   "type": "mc",
+   "q": "Fill in the missing letter: d a _ r y",
+   "a": "i",
+   "w": [
+    "e",
+    "a",
+    "u"
+   ],
+   "img": "img/e5-u4-dairy.svg",
+   "explain": "dairy"
+  },
+  {
+   "type": "mc",
+   "q": "Fill in the missing letter: c e r e _ l",
+   "a": "a",
+   "w": [
+    "o",
+    "i",
+    "u"
+   ],
+   "img": "img/e5-u4-cereal.svg",
+   "explain": "cereal"
+  },
+  {
+   "type": "mc",
+   "q": "Fill in the missing letter: l _ s t",
+   "a": "i",
+   "w": [
+    "a",
+    "e",
+    "o"
+   ],
+   "img": "img/e5-u4-list.svg",
+   "explain": "list"
+  },
+  {
+   "type": "mc",
+   "q": "Fill in the missing letter: f r o z _ n",
+   "a": "e",
+   "w": [
+    "a",
+    "i",
+    "o"
+   ],
+   "img": "img/e5-u4-frozen.svg",
+   "explain": "frozen"
+  },
+  {
+   "type": "mc",
+   "q": "Fill in the missing letter: c a n n _ d",
+   "a": "e",
+   "w": [
+    "a",
+    "i",
+    "u"
+   ],
+   "img": "img/e5-u4-canned.svg",
+   "explain": "canned"
+  },
+  {
+   "type": "mc",
+   "q": "Fill in the missing letter: p r o d _ c e",
+   "a": "u",
+   "w": [
+    "a",
+    "o",
+    "i"
+   ],
+   "img": "img/e5-u4-produce.svg",
+   "explain": "produce"
+  },
+  {
+   "type": "mc",
+   "q": "Fill in the missing letter: b e v e r _ g e s",
+   "a": "a",
+   "w": [
+    "e",
+    "i",
+    "o"
+   ],
+   "img": "img/e5-u4-beverages.svg",
+   "explain": "beverages"
+  },
+  {
+   "type": "mc",
+   "q": "Fill in the missing letter: c h e c k _ u t",
+   "a": "o",
+   "w": [
+    "a",
+    "e",
+    "i"
+   ],
+   "img": "img/e5-u4-checkout.svg",
+   "explain": "checkout"
+  },
+  {
+   "type": "mc",
+   "q": "Fill in the missing letters: c h e _ k o _ t",
+   "a": "c, u",
+   "w": [
+    "k, o",
+    "s, u",
+    "c, o"
+   ],
+   "img": "img/e5-u4-checkout.svg",
+   "explain": "checkout"
+  },
+  {
+   "type": "mc",
+   "q": "Fill in the missing letters: b e v _ r a g _ s",
+   "a": "e, e",
+   "w": [
+    "a, e",
+    "e, a",
+    "i, e"
+   ],
+   "img": "img/e5-u4-beverages.svg",
+   "explain": "beverages"
+  },
+  {
+   "type": "mc",
+   "q": "“Fruits and vegetables sold in the grocery store.” Which word is it?",
+   "a": "Produce",
+   "w": [
+    "Cereal",
+    "Frozen",
+    "Checkout"
+   ],
+   "img": "img/e5-u4-produce.svg"
+  },
+  {
+   "type": "mc",
+   "q": "“Products made from milk, like cheese and yogurt.” Which word is it?",
+   "a": "Dairy",
+   "w": [
+    "Meat",
+    "Beverages",
+    "Cart"
+   ],
+   "img": "img/e5-u4-dairy.svg"
+  },
+  {
+   "type": "mc",
+   "q": "“Breakfast food often made from grains.” Which word is it?",
+   "a": "Cereal",
+   "w": [
+    "Canned",
+    "Checkout",
+    "List"
+   ],
+   "img": "img/e5-u4-cereal.svg"
+  },
+  {
+   "type": "mc",
+   "q": "“Animal products, such as beef, chicken, and pork.” Which word is it?",
+   "a": "Meat",
+   "w": [
+    "Frozen",
+    "Cart",
+    "Produce"
+   ],
+   "img": "img/e5-u4-meat.svg"
+  },
+  {
+   "type": "mc",
+   "q": "“Food preserved in metal containers.” Which word is it?",
+   "a": "Canned",
+   "w": [
+    "Beverages",
+    "List",
+    "Dairy"
+   ],
+   "img": "img/e5-u4-canned.svg"
+  },
+  {
+   "type": "mc",
+   "q": "“Food kept at very low temperatures to preserve it.” Which word is it?",
+   "a": "Frozen",
+   "w": [
+    "Checkout",
+    "Produce",
+    "Cereal"
+   ],
+   "img": "img/e5-u4-frozen.svg"
+  },
+  {
+   "type": "mc",
+   "q": "“Drinks, including water, juice, and soda.” Which word is it?",
+   "a": "Beverages",
+   "w": [
+    "Cart",
+    "Dairy",
+    "Meat"
+   ],
+   "img": "img/e5-u4-beverages.svg"
+  },
+  {
+   "type": "mc",
+   "q": "“Area where customers pay for their groceries.” Which word is it?",
+   "a": "Checkout",
+   "w": [
+    "List",
+    "Cereal",
+    "Canned"
+   ],
+   "img": "img/e5-u4-checkout.svg"
+  },
+  {
+   "type": "mc",
+   "q": "“Wheeled container used to carry groceries.” Which word is it?",
+   "a": "Cart",
+   "w": [
+    "Produce",
+    "Meat",
+    "Frozen"
+   ],
+   "img": "img/e5-u4-cart.svg"
+  },
+  {
+   "type": "mc",
+   "q": "“Written items to buy at the grocery store.” Which word is it?",
+   "a": "List",
+   "w": [
+    "Dairy",
+    "Canned",
+    "Beverages"
+   ],
+   "img": "img/e5-u4-list.svg"
+  },
+  {
+   "type": "tf",
+   "q": "This is a cart.",
+   "a": true,
+   "img": "img/e5-u4-cart.svg"
+  },
+  {
+   "type": "tf",
+   "q": "This is cereal.",
+   "a": false,
+   "img": "img/e5-u4-meat.svg",
+   "explain": "This is meat."
+  },
+  {
+   "type": "tf",
+   "q": "Milk and cheese are dairy.",
+   "a": true,
+   "img": "img/e5-u4-dairy.svg"
+  },
+  {
+   "type": "tf",
+   "q": "This food is in metal cans.",
+   "a": true,
+   "img": "img/e5-u4-canned.svg"
+  },
+  {
+   "type": "tf",
+   "q": "The food in the picture is hot.",
+   "a": false,
+   "img": "img/e5-u4-frozen.svg",
+   "explain": "It is frozen food. It is very cold."
+  },
+  {
+   "type": "tf",
+   "q": "These are beverages. We can drink them.",
+   "a": true,
+   "img": "img/e5-u4-beverages.svg"
+  },
+  {
+   "type": "tf",
+   "q": "These are dairy products.",
+   "a": false,
+   "img": "img/e5-u4-produce.svg",
+   "explain": "These are fruits and vegetables. They are produce."
+  },
+  {
+   "type": "tf",
+   "q": "We pay for our groceries here.",
+   "a": true,
+   "img": "img/e5-u4-checkout.svg"
+  },
+  {
+   "type": "tf",
+   "q": "This is a shopping cart.",
+   "a": false,
+   "img": "img/e5-u4-list.svg",
+   "explain": "This is a shopping list."
+  },
+  {
+   "type": "tf",
+   "q": "We often eat this for dinner.",
+   "a": false,
+   "img": "img/e5-u4-cereal.svg",
+   "explain": "We often eat cereal for breakfast."
+  },
+  {
+   "type": "mc",
+   "q": "Which one is dairy?",
+   "a": "dairy",
+   "w": [
+    "meat",
+    "beverages",
+    "produce"
+   ],
+   "pics": {
+    "dairy": "img/e5-u4-dairy.svg",
+    "meat": "img/e5-u4-meat.svg",
+    "beverages": "img/e5-u4-beverages.svg",
+    "produce": "img/e5-u4-produce.svg"
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Which one is a cart?",
+   "a": "cart",
+   "w": [
+    "shopping list",
+    "checkout",
+    "canned food"
+   ],
+   "pics": {
+    "cart": "img/e5-u4-cart.svg",
+    "shopping list": "img/e5-u4-list.svg",
+    "checkout": "img/e5-u4-checkout.svg",
+    "canned food": "img/e5-u4-canned.svg"
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Where do we pay?",
+   "a": "checkout",
+   "w": [
+    "cart",
+    "frozen food",
+    "cereal"
+   ],
+   "pics": {
+    "checkout": "img/e5-u4-checkout.svg",
+    "cart": "img/e5-u4-cart.svg",
+    "frozen food": "img/e5-u4-frozen.svg",
+    "cereal": "img/e5-u4-cereal.svg"
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Which one do we eat for breakfast?",
+   "a": "cereal",
+   "w": [
+    "meat",
+    "canned food",
+    "frozen food"
+   ],
+   "pics": {
+    "cereal": "img/e5-u4-cereal.svg",
+    "meat": "img/e5-u4-meat.svg",
+    "canned food": "img/e5-u4-canned.svg",
+    "frozen food": "img/e5-u4-frozen.svg"
+   }
+  },
+  {
+   "type": "fill",
+   "q": "Apples and carrots are in the ___ section.",
+   "a": "produce",
+   "w": [
+    "dairy",
+    "meat",
+    "checkout"
+   ],
+   "img": "img/e5-u4-produce.svg"
+  },
+  {
+   "type": "fill",
+   "q": "Milk, cheese and yogurt are ___ products.",
+   "a": "dairy",
+   "w": [
+    "frozen",
+    "canned",
+    "produce"
+   ],
+   "img": "img/e5-u4-dairy.svg"
+  },
+  {
+   "type": "fill",
+   "q": "I eat a bowl of ___ with milk for breakfast.",
+   "a": "cereal",
+   "w": [
+    "meat",
+    "cart",
+    "checkout"
+   ],
+   "img": "img/e5-u4-cereal.svg"
+  },
+  {
+   "type": "fill",
+   "q": "Ice cream is a ___ food.",
+   "a": "frozen",
+   "w": [
+    "canned",
+    "dairy",
+    "produce"
+   ],
+   "img": "img/e5-u4-frozen.svg"
+  },
+  {
+   "type": "fill",
+   "q": "Water, juice and soda are ___.",
+   "a": "beverages",
+   "w": [
+    "produce",
+    "dairy",
+    "meat"
+   ],
+   "img": "img/e5-u4-beverages.svg"
+  },
+  {
+   "type": "fill",
+   "q": "Put the groceries in the ___.",
+   "a": "cart",
+   "w": [
+    "list",
+    "checkout",
+    "cereal"
+   ],
+   "img": "img/e5-u4-cart.svg"
+  },
+  {
+   "type": "fill",
+   "q": "We pay at the ___.",
+   "a": "checkout",
+   "w": [
+    "cart",
+    "list",
+    "produce"
+   ],
+   "img": "img/e5-u4-checkout.svg"
+  },
+  {
+   "type": "fill",
+   "q": "Mom writes a shopping ___ before she goes to the store.",
+   "a": "list",
+   "w": [
+    "cart",
+    "checkout",
+    "meat"
+   ],
+   "img": "img/e5-u4-list.svg"
+  },
+  {
+   "type": "fill",
+   "q": "Beef, chicken and pork are ___.",
+   "a": "meat",
+   "w": [
+    "dairy",
+    "cereal",
+    "beverages"
+   ],
+   "img": "img/e5-u4-meat.svg"
+  },
+  {
+   "type": "fill",
+   "q": "Soup and beans are in metal cans. They are ___ food.",
+   "a": "canned",
+   "w": [
+    "frozen",
+    "dairy",
+    "produce"
+   ],
+   "img": "img/e5-u4-canned.svg"
+  },
+  {
+   "type": "match",
+   "q": "Match the word and the meaning.",
+   "pairs": [
+    [
+     "produce",
+     "rau củ quả"
+    ],
+    [
+     "dairy",
+     "sản phẩm từ sữa"
+    ],
+    [
+     "cereal",
+     "ngũ cốc ăn sáng"
+    ],
+    [
+     "meat",
+     "thịt"
+    ],
+    [
+     "beverages",
+     "đồ uống"
+    ]
+   ]
+  },
+  {
+   "type": "match",
+   "q": "Match the word and the meaning.",
+   "pairs": [
+    [
+     "canned food",
+     "đồ hộp"
+    ],
+    [
+     "frozen food",
+     "đồ đông lạnh"
+    ],
+    [
+     "checkout",
+     "quầy thanh toán"
+    ],
+    [
+     "cart",
+     "xe đẩy hàng"
+    ],
+    [
+     "shopping list",
+     "danh sách đi chợ"
+    ]
+   ]
+  },
+  {
+   "type": "match",
+   "q": "Match the food and the section.",
+   "pairs": [
+    [
+     "yogurt",
+     "dairy"
+    ],
+    [
+     "bananas",
+     "produce"
+    ],
+    [
+     "chicken",
+     "meat"
+    ],
+    [
+     "juice",
+     "beverages"
+    ],
+    [
+     "ice cream",
+     "frozen food"
+    ]
+   ]
+  }
+ ]
+}

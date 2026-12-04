@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200"><rect width="320" height="200" fill="#fff8ec"/>
+<rect x="78" y="14" width="150" height="178" rx="6" fill="#ffffff" stroke="#1f2a44" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" transform="rotate(-4 153 103)"/>
+<g transform="rotate(-4 153 103)">
+<path d="M78 30 H228" stroke="#e63946" stroke-width="2"/>
+<circle cx="100" cy="14" r="6" fill="#c9cfd8" stroke="#1f2a44" stroke-width="2"/><circle cx="153" cy="14" r="6" fill="#c9cfd8" stroke="#1f2a44" stroke-width="2"/><circle cx="206" cy="14" r="6" fill="#c9cfd8" stroke="#1f2a44" stroke-width="2"/>
+<g font-family="Comic Sans MS,Chalkboard,Arial,sans-serif" font-size="18" fill="#2b6cb0">
+<text x="120" y="62">milk</text><text x="120" y="96">eggs</text><text x="120" y="130">apples</text><text x="120" y="164">bread</text></g>
+<g fill="#ffffff" stroke="#1f2a44" stroke-width="2"><rect x="94" y="47" width="16" height="16"/><rect x="94" y="81" width="16" height="16"/><rect x="94" y="115" width="16" height="16"/><rect x="94" y="149" width="16" height="16"/></g>
+<path d="M96 55 l5 6 l10 -14 M96 89 l5 6 l10 -14" stroke="#3fa34d" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<path d="M90 72 H210 M90 106 H210 M90 140 H210 M90 174 H210" stroke="#cfe0f0" stroke-width="1.5"/>
+</g>
+<g transform="rotate(35 262 110)"><rect x="252" y="40" width="20" height="120" fill="#ffd93b" stroke="#1f2a44" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M252 160 L262 186 L272 160 Z" fill="#f5d6a8" stroke="#1f2a44" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M259 178 L262 186 L265 178Z" fill="#1f2a44"/><rect x="252" y="30" width="20" height="12" fill="#ff9ebb" stroke="#1f2a44" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></g>
+</svg>
