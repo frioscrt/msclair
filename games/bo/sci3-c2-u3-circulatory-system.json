@@ -85,7 +85,8 @@
     "heart": "img/sci3-heart.jpg",
     "arteries": "img/sci3-artery.jpg",
     "capillaries": "img/sci3-capillaries.jpg"
-   }
+   },
+   "img": "img/sci3-loop.jpg"
   },
   {
    "type": "mc",
@@ -99,7 +100,8 @@
     "arteries": "img/sci3-artery.jpg",
     "capillaries": "img/sci3-capillaries.jpg",
     "heart": "img/sci3-heart.jpg"
-   }
+   },
+   "img": "img/sci3-loop.jpg"
   },
   {
    "type": "mc",
@@ -113,7 +115,8 @@
     "veins": "img/sci3-vein.jpg",
     "heart": "img/sci3-heart.jpg",
     "capillaries": "img/sci3-capillaries.jpg"
-   }
+   },
+   "img": "img/sci3-loop.jpg"
   },
   {
    "type": "mc",
@@ -127,7 +130,8 @@
     "capillaries": "img/sci3-capillaries.jpg",
     "heart": "img/sci3-heart.jpg",
     "veins": "img/sci3-vein.jpg"
-   }
+   },
+   "img": "img/sci3-loop.jpg"
   },
   {
    "type": "mc",
@@ -142,11 +146,12 @@
     "veins": "img/sci3-vein.jpg",
     "arteries": "img/sci3-artery.jpg"
    },
-   "explain": "The heart pumps blood."
+   "explain": "The heart pumps blood.",
+   "img": "img/sci3-loop.jpg"
   },
   {
    "type": "mc",
-   "q": "Which part carry blood away from the heart?",
+   "q": "Which ones carry blood away from the heart?",
    "a": "arteries",
    "w": [
     "heart",
@@ -157,11 +162,12 @@
     "heart": "img/sci3-heart.jpg",
     "veins": "img/sci3-vein.jpg"
    },
-   "explain": "Arteries carry blood away from the heart."
+   "explain": "Arteries carry blood away from the heart.",
+   "img": "img/sci3-loop.jpg"
   },
   {
    "type": "mc",
-   "q": "Which part carry blood back to the heart?",
+   "q": "Which ones carry blood back to the heart?",
    "a": "veins",
    "w": [
     "capillaries",
@@ -172,7 +178,8 @@
     "capillaries": "img/sci3-capillaries.jpg",
     "heart": "img/sci3-heart.jpg"
    },
-   "explain": "Veins carry blood back to the heart."
+   "explain": "Veins carry blood back to the heart.",
+   "img": "img/sci3-loop.jpg"
   },
   {
    "type": "mc",
@@ -187,7 +194,8 @@
     "heart": "img/sci3-heart.jpg",
     "veins": "img/sci3-vein.jpg"
    },
-   "explain": "Capillaries are tiny vessels."
+   "explain": "Capillaries are tiny vessels.",
+   "img": "img/sci3-loop.jpg"
   },
   {
    "type": "mc",
@@ -600,6 +608,54 @@
    ],
    "img": "img/sci3-gas-exchange.jpg",
    "explain": "gas exchange"
+  },
+  {
+   "type": "fill",
+   "q": "___ return oxygen-poor blood back to the heart.",
+   "a": "Veins",
+   "w": [
+    "Arteries",
+    "Capillaries",
+    "Heart"
+   ],
+   "img": "img/sci3-vein.jpg",
+   "explain": "Veins return oxygen-poor blood back to the heart."
+  },
+  {
+   "type": "fill",
+   "q": "___ are tiny vessels where gas exchange occurs.",
+   "a": "Capillaries",
+   "w": [
+    "Arteries",
+    "Heart",
+    "Veins"
+   ],
+   "img": "img/sci3-capillaries.jpg",
+   "explain": "Capillaries are tiny vessels where gas exchange occurs."
+  },
+  {
+   "type": "fill",
+   "q": "___ carry oxygen-rich blood away from the heart.",
+   "a": "Arteries",
+   "w": [
+    "Capillaries",
+    "Heart",
+    "Veins"
+   ],
+   "img": "img/sci3-artery.jpg",
+   "explain": "Arteries carry oxygen-rich blood away from the heart."
+  },
+  {
+   "type": "fill",
+   "q": "The ___ pumps blood throughout the body.",
+   "a": "heart",
+   "w": [
+    "arteries",
+    "capillaries",
+    "veins"
+   ],
+   "img": "img/sci3-heart.jpg",
+   "explain": "The heart pumps blood throughout the body."
   },
   {
    "type": "match",
