@@ -197,7 +197,11 @@
     "back to the heart"
    ],
    "img": "img/sci3-artery.jpg",
-   "explain": "Arteries carry blood away from the heart."
+   "explain": "Arteries carry blood away from the heart.",
+   "pics": {
+    "away from the heart": "img/sci3-away-heart.jpg",
+    "back to the heart": "img/sci3-back-heart.jpg"
+   }
   },
   {
    "type": "mc",
@@ -207,7 +211,11 @@
     "away from the heart"
    ],
    "img": "img/sci3-vein.jpg",
-   "explain": "Veins carry blood back to the heart."
+   "explain": "Veins carry blood back to the heart.",
+   "pics": {
+    "away from the heart": "img/sci3-away-heart.jpg",
+    "back to the heart": "img/sci3-back-heart.jpg"
+   }
   },
   {
    "type": "mc",
