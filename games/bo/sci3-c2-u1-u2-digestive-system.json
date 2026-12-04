@@ -1,939 +1,825 @@
 {
- "id": "sci3-c2-u1-u2-digestive-system",
- "title": "Chapter 2 · Unit 1 & 2 · The digestive system",
- "subject": "Science",
- "grade": "3",
- "book": "E-project Science",
- "lang": "en",
- "status": "approved",
- "source": "E-project Science lớp 3, Chapter 2 Unit 1 (trang 18–19) và Unit 2 (trang 23), ảnh Clair gửi; hình bộ phận cắt từ trang 19",
- "updated": "2026-12-04T01:59:06Z",
- "questions": [
-  {
-   "type": "mc",
-   "q": "What is this?",
-   "a": "mouth",
-   "w": [
-    "large intestine",
-    "esophagus"
-   ],
-   "img": "img/sci3-mouth.jpg",
-   "pics": {
-    "mouth": "img/sci3-mouth.jpg",
-    "large intestine": "img/sci3-large-intestine.jpg",
-    "esophagus": "img/sci3-esophagus.jpg"
-   },
-   "explain": "This is the mouth."
-  },
-  {
-   "type": "mc",
-   "q": "What is this?",
-   "a": "esophagus",
-   "w": [
-    "mouth",
-    "stomach"
-   ],
-   "img": "img/sci3-esophagus.jpg",
-   "pics": {
-    "esophagus": "img/sci3-esophagus.jpg",
-    "mouth": "img/sci3-mouth.jpg",
-    "stomach": "img/sci3-stomach.jpg"
-   },
-   "explain": "This is the esophagus."
-  },
-  {
-   "type": "mc",
-   "q": "What is this?",
-   "a": "stomach",
-   "w": [
-    "esophagus",
-    "large intestine"
-   ],
-   "img": "img/sci3-stomach.jpg",
-   "pics": {
-    "stomach": "img/sci3-stomach.jpg",
-    "esophagus": "img/sci3-esophagus.jpg",
-    "large intestine": "img/sci3-large-intestine.jpg"
-   },
-   "explain": "This is the stomach."
-  },
-  {
-   "type": "mc",
-   "q": "What is this?",
-   "a": "small intestine",
-   "w": [
-    "stomach",
-    "mouth"
-   ],
-   "img": "img/sci3-small-intestine.jpg",
-   "pics": {
-    "small intestine": "img/sci3-small-intestine.jpg",
-    "stomach": "img/sci3-stomach.jpg",
-    "mouth": "img/sci3-mouth.jpg"
-   },
-   "explain": "This is the small intestine."
-  },
-  {
-   "type": "mc",
-   "q": "What is this?",
-   "a": "large intestine",
-   "w": [
-    "mouth",
-    "small intestine"
-   ],
-   "img": "img/sci3-large-intestine.jpg",
-   "pics": {
-    "large intestine": "img/sci3-large-intestine.jpg",
-    "mouth": "img/sci3-mouth.jpg",
-    "small intestine": "img/sci3-small-intestine.jpg"
-   },
-   "explain": "This is the large intestine."
-  },
-  {
-   "type": "mc",
-   "q": "Which one is the mouth?",
-   "a": "mouth",
-   "w": [
-    "small intestine",
-    "esophagus"
-   ],
-   "pics": {
-    "mouth": "img/sci3-mouth.jpg",
-    "small intestine": "img/sci3-small-intestine.jpg",
-    "esophagus": "img/sci3-esophagus.jpg"
-   },
-   "explain": "This is the mouth."
-  },
-  {
-   "type": "mc",
-   "q": "Which one is the esophagus?",
-   "a": "esophagus",
-   "w": [
-    "large intestine",
-    "mouth"
-   ],
-   "pics": {
-    "esophagus": "img/sci3-esophagus.jpg",
-    "large intestine": "img/sci3-large-intestine.jpg",
-    "mouth": "img/sci3-mouth.jpg"
-   },
-   "explain": "This is the esophagus."
-  },
-  {
-   "type": "mc",
-   "q": "Which one is the stomach?",
-   "a": "stomach",
-   "w": [
-    "esophagus",
-    "mouth"
-   ],
-   "pics": {
-    "stomach": "img/sci3-stomach.jpg",
-    "esophagus": "img/sci3-esophagus.jpg",
-    "mouth": "img/sci3-mouth.jpg"
-   },
-   "explain": "This is the stomach."
-  },
-  {
-   "type": "mc",
-   "q": "Which one is the small intestine?",
-   "a": "small intestine",
-   "w": [
-    "esophagus",
-    "stomach"
-   ],
-   "pics": {
-    "small intestine": "img/sci3-small-intestine.jpg",
-    "esophagus": "img/sci3-esophagus.jpg",
-    "stomach": "img/sci3-stomach.jpg"
-   },
-   "explain": "This is the small intestine."
-  },
-  {
-   "type": "mc",
-   "q": "Which one is the large intestine?",
-   "a": "large intestine",
-   "w": [
-    "small intestine",
-    "esophagus"
-   ],
-   "pics": {
-    "large intestine": "img/sci3-large-intestine.jpg",
-    "small intestine": "img/sci3-small-intestine.jpg",
-    "esophagus": "img/sci3-esophagus.jpg"
-   },
-   "explain": "This is the large intestine."
-  },
-  {
-   "type": "mc",
-   "q": "Which part chews food?",
-   "a": "mouth",
-   "w": [
-    "esophagus",
-    "stomach"
-   ],
-   "pics": {
-    "mouth": "img/sci3-mouth.jpg",
-    "esophagus": "img/sci3-esophagus.jpg",
-    "stomach": "img/sci3-stomach.jpg"
-   },
-   "explain": "The mouth chews food."
-  },
-  {
-   "type": "mc",
-   "q": "Which part carries food to the stomach?",
-   "a": "esophagus",
-   "w": [
-    "mouth",
-    "small intestine"
-   ],
-   "pics": {
-    "esophagus": "img/sci3-esophagus.jpg",
-    "mouth": "img/sci3-mouth.jpg",
-    "small intestine": "img/sci3-small-intestine.jpg"
-   },
-   "explain": "The esophagus carries food to the stomach."
-  },
-  {
-   "type": "mc",
-   "q": "Which part breaks down food?",
-   "a": "stomach",
-   "w": [
-    "small intestine",
-    "mouth"
-   ],
-   "pics": {
-    "stomach": "img/sci3-stomach.jpg",
-    "small intestine": "img/sci3-small-intestine.jpg",
-    "mouth": "img/sci3-mouth.jpg"
-   },
-   "explain": "The stomach breaks down food."
-  },
-  {
-   "type": "mc",
-   "q": "Which part absorbs nutrients?",
-   "a": "small intestine",
-   "w": [
-    "stomach",
-    "esophagus"
-   ],
-   "pics": {
-    "small intestine": "img/sci3-small-intestine.jpg",
-    "stomach": "img/sci3-stomach.jpg",
-    "esophagus": "img/sci3-esophagus.jpg"
-   },
-   "explain": "The small intestine absorbs nutrients."
-  },
-  {
-   "type": "mc",
-   "q": "Which part absorbs water and forms waste?",
-   "a": "large intestine",
-   "w": [
-    "mouth",
-    "stomach"
-   ],
-   "pics": {
-    "large intestine": "img/sci3-large-intestine.jpg",
-    "mouth": "img/sci3-mouth.jpg",
-    "stomach": "img/sci3-stomach.jpg"
-   },
-   "explain": "The large intestine absorbs water and forms waste."
-  },
-  {
-   "type": "mc",
-   "q": "What does this part do?",
-   "a": "It chews food.",
-   "w": [
-    "It carries food to the stomach.",
-    "It absorbs water and forms waste."
-   ],
-   "img": "img/sci3-mouth.jpg",
-   "explain": "The mouth chews food."
-  },
-  {
-   "type": "mc",
-   "q": "What does this part do?",
-   "a": "It carries food to the stomach.",
-   "w": [
-    "It chews food.",
-    "It breaks down food."
-   ],
-   "img": "img/sci3-esophagus.jpg",
-   "explain": "The esophagus carries food to the stomach."
-  },
-  {
-   "type": "mc",
-   "q": "What does this part do?",
-   "a": "It breaks down food.",
-   "w": [
-    "It absorbs nutrients.",
-    "It chews food."
-   ],
-   "img": "img/sci3-stomach.jpg",
-   "explain": "The stomach breaks down food."
-  },
-  {
-   "type": "mc",
-   "q": "What does this part do?",
-   "a": "It absorbs nutrients.",
-   "w": [
-    "It carries food to the stomach.",
-    "It chews food."
-   ],
-   "img": "img/sci3-small-intestine.jpg",
-   "explain": "The small intestine absorbs nutrients."
-  },
-  {
-   "type": "mc",
-   "q": "What does this part do?",
-   "a": "It absorbs water and forms waste.",
-   "w": [
-    "It carries food to the stomach.",
-    "It chews food."
-   ],
-   "img": "img/sci3-large-intestine.jpg",
-   "explain": "The large intestine absorbs water and forms waste."
-  },
-  {
-   "type": "mc",
-   "q": "Food goes from the mouth to the ___.",
-   "a": "esophagus",
-   "w": [
-    "small intestine",
-    "stomach"
-   ],
-   "img": "img/sci3-mouth.jpg",
-   "pics": {
-    "esophagus": "img/sci3-esophagus.jpg",
-    "small intestine": "img/sci3-small-intestine.jpg",
-    "stomach": "img/sci3-stomach.jpg"
-   },
-   "explain": "After the mouth, food goes to the esophagus."
-  },
-  {
-   "type": "mc",
-   "q": "Food goes from the esophagus to the ___.",
-   "a": "stomach",
-   "w": [
-    "mouth",
-    "small intestine"
-   ],
-   "img": "img/sci3-esophagus.jpg",
-   "pics": {
-    "stomach": "img/sci3-stomach.jpg",
-    "mouth": "img/sci3-mouth.jpg",
-    "small intestine": "img/sci3-small-intestine.jpg"
-   },
-   "explain": "After the esophagus, food goes to the stomach."
-  },
-  {
-   "type": "mc",
-   "q": "Food goes from the stomach to the ___.",
-   "a": "small intestine",
-   "w": [
-    "large intestine",
-    "mouth"
-   ],
-   "img": "img/sci3-stomach.jpg",
-   "pics": {
-    "small intestine": "img/sci3-small-intestine.jpg",
-    "large intestine": "img/sci3-large-intestine.jpg",
-    "mouth": "img/sci3-mouth.jpg"
-   },
-   "explain": "After the stomach, food goes to the small intestine."
-  },
-  {
-   "type": "mc",
-   "q": "Food goes from the small intestine to the ___.",
-   "a": "large intestine",
-   "w": [
-    "stomach",
-    "esophagus"
-   ],
-   "img": "img/sci3-small-intestine.jpg",
-   "pics": {
-    "large intestine": "img/sci3-large-intestine.jpg",
-    "stomach": "img/sci3-stomach.jpg",
-    "esophagus": "img/sci3-esophagus.jpg"
-   },
-   "explain": "After the small intestine, food goes to the large intestine."
-  },
-  {
-   "type": "mc",
-   "q": "Where does food go first?",
-   "a": "mouth",
-   "w": [
-    "stomach",
-    "large intestine"
-   ],
-   "img": "img/sci3-food.svg",
-   "pics": {
-    "mouth": "img/sci3-mouth.jpg",
-    "stomach": "img/sci3-stomach.jpg",
-    "large intestine": "img/sci3-large-intestine.jpg"
-   },
-   "explain": "Food goes to the mouth first."
-  },
-  {
-   "type": "mc",
-   "q": "In the mouth, food mixes with ___.",
-   "a": "saliva",
-   "w": [
-    "water",
-    "waste"
-   ],
-   "img": "img/sci3-mouth.jpg",
-   "pics": {
-    "saliva": "img/sci3-saliva.svg",
-    "water": "img/sci3-water.svg",
-    "waste": "img/sci3-waste.svg"
-   },
-   "explain": "In the mouth, food mixes with saliva."
-  },
-  {
-   "type": "mc",
-   "q": "The large intestine forms ___.",
-   "a": "waste",
-   "w": [
-    "saliva",
-    "food"
-   ],
-   "img": "img/sci3-large-intestine.jpg",
-   "pics": {
-    "waste": "img/sci3-waste.svg",
-    "saliva": "img/sci3-saliva.svg",
-    "food": "img/sci3-food.svg"
-   },
-   "explain": "The large intestine forms waste."
-  },
-  {
-   "type": "mc",
-   "q": "The large intestine absorbs ___.",
-   "a": "water",
-   "w": [
-    "saliva",
-    "food"
-   ],
-   "img": "img/sci3-large-intestine.jpg",
-   "pics": {
-    "water": "img/sci3-water.svg",
-    "saliva": "img/sci3-saliva.svg",
-    "food": "img/sci3-food.svg"
-   },
-   "explain": "The large intestine absorbs water."
-  },
-  {
-   "type": "mc",
-   "q": "What is this?",
-   "a": "diet",
-   "w": [
-    "hydration",
-    "exercise"
-   ],
-   "img": "img/sci3-diet.svg",
-   "pics": {
-    "diet": "img/sci3-diet.svg",
-    "hydration": "img/sci3-hydration.svg",
-    "exercise": "img/sci3-exercise.svg"
-   },
-   "explain": "This is diet: eating a variety of foods."
-  },
-  {
-   "type": "mc",
-   "q": "What is this?",
-   "a": "hydration",
-   "w": [
-    "rest",
-    "exercise"
-   ],
-   "img": "img/sci3-hydration.svg",
-   "pics": {
-    "hydration": "img/sci3-hydration.svg",
-    "rest": "img/sci3-rest.svg",
-    "exercise": "img/sci3-exercise.svg"
-   },
-   "explain": "This is hydration: drinking enough water."
-  },
-  {
-   "type": "mc",
-   "q": "What is this?",
-   "a": "exercise",
-   "w": [
-    "rest",
-    "hydration"
-   ],
-   "img": "img/sci3-exercise.svg",
-   "pics": {
-    "exercise": "img/sci3-exercise.svg",
-    "rest": "img/sci3-rest.svg",
-    "hydration": "img/sci3-hydration.svg"
-   },
-   "explain": "This is exercise: doing physical activity."
-  },
-  {
-   "type": "mc",
-   "q": "What is this?",
-   "a": "rest",
-   "w": [
-    "hydration",
-    "exercise"
-   ],
-   "img": "img/sci3-rest.svg",
-   "pics": {
-    "rest": "img/sci3-rest.svg",
-    "hydration": "img/sci3-hydration.svg",
-    "exercise": "img/sci3-exercise.svg"
-   },
-   "explain": "This is rest: getting enough sleep."
-  },
-  {
-   "type": "mc",
-   "q": "Which one is diet?",
-   "a": "diet",
-   "w": [
-    "hydration",
-    "rest"
-   ],
-   "pics": {
-    "diet": "img/sci3-diet.svg",
-    "hydration": "img/sci3-hydration.svg",
-    "rest": "img/sci3-rest.svg"
-   },
-   "explain": "Diet means eating a variety of foods."
-  },
-  {
-   "type": "mc",
-   "q": "Which one is hydration?",
-   "a": "hydration",
-   "w": [
-    "rest",
-    "diet"
-   ],
-   "pics": {
-    "hydration": "img/sci3-hydration.svg",
-    "rest": "img/sci3-rest.svg",
-    "diet": "img/sci3-diet.svg"
-   },
-   "explain": "Hydration means drinking enough water."
-  },
-  {
-   "type": "mc",
-   "q": "Which one is exercise?",
-   "a": "exercise",
-   "w": [
-    "hydration",
-    "rest"
-   ],
-   "pics": {
-    "exercise": "img/sci3-exercise.svg",
-    "hydration": "img/sci3-hydration.svg",
-    "rest": "img/sci3-rest.svg"
-   },
-   "explain": "Exercise means doing physical activity."
-  },
-  {
-   "type": "mc",
-   "q": "Which one is rest?",
-   "a": "rest",
-   "w": [
-    "diet",
-    "exercise"
-   ],
-   "pics": {
-    "rest": "img/sci3-rest.svg",
-    "diet": "img/sci3-diet.svg",
-    "exercise": "img/sci3-exercise.svg"
-   },
-   "explain": "Rest means getting enough sleep."
-  },
-  {
-   "type": "mc",
-   "q": "Eating a variety of foods is called ___.",
-   "a": "diet",
-   "w": [
-    "hydration",
-    "exercise"
-   ],
-   "img": "img/sci3-diet.svg",
-   "pics": {
-    "diet": "img/sci3-diet.svg",
-    "hydration": "img/sci3-hydration.svg",
-    "exercise": "img/sci3-exercise.svg"
-   },
-   "explain": "Eating a variety of foods is called diet."
-  },
-  {
-   "type": "mc",
-   "q": "Drinking enough water is called ___.",
-   "a": "hydration",
-   "w": [
-    "exercise",
-    "diet"
-   ],
-   "img": "img/sci3-hydration.svg",
-   "pics": {
-    "hydration": "img/sci3-hydration.svg",
-    "exercise": "img/sci3-exercise.svg",
-    "diet": "img/sci3-diet.svg"
-   },
-   "explain": "Drinking enough water is called hydration."
-  },
-  {
-   "type": "mc",
-   "q": "Doing physical activity is called ___.",
-   "a": "exercise",
-   "w": [
-    "rest",
-    "hydration"
-   ],
-   "img": "img/sci3-exercise.svg",
-   "pics": {
-    "exercise": "img/sci3-exercise.svg",
-    "rest": "img/sci3-rest.svg",
-    "hydration": "img/sci3-hydration.svg"
-   },
-   "explain": "Doing physical activity is called exercise."
-  },
-  {
-   "type": "mc",
-   "q": "Getting enough sleep is called ___.",
-   "a": "rest",
-   "w": [
-    "hydration",
-    "exercise"
-   ],
-   "img": "img/sci3-rest.svg",
-   "pics": {
-    "rest": "img/sci3-rest.svg",
-    "hydration": "img/sci3-hydration.svg",
-    "exercise": "img/sci3-exercise.svg"
-   },
-   "explain": "Getting enough sleep is called rest."
-  },
-  {
-   "type": "mc",
-   "q": "Which one is good for the digestive system?",
-   "a": "fruits and vegetables",
-   "w": [
-    "a lot of sweets"
-   ],
-   "pics": {
-    "fruits and vegetables": "img/sci3-diet.svg",
-    "a lot of sweets": "img/sci3-sweets.svg"
-   },
-   "explain": "Fruits and vegetables are good for us."
-  },
-  {
-   "type": "mc",
-   "q": "Which one is good for the digestive system?",
-   "a": "drinking water",
-   "w": [
-    "watching TV all day"
-   ],
-   "pics": {
-    "drinking water": "img/sci3-water.svg",
-    "watching TV all day": "img/sci3-tv.svg"
-   },
-   "explain": "Drinking enough water helps digestion."
-  },
-  {
-   "type": "mc",
-   "q": "Which one is good for the digestive system?",
-   "a": "running and playing",
-   "w": [
-    "watching TV all day"
-   ],
-   "pics": {
-    "running and playing": "img/sci3-exercise.svg",
-    "watching TV all day": "img/sci3-tv.svg"
-   },
-   "explain": "Exercise is good for digestion."
-  },
-  {
-   "type": "tf",
-   "q": "This is the stomach.",
-   "a": true,
-   "img": "img/sci3-stomach.jpg"
-  },
-  {
-   "type": "tf",
-   "q": "This is the mouth.",
-   "a": false,
-   "img": "img/sci3-esophagus.jpg",
-   "explain": "This is the esophagus."
-  },
-  {
-   "type": "tf",
-   "q": "This is the small intestine.",
-   "a": true,
-   "img": "img/sci3-small-intestine.jpg"
-  },
-  {
-   "type": "tf",
-   "q": "This is the large intestine.",
-   "a": false,
-   "img": "img/sci3-small-intestine.jpg",
-   "explain": "This is the small intestine."
-  },
-  {
-   "type": "tf",
-   "q": "The mouth chews food.",
-   "a": true,
-   "img": "img/sci3-mouth.jpg"
-  },
-  {
-   "type": "tf",
-   "q": "The esophagus absorbs water.",
-   "a": false,
-   "img": "img/sci3-esophagus.jpg",
-   "explain": "The esophagus carries food to the stomach."
-  },
-  {
-   "type": "tf",
-   "q": "The small intestine absorbs nutrients.",
-   "a": true,
-   "img": "img/sci3-small-intestine.jpg"
-  },
-  {
-   "type": "tf",
-   "q": "Food goes to the stomach first.",
-   "a": false,
-   "img": "img/sci3-stomach.jpg",
-   "explain": "Food goes to the mouth first."
-  },
-  {
-   "type": "tf",
-   "q": "This is rest.",
-   "a": true,
-   "img": "img/sci3-rest.svg"
-  },
-  {
-   "type": "tf",
-   "q": "This is exercise.",
-   "a": false,
-   "img": "img/sci3-hydration.svg",
-   "explain": "This is hydration: drinking enough water."
-  },
-  {
-   "type": "tf",
-   "q": "Eating a lot of sweets is good for us.",
-   "a": false,
-   "img": "img/sci3-sweets.svg",
-   "explain": "A balanced diet is good for us."
-  },
-  {
-   "type": "tf",
-   "q": "Drinking enough water helps digestion.",
-   "a": true,
-   "img": "img/sci3-hydration.svg"
-  },
-  {
-   "type": "fill",
-   "q": "m _ uth",
-   "a": "o",
-   "w": [
-    "a",
-    "e",
-    "u"
-   ],
-   "img": "img/sci3-mouth.jpg",
-   "explain": "mouth"
-  },
-  {
-   "type": "fill",
-   "q": "st _ mach",
-   "a": "o",
-   "w": [
-    "a",
-    "e",
-    "u"
-   ],
-   "img": "img/sci3-stomach.jpg",
-   "explain": "stomach"
-  },
-  {
-   "type": "fill",
-   "q": "stom _ _ h",
-   "a": "ac",
-   "w": [
-    "ec",
-    "ak",
-    "ok"
-   ],
-   "img": "img/sci3-stomach.jpg",
-   "explain": "stomach"
-  },
-  {
-   "type": "fill",
-   "q": "es _ phagus",
-   "a": "o",
-   "w": [
-    "a",
-    "e",
-    "i"
-   ],
-   "img": "img/sci3-esophagus.jpg",
-   "explain": "esophagus"
-  },
-  {
-   "type": "fill",
-   "q": "sm _ ll intestine",
-   "a": "a",
-   "w": [
-    "e",
-    "o",
-    "u"
-   ],
-   "img": "img/sci3-small-intestine.jpg",
-   "explain": "small intestine"
-  },
-  {
-   "type": "fill",
-   "q": "l _ rge intestine",
-   "a": "a",
-   "w": [
-    "e",
-    "o",
-    "u"
-   ],
-   "img": "img/sci3-large-intestine.jpg",
-   "explain": "large intestine"
-  },
-  {
-   "type": "fill",
-   "q": "inte _ tine",
-   "a": "s",
-   "w": [
-    "c",
-    "z",
-    "t"
-   ],
-   "img": "img/sci3-small-intestine.jpg",
-   "explain": "intestine"
-  },
-  {
-   "type": "fill",
-   "q": "sal _ va",
-   "a": "i",
-   "w": [
-    "e",
-    "a",
-    "o"
-   ],
-   "img": "img/sci3-saliva.svg",
-   "explain": "saliva"
-  },
-  {
-   "type": "fill",
-   "q": "w _ ste",
-   "a": "a",
-   "w": [
-    "e",
-    "o",
-    "i"
-   ],
-   "img": "img/sci3-waste.svg",
-   "explain": "waste"
-  },
-  {
-   "type": "fill",
-   "q": "d _ et",
-   "a": "i",
-   "w": [
-    "a",
-    "e",
-    "o"
-   ],
-   "img": "img/sci3-diet.svg",
-   "explain": "diet"
-  },
-  {
-   "type": "fill",
-   "q": "ex _ rcise",
-   "a": "e",
-   "w": [
-    "a",
-    "i",
-    "o"
-   ],
-   "img": "img/sci3-exercise.svg",
-   "explain": "exercise"
-  },
-  {
-   "type": "fill",
-   "q": "r _ st",
-   "a": "e",
-   "w": [
-    "a",
-    "i",
-    "o"
-   ],
-   "img": "img/sci3-rest.svg",
-   "explain": "rest"
-  },
-  {
-   "type": "fill",
-   "q": "hydra _ _ on",
-   "a": "ti",
-   "w": [
-    "si",
-    "sh",
-    "ch"
-   ],
-   "img": "img/sci3-hydration.svg",
-   "explain": "hydration"
-  },
-  {
-   "type": "fill",
-   "q": "wa _ er",
-   "a": "t",
-   "w": [
-    "d",
-    "l",
-    "n"
-   ],
-   "img": "img/sci3-water.svg",
-   "explain": "water"
-  },
-  {
-   "type": "match",
-   "q": "Match the part and what it does.",
-   "pairs": [
-    [
-     "mouth",
-     "chews food"
-    ],
-    [
-     "stomach",
-     "breaks down food"
-    ],
-    [
-     "small intestine",
-     "absorbs nutrients"
-    ]
-   ]
-  },
-  {
-   "type": "match",
-   "q": "Match the word and what it means.",
-   "pairs": [
-    [
-     "diet",
-     "eating a variety of foods"
-    ],
-    [
-     "hydration",
-     "drinking enough water"
-    ],
-    [
-     "exercise",
-     "doing physical activity"
-    ],
-    [
-     "rest",
-     "getting enough sleep"
-    ]
-   ]
-  }
- ]
+  "id": "sci3-c2-u1-u2-digestive-system",
+  "title": "Chapter 2 · Unit 1 & 2 · The digestive system",
+  "subject": "Science",
+  "grade": "3",
+  "book": "E-project Science",
+  "lang": "en",
+  "status": "approved",
+  "source": "E-project Science lớp 3, Chapter 2 Unit 1 (trang 18–19) và Unit 2 (trang 23), ảnh Clair gửi; hình bộ phận cắt từ trang 19",
+  "updated": "2026-11-20T02:46:57Z",
+  "questions": [
+    {
+      "type": "mc",
+      "q": "Where does the food go first?",
+      "a": "mouth",
+      "w": [
+        "large intestine",
+        "stomach",
+        "esophagus"
+      ],
+      "pics": {
+        "mouth": "img/sci3-mouth.jpg",
+        "large intestine": "img/sci3-large-intestine.jpg",
+        "stomach": "img/sci3-stomach.jpg",
+        "esophagus": "img/sci3-esophagus.jpg"
+      }
+    },
+    {
+      "type": "mc",
+      "q": "Which part absorbs nutrients?",
+      "a": "small intestine",
+      "w": [
+        "esophagus",
+        "stomach",
+        "large intestine"
+      ],
+      "pics": {
+        "small intestine": "img/sci3-small-intestine.jpg",
+        "esophagus": "img/sci3-esophagus.jpg",
+        "stomach": "img/sci3-stomach.jpg",
+        "large intestine": "img/sci3-large-intestine.jpg"
+      }
+    },
+    {
+      "type": "mc",
+      "q": "Which part begins digestion?",
+      "a": "mouth",
+      "w": [
+        "stomach",
+        "esophagus",
+        "large intestine"
+      ],
+      "pics": {
+        "mouth": "img/sci3-mouth.jpg",
+        "stomach": "img/sci3-stomach.jpg",
+        "esophagus": "img/sci3-esophagus.jpg",
+        "large intestine": "img/sci3-large-intestine.jpg"
+      }
+    },
+    {
+      "type": "mc",
+      "q": "Which part chews food and mixes it with saliva?",
+      "a": "mouth",
+      "w": [
+        "large intestine",
+        "small intestine",
+        "esophagus"
+      ],
+      "pics": {
+        "mouth": "img/sci3-mouth.jpg",
+        "large intestine": "img/sci3-large-intestine.jpg",
+        "small intestine": "img/sci3-small-intestine.jpg",
+        "esophagus": "img/sci3-esophagus.jpg"
+      }
+    },
+    {
+      "type": "mc",
+      "q": "Which part transports food to the stomach?",
+      "a": "esophagus",
+      "w": [
+        "small intestine",
+        "mouth",
+        "stomach"
+      ],
+      "pics": {
+        "esophagus": "img/sci3-esophagus.jpg",
+        "small intestine": "img/sci3-small-intestine.jpg",
+        "mouth": "img/sci3-mouth.jpg",
+        "stomach": "img/sci3-stomach.jpg"
+      }
+    },
+    {
+      "type": "mc",
+      "q": "Which part breaks down food with acids and enzymes?",
+      "a": "stomach",
+      "w": [
+        "small intestine",
+        "large intestine",
+        "mouth"
+      ],
+      "pics": {
+        "stomach": "img/sci3-stomach.jpg",
+        "small intestine": "img/sci3-small-intestine.jpg",
+        "large intestine": "img/sci3-large-intestine.jpg",
+        "mouth": "img/sci3-mouth.jpg"
+      }
+    },
+    {
+      "type": "mc",
+      "q": "Which part absorbs water?",
+      "a": "large intestine",
+      "w": [
+        "esophagus",
+        "small intestine",
+        "stomach"
+      ],
+      "pics": {
+        "large intestine": "img/sci3-large-intestine.jpg",
+        "esophagus": "img/sci3-esophagus.jpg",
+        "small intestine": "img/sci3-small-intestine.jpg",
+        "stomach": "img/sci3-stomach.jpg"
+      }
+    },
+    {
+      "type": "mc",
+      "q": "Which part forms waste?",
+      "a": "large intestine",
+      "w": [
+        "small intestine",
+        "mouth",
+        "stomach"
+      ],
+      "pics": {
+        "large intestine": "img/sci3-large-intestine.jpg",
+        "small intestine": "img/sci3-small-intestine.jpg",
+        "mouth": "img/sci3-mouth.jpg",
+        "stomach": "img/sci3-stomach.jpg"
+      }
+    },
+    {
+      "type": "mc",
+      "q": "Where does the food go after the mouth?",
+      "a": "esophagus",
+      "w": [
+        "stomach",
+        "small intestine",
+        "mouth"
+      ],
+      "pics": {
+        "esophagus": "img/sci3-esophagus.jpg",
+        "stomach": "img/sci3-stomach.jpg",
+        "small intestine": "img/sci3-small-intestine.jpg",
+        "mouth": "img/sci3-mouth.jpg"
+      }
+    },
+    {
+      "type": "mc",
+      "q": "Where does the food go after the esophagus?",
+      "a": "stomach",
+      "w": [
+        "esophagus",
+        "large intestine",
+        "small intestine"
+      ],
+      "pics": {
+        "stomach": "img/sci3-stomach.jpg",
+        "esophagus": "img/sci3-esophagus.jpg",
+        "large intestine": "img/sci3-large-intestine.jpg",
+        "small intestine": "img/sci3-small-intestine.jpg"
+      }
+    },
+    {
+      "type": "mc",
+      "q": "Where does the food go after the stomach?",
+      "a": "small intestine",
+      "w": [
+        "large intestine",
+        "mouth",
+        "esophagus"
+      ],
+      "pics": {
+        "small intestine": "img/sci3-small-intestine.jpg",
+        "large intestine": "img/sci3-large-intestine.jpg",
+        "mouth": "img/sci3-mouth.jpg",
+        "esophagus": "img/sci3-esophagus.jpg"
+      }
+    },
+    {
+      "type": "mc",
+      "q": "Where does the food go after the small intestine?",
+      "a": "large intestine",
+      "w": [
+        "small intestine",
+        "esophagus",
+        "stomach"
+      ],
+      "pics": {
+        "large intestine": "img/sci3-large-intestine.jpg",
+        "small intestine": "img/sci3-small-intestine.jpg",
+        "esophagus": "img/sci3-esophagus.jpg",
+        "stomach": "img/sci3-stomach.jpg"
+      }
+    },
+    {
+      "type": "mc",
+      "q": "Where does the food go last?",
+      "a": "large intestine",
+      "w": [
+        "small intestine",
+        "stomach",
+        "mouth"
+      ],
+      "pics": {
+        "large intestine": "img/sci3-large-intestine.jpg",
+        "small intestine": "img/sci3-small-intestine.jpg",
+        "stomach": "img/sci3-stomach.jpg",
+        "mouth": "img/sci3-mouth.jpg"
+      }
+    },
+    {
+      "type": "mc",
+      "q": "Which part is a tube from the mouth to the stomach?",
+      "a": "esophagus",
+      "w": [
+        "stomach",
+        "large intestine",
+        "mouth"
+      ],
+      "pics": {
+        "esophagus": "img/sci3-esophagus.jpg",
+        "stomach": "img/sci3-stomach.jpg",
+        "large intestine": "img/sci3-large-intestine.jpg",
+        "mouth": "img/sci3-mouth.jpg"
+      }
+    },
+    {
+      "type": "mc",
+      "q": "Which part of the digestive system is this?",
+      "a": "mouth",
+      "w": [
+        "stomach",
+        "large intestine",
+        "small intestine"
+      ],
+      "img": "img/sci3-mouth.jpg"
+    },
+    {
+      "type": "mc",
+      "q": "Which part of the digestive system is this?",
+      "a": "esophagus",
+      "w": [
+        "mouth",
+        "stomach",
+        "small intestine"
+      ],
+      "img": "img/sci3-esophagus.jpg"
+    },
+    {
+      "type": "mc",
+      "q": "Which part of the digestive system is this?",
+      "a": "stomach",
+      "w": [
+        "mouth",
+        "large intestine",
+        "esophagus"
+      ],
+      "img": "img/sci3-stomach.jpg"
+    },
+    {
+      "type": "mc",
+      "q": "Which part of the digestive system is this?",
+      "a": "small intestine",
+      "w": [
+        "large intestine",
+        "mouth",
+        "esophagus"
+      ],
+      "img": "img/sci3-small-intestine.jpg"
+    },
+    {
+      "type": "mc",
+      "q": "Which part of the digestive system is this?",
+      "a": "large intestine",
+      "w": [
+        "small intestine",
+        "mouth",
+        "stomach"
+      ],
+      "img": "img/sci3-large-intestine.jpg"
+    },
+    {
+      "type": "mc",
+      "q": "What does this part do?",
+      "a": "It breaks down food with acids and enzymes.",
+      "w": [
+        "It begins digestion by chewing and mixing with saliva.",
+        "It absorbs nutrients.",
+        "It absorbs water and forms waste."
+      ],
+      "img": "img/sci3-stomach.jpg"
+    },
+    {
+      "type": "mc",
+      "q": "What does this part do?",
+      "a": "It transports food to the stomach.",
+      "w": [
+        "It breaks down food with acids and enzymes.",
+        "It absorbs nutrients.",
+        "It absorbs water and forms waste."
+      ],
+      "img": "img/sci3-esophagus.jpg"
+    },
+    {
+      "type": "mc",
+      "q": "What does this part do?",
+      "a": "It absorbs nutrients.",
+      "w": [
+        "It begins digestion by chewing and mixing with saliva.",
+        "It transports food to the stomach.",
+        "It breaks down food with acids and enzymes."
+      ],
+      "img": "img/sci3-small-intestine.jpg"
+    },
+    {
+      "type": "mc",
+      "q": "What does the mouth do?",
+      "a": "It begins digestion by chewing and mixing with saliva.",
+      "w": [
+        "It transports food to the stomach.",
+        "It breaks down food with acids and enzymes.",
+        "It absorbs nutrients."
+      ]
+    },
+    {
+      "type": "mc",
+      "q": "What does the esophagus do?",
+      "a": "It transports food to the stomach.",
+      "w": [
+        "It begins digestion by chewing and mixing with saliva.",
+        "It breaks down food with acids and enzymes.",
+        "It absorbs nutrients."
+      ]
+    },
+    {
+      "type": "mc",
+      "q": "What does the stomach do?",
+      "a": "It breaks down food with acids and enzymes.",
+      "w": [
+        "It begins digestion by chewing and mixing with saliva.",
+        "It transports food to the stomach.",
+        "It absorbs nutrients."
+      ]
+    },
+    {
+      "type": "mc",
+      "q": "What does the small intestine do?",
+      "a": "It absorbs nutrients.",
+      "w": [
+        "It begins digestion by chewing and mixing with saliva.",
+        "It transports food to the stomach.",
+        "It breaks down food with acids and enzymes."
+      ]
+    },
+    {
+      "type": "mc",
+      "q": "What does the large intestine do?",
+      "a": "It absorbs water and forms waste.",
+      "w": [
+        "It begins digestion by chewing and mixing with saliva.",
+        "It transports food to the stomach.",
+        "It breaks down food with acids and enzymes."
+      ]
+    },
+    {
+      "type": "mc",
+      "q": "In the mouth, food is mixed with…",
+      "a": "saliva",
+      "w": [
+        "acids",
+        "enzymes",
+        "waste"
+      ]
+    },
+    {
+      "type": "mc",
+      "q": "The stomach breaks down food with acids and…",
+      "a": "enzymes",
+      "w": [
+        "saliva",
+        "water",
+        "waste"
+      ]
+    },
+    {
+      "type": "mc",
+      "q": "The large intestine absorbs water and forms…",
+      "a": "waste",
+      "w": [
+        "saliva",
+        "nutrients",
+        "enzymes"
+      ]
+    },
+    {
+      "type": "mc",
+      "q": "The small intestine absorbs…",
+      "a": "nutrients",
+      "w": [
+        "saliva",
+        "waste",
+        "acids"
+      ]
+    },
+    {
+      "type": "mc",
+      "q": "Which is the correct order?",
+      "a": "mouth → esophagus → stomach → small intestine → large intestine",
+      "w": [
+        "mouth → stomach → esophagus → small intestine → large intestine",
+        "stomach → mouth → esophagus → large intestine → small intestine",
+        "mouth → esophagus → large intestine → small intestine → stomach"
+      ]
+    },
+    {
+      "type": "fill",
+      "q": "The ___ begins digestion by chewing and mixing with saliva.",
+      "a": "mouth",
+      "w": [
+        "large intestine",
+        "stomach",
+        "small intestine"
+      ]
+    },
+    {
+      "type": "fill",
+      "q": "The ___ transports food to the stomach.",
+      "a": "esophagus",
+      "w": [
+        "mouth",
+        "small intestine",
+        "stomach"
+      ]
+    },
+    {
+      "type": "fill",
+      "q": "The ___ breaks down food with acids and enzymes.",
+      "a": "stomach",
+      "w": [
+        "esophagus",
+        "mouth",
+        "large intestine"
+      ]
+    },
+    {
+      "type": "fill",
+      "q": "The ___ absorbs nutrients.",
+      "a": "small intestine",
+      "w": [
+        "large intestine",
+        "esophagus",
+        "stomach"
+      ]
+    },
+    {
+      "type": "fill",
+      "q": "The ___ absorbs water and forms waste.",
+      "a": "large intestine",
+      "w": [
+        "stomach",
+        "mouth",
+        "small intestine"
+      ]
+    },
+    {
+      "type": "match",
+      "q": "Match the part of the digestive system to its function.",
+      "pairs": [
+        [
+          "Mouth",
+          "to begin digestion"
+        ],
+        [
+          "Esophagus",
+          "to transport food"
+        ],
+        [
+          "Stomach",
+          "to break down food"
+        ],
+        [
+          "Small intestine",
+          "to absorb nutrients"
+        ],
+        [
+          "Large intestine",
+          "to form waste"
+        ]
+      ]
+    },
+    {
+      "type": "mc",
+      "q": "🥗 A balanced ___ is essential for digestive health.",
+      "a": "diet",
+      "w": [
+        "hydration",
+        "exercise",
+        "rest"
+      ]
+    },
+    {
+      "type": "mc",
+      "q": "💧 Proper ___ helps in digestion.",
+      "a": "hydration",
+      "w": [
+        "diet",
+        "exercise",
+        "rest"
+      ]
+    },
+    {
+      "type": "mc",
+      "q": "🏃 Regular ___ promotes digestive function.",
+      "a": "exercise",
+      "w": [
+        "diet",
+        "hydration",
+        "rest"
+      ]
+    },
+    {
+      "type": "mc",
+      "q": "😴 Getting enough ___ supports overall health.",
+      "a": "rest",
+      "w": [
+        "diet",
+        "hydration",
+        "exercise"
+      ]
+    },
+    {
+      "type": "fill",
+      "q": "A balanced ___ is essential for digestive health.",
+      "a": "diet",
+      "w": [
+        "hydration",
+        "exercise",
+        "rest"
+      ]
+    },
+    {
+      "type": "fill",
+      "q": "Proper ___ helps in digestion.",
+      "a": "hydration",
+      "w": [
+        "diet",
+        "exercise",
+        "rest"
+      ]
+    },
+    {
+      "type": "fill",
+      "q": "Regular ___ promotes digestive function.",
+      "a": "exercise",
+      "w": [
+        "diet",
+        "hydration",
+        "rest"
+      ]
+    },
+    {
+      "type": "fill",
+      "q": "Getting enough ___ supports overall health.",
+      "a": "rest",
+      "w": [
+        "diet",
+        "hydration",
+        "exercise"
+      ]
+    },
+    {
+      "type": "mc",
+      "q": "Eating a variety of foods is called…",
+      "a": "diet",
+      "w": [
+        "hydration",
+        "exercise",
+        "rest"
+      ]
+    },
+    {
+      "type": "mc",
+      "q": "Drinking enough water is called…",
+      "a": "hydration",
+      "w": [
+        "diet",
+        "exercise",
+        "rest"
+      ]
+    },
+    {
+      "type": "mc",
+      "q": "Engaging in regular physical activity is called…",
+      "a": "exercise",
+      "w": [
+        "diet",
+        "hydration",
+        "rest"
+      ]
+    },
+    {
+      "type": "mc",
+      "q": "Getting enough sleep is called…",
+      "a": "rest",
+      "w": [
+        "diet",
+        "hydration",
+        "exercise"
+      ]
+    },
+    {
+      "type": "mc",
+      "q": "Which action provides nutrients for digestion?",
+      "a": "diet",
+      "w": [
+        "hydration",
+        "exercise",
+        "rest"
+      ]
+    },
+    {
+      "type": "mc",
+      "q": "Which action aids in food breakdown?",
+      "a": "hydration",
+      "w": [
+        "diet",
+        "exercise",
+        "rest"
+      ]
+    },
+    {
+      "type": "mc",
+      "q": "Which action improves digestive function?",
+      "a": "exercise",
+      "w": [
+        "diet",
+        "hydration",
+        "rest"
+      ]
+    },
+    {
+      "type": "mc",
+      "q": "Which action supports recovery and health?",
+      "a": "rest",
+      "w": [
+        "diet",
+        "hydration",
+        "exercise"
+      ]
+    },
+    {
+      "type": "mc",
+      "q": "🥗 What is the benefit of diet?",
+      "a": "Provides nutrients for digestion.",
+      "w": [
+        "Aids in food breakdown.",
+        "Improves digestive function.",
+        "Supports recovery and health."
+      ]
+    },
+    {
+      "type": "mc",
+      "q": "💧 What is the benefit of hydration?",
+      "a": "Aids in food breakdown.",
+      "w": [
+        "Provides nutrients for digestion.",
+        "Improves digestive function.",
+        "Supports recovery and health."
+      ]
+    },
+    {
+      "type": "mc",
+      "q": "🏃 What is the benefit of exercise?",
+      "a": "Improves digestive function.",
+      "w": [
+        "Provides nutrients for digestion.",
+        "Aids in food breakdown.",
+        "Supports recovery and health."
+      ]
+    },
+    {
+      "type": "mc",
+      "q": "😴 What is the benefit of rest?",
+      "a": "Supports recovery and health.",
+      "w": [
+        "Provides nutrients for digestion.",
+        "Aids in food breakdown.",
+        "Improves digestive function."
+      ]
+    },
+    {
+      "type": "mc",
+      "q": "🥗 What does diet mean?",
+      "a": "Eating a variety of foods.",
+      "w": [
+        "Drinking enough water.",
+        "Engaging in regular physical activity.",
+        "Getting enough sleep."
+      ]
+    },
+    {
+      "type": "mc",
+      "q": "💧 What does hydration mean?",
+      "a": "Drinking enough water.",
+      "w": [
+        "Eating a variety of foods.",
+        "Engaging in regular physical activity.",
+        "Getting enough sleep."
+      ]
+    },
+    {
+      "type": "mc",
+      "q": "🏃 What does exercise mean?",
+      "a": "Engaging in regular physical activity.",
+      "w": [
+        "Eating a variety of foods.",
+        "Drinking enough water.",
+        "Getting enough sleep."
+      ]
+    },
+    {
+      "type": "mc",
+      "q": "😴 What does rest mean?",
+      "a": "Getting enough sleep.",
+      "w": [
+        "Eating a variety of foods.",
+        "Drinking enough water.",
+        "Engaging in regular physical activity."
+      ]
+    },
+    {
+      "type": "mc",
+      "q": "A balanced diet includes a variety of foods, like…",
+      "a": "fruits and vegetables",
+      "w": [
+        "only sweets",
+        "only water",
+        "only rest"
+      ]
+    },
+    {
+      "type": "mc",
+      "q": "Drinking enough water helps with digestion and nutrient…",
+      "a": "absorption",
+      "w": [
+        "waste",
+        "sleep",
+        "exercise"
+      ]
+    },
+    {
+      "type": "mc",
+      "q": "Caring for the digestive system is essential for overall…",
+      "a": "health",
+      "w": [
+        "waste",
+        "enzymes",
+        "saliva"
+      ]
+    },
+    {
+      "type": "mc",
+      "q": "Which four habits keep the digestive system healthy?",
+      "a": "diet, hydration, exercise, rest",
+      "w": [
+        "diet, waste, saliva, rest",
+        "acids, enzymes, saliva, water",
+        "sleep, sweets, rest, waste"
+      ]
+    },
+    {
+      "type": "match",
+      "q": "Match the action to its benefit.",
+      "pairs": [
+        [
+          "Diet",
+          "Provides nutrients for digestion"
+        ],
+        [
+          "Hydration",
+          "Aids in food breakdown"
+        ],
+        [
+          "Exercise",
+          "Improves digestive function"
+        ],
+        [
+          "Rest",
+          "Supports recovery and health"
+        ]
+      ]
+    },
+    {
+      "type": "match",
+      "q": "Match the action to what we do.",
+      "pairs": [
+        [
+          "Diet",
+          "eating a variety of foods"
+        ],
+        [
+          "Hydration",
+          "drinking enough water"
+        ],
+        [
+          "Exercise",
+          "engaging in regular physical activity"
+        ],
+        [
+          "Rest",
+          "getting enough sleep"
+        ]
+      ]
+    }
+  ]
 }
