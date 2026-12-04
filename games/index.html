@@ -260,6 +260,10 @@ const GAMES = [
     builtin: [
       { title: "My questions", note: "Questions you type in the game (saved on that device only)", url: "fort-battle/#custom" },
     ] },
+  { id: "basket", name: "Basketball", note: "Answer right, pick a spot (close = 2 points, far = 3), then swipe up to shoot. Gold ball = double points. 3 levels: Easy · Normal (the hoop moves) · Hard (fast hoop + wind)", icon: "basketball/icon.svg", url: (id) => "basketball/#bo=" + encodeURIComponent(id),
+    builtin: [
+      { title: "My questions", note: "Questions you type in the game (saved on that device only)", url: "basketball/#custom" },
+    ] },
 ];
 
 let sets = [], game = null;
