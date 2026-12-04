@@ -614,58 +614,6 @@
   },
   {
    "type": "match",
-   "q": "Match the word and the meaning.",
-   "pairs": [
-    [
-     "produce",
-     "rau củ quả"
-    ],
-    [
-     "dairy",
-     "sản phẩm từ sữa"
-    ],
-    [
-     "cereal",
-     "ngũ cốc ăn sáng"
-    ],
-    [
-     "meat",
-     "thịt"
-    ],
-    [
-     "beverages",
-     "đồ uống"
-    ]
-   ]
-  },
-  {
-   "type": "match",
-   "q": "Match the word and the meaning.",
-   "pairs": [
-    [
-     "canned food",
-     "đồ hộp"
-    ],
-    [
-     "frozen food",
-     "đồ đông lạnh"
-    ],
-    [
-     "checkout",
-     "quầy thanh toán"
-    ],
-    [
-     "cart",
-     "xe đẩy hàng"
-    ],
-    [
-     "shopping list",
-     "danh sách đi chợ"
-    ]
-   ]
-  },
-  {
-   "type": "match",
    "q": "Match the food and the section.",
    "pairs": [
     [
