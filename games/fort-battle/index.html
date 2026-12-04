@@ -312,6 +312,12 @@ details.custom code { background: var(--paper); padding: 1px 5px; border-radius:
 .log li:nth-child(2) { animation-delay: .15s; } .log li:nth-child(3) { animation-delay: .3s; } .log li:nth-child(4) { animation-delay: .45s; }
 @keyframes fadeUp { from { transform: translateY(14px); opacity: 0; } }
 .keys { font-size: .82rem; color: var(--ink-soft); margin: 0; }
+.autopick { width: min(100%, 420px); display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.autopick b { font-family: var(--display); font-weight: 600; font-size: clamp(1.1rem, 2.2cqw, 1.7rem); }
+.autopick.hurry b { color: var(--bad); animation: apPulse .5s ease-in-out infinite alternate; }
+@keyframes apPulse { to { transform: scale(1.12); } }
+.autopick .timer i { transition: transform .1s linear; }
+.pick.roll { transform: translateY(-6px) scale(1.08); outline: 4px solid var(--gold); outline-offset: 2px; }
 
 /* ---------- Overlays + question ---------- */
 .overlay {
@@ -602,6 +608,7 @@ details.custom code { background: var(--paper); padding: 1px 5px; border-radius:
     <div id="lvSound"></div>
     <div id="lvMusic"></div>
     <div id="lvTimer"></div>
+    <div id="lvPick"></div>
     <div id="lvRounds"></div>
     <div id="lvHearts"></div>
     <div id="pkTeacher"></div>
@@ -643,6 +650,7 @@ const wait = (ms) => new Promise(r => setTimeout(r, reduced() ? Math.min(ms, 120
 const TEAM_DEFAULT = [["Stars", "#e0457b"], ["Rockets", "#2563c9"], ["Turtles", "#178a5c"], ["Tigers", "#e0661b"]];
 const TIMERS = [0, 20, 30, 45];
 const HEARTS = [3, 5, 7];
+const PICKS = [0, 5, 8, 10];   // seconds to choose a fort before the game picks one at random
 const ROUNDS = [[5, "5"], [8, "8"], [10, "10"], [15, "15"], [0, "No limit"]];
 const STORE = "fort-battle-v1";
 
@@ -664,9 +672,10 @@ const store = {
   get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
 };
-let prefs = Object.assign({ teams: 4, hearts: 5, rounds: 8, timer: 0, set: "lib", lib: "", names: TEAM_DEFAULT.map(t => t[0]), custom: "", sound: true, vol: "normal", music: true, intro: 1 }, store.get(STORE + "-prefs") || {});
+let prefs = Object.assign({ teams: 4, hearts: 5, rounds: 8, timer: 0, set: "lib", lib: "", names: TEAM_DEFAULT.map(t => t[0]), custom: "", sound: true, vol: "normal", music: true, pick: 5, intro: 1 }, store.get(STORE + "-prefs") || {});
 if (prefs.teams < 2) prefs.teams = 2;
 let S = null;               // game state (saved on this device)
+let pickT = null, pickEnd = 0, pickKey = "";   // auto-pick countdown when a team takes too long to choose
 let curQ = null, locked = false, timerId = null, newArm = 0, endArm = 0, busy = false;
 
 function mixHex(a, b, t) {
@@ -919,6 +928,7 @@ function renderCenter() {
     c.innerHTML = `${head}<div class="prize"><span class="chip" style="--ic:${it.col}"><span class="e">${it.ic}</span>${esc(it.name)}</span></div>
       <p class="csay">${it.dmg ? `−${it.dmg} heart${it.dmg > 1 ? "s" : ""}! ` : ""}Choose a fort to ${S.item === "poison" ? "poison" : "fire at"}:</p>
       <div class="targets">${tg.map(j => { const o = S.teams[j]; return `<button class="pick" data-j="${j}" style="${teamStyle(o.color)}">${kbd(j + 1)}${esc(o.name)}<small>${"❤️".repeat(o.hp)}${o.shield ? " · 🛡️" + o.shield : ""}</small></button>`; }).join("")}</div>
+      ${prefs.pick && tg.length > 1 ? `<div class="autopick" id="autoPick"><b id="apSec">${prefs.pick}</b><div class="timer"><i id="apBar"></i></div></div>` : ""}
       <p class="keys">Click a team, click its fort, or press its number.</p>`;
   } else if (S.phase === "next") {
     c.innerHTML = `${head}<ul class="log">${(S.log || []).map(l => `<li>${esc(l)}</li>`).join("")}</ul>
@@ -931,6 +941,52 @@ function renderCenter() {
   }
   const m = $("cMain"); if (m) m.onclick = mainAction;
   c.querySelectorAll(".pick").forEach(b => b.onclick = () => chooseTarget(+b.dataset.j));
+  if (S.phase === "target" && !busy && !S.over) startPick(); else stopPick();
+}
+
+/* ----- Too slow to choose? After a few seconds the game picks a fort at random ----- */
+function stopPick() { clearInterval(pickT); pickT = null; }
+function startPick() {
+  stopPick();
+  const tg = targetsFor(S.turn);
+  if (!prefs.pick || tg.length < 2) { pickKey = ""; return; }
+  const key = S.round + "-" + S.turn + "-" + S.q;
+  if (key !== pickKey) { pickKey = key; pickEnd = Date.now() + prefs.pick * 1000; }   // a re-draw keeps the time already counted
+  const dur = prefs.pick * 1000;
+  let last = -1, paused = 0;
+  pickT = setInterval(() => {
+    if (!S || S.over || $("game").hidden) { stopPick(); return; }
+    // the clock waits while the teacher panel, a card, the name picker or the guide is open
+    if (!$("teacherOverlay").hidden || !$("cardFx").hidden || !$("intro").hidden || pickerOpen()) { if (!paused) paused = Date.now(); return; }
+    if (paused) { pickEnd += Date.now() - paused; paused = 0; }
+    if (busy || S.phase !== "target") { stopPick(); return; }
+    const ms = Math.max(0, pickEnd - Date.now()), sec = Math.ceil(ms / 1000);
+    const bar = $("apBar"), num = $("apSec"), box = $("autoPick");
+    if (bar) { bar.style.transform = `scaleX(${ms / dur})`; bar.style.background = sec <= 2 ? "var(--bad)" : sec <= 3 ? "var(--gold)" : "var(--good)"; }
+    if (num && sec !== last) { num.textContent = sec ? sec : "🎲"; if (sec && sec <= 3) sfx("clock", sec <= 2); }
+    if (box) box.classList.toggle("hurry", sec <= 3);
+    last = sec;
+    if (ms <= 0) { stopPick(); randomPick(); }
+  }, 100);
+}
+async function randomPick() {
+  const tg = targetsFor(S.turn);
+  if (busy || S.phase !== "target" || !tg.length) return;
+  const j = tg[Math.floor(Math.random() * tg.length)];
+  busy = true; pickKey = "";
+  const box = $("autoPick"); if (box) { box.classList.remove("hurry"); box.innerHTML = `<b>🎲 Time's up! Random pick…</b>`; }
+  const btns = [...document.querySelectorAll("#center .pick")];
+  if (!reduced() && btns.length) {
+    // a quick roulette over the team buttons, slowing down, landing on the chosen one
+    const at = btns.findIndex(b => +b.dataset.j === j), steps = btns.length * 2 + at + 1;
+    for (let k = 0; k < steps; k++) {
+      btns.forEach(b => b.classList.remove("roll")); btns[k % btns.length].classList.add("roll"); sfx("tick");
+      await wait(70 + k * 18);
+    }
+    await wait(500);
+  }
+  busy = false;
+  if (S && !S.over && !$("game").hidden) chooseTarget(j);
 }
 function render() { roundTag(); renderForts(); renderCenter(); }
 
@@ -1097,6 +1153,7 @@ function useItem(item) {
 }
 function chooseTarget(j) {
   if (busy || S.phase !== "target" || !targetsFor(S.turn).includes(j)) return;
+  stopPick(); pickKey = "";
   const item = S.item, ti = S.turn;
   busy = true; S.phase = "busy"; render();
   (async () => {
@@ -1358,6 +1415,9 @@ function renderTeacher() {
   KHO.liveRow($("lvTimer"), { label: "Time to answer", items: TIMERS.map(t => [t, t ? t + " sec" : "Off"]), cur: S.timer,
     note: "Change any time. A question that is open keeps its time.",
     onPick: v => { S.timer = prefs.timer = +v; save(); savePrefs(); const open = !$("qOverlay").hidden; return v ? `Saved. ${v} seconds from the next ${open ? "question" : "turn"}.` : "Saved. No timer from the next question."; } });
+  KHO.liveRow($("lvPick"), { label: "Time to pick a fort", items: PICKS.map(t => [t, t ? t + " sec" : "Off"]), cur: prefs.pick,
+    note: "After a bomb or poison, a team that takes too long gets a random fort. The clock waits while this panel is open.",
+    onPick: v => { prefs.pick = +v; savePrefs(); pickKey = ""; if (S.phase === "target" && !busy) renderCenter(); return +v ? `Saved. ${v} seconds to pick, then a random fort.` : "Saved. No clock: the team picks when ready."; } });
   // Rounds: never fewer than the round being played now
   KHO.liveRow($("lvRounds"), { label: "Rounds", items: ROUNDS.map(([v, l]) => [v, l, v && v < S.round ? "too few" : ""]), cur: S.rounds,
     note: `Now: round ${S.round}. The game ends after the last round.`,
