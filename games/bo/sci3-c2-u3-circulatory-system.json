@@ -217,7 +217,7 @@
     "veins",
     "capillaries"
    ],
-   "img": "img/sci3-heart-flow.jpg",
+   "img": "img/sci3-heart-arrows.jpg",
    "pics": {
     "arteries": "img/sci3-artery.jpg",
     "veins": "img/sci3-vein.jpg",
@@ -233,7 +233,7 @@
     "arteries",
     "capillaries"
    ],
-   "img": "img/sci3-heart-flow.jpg",
+   "img": "img/sci3-heart-arrows.jpg",
    "pics": {
     "veins": "img/sci3-vein.jpg",
     "arteries": "img/sci3-artery.jpg",
@@ -309,13 +309,13 @@
    "q": "Which one pumps blood?",
    "a": "the heart",
    "w": [
-    "the stomach",
-    "the mouth"
+    "the lungs",
+    "the stomach"
    ],
    "pics": {
     "the heart": "img/sci3-heart.jpg",
-    "the stomach": "img/sci3-stomach.jpg",
-    "the mouth": "img/sci3-mouth.jpg"
+    "the lungs": "img/sci3-lungs.jpg",
+    "the stomach": "img/sci3-stomach.jpg"
    },
    "explain": "The heart pumps blood."
   },
@@ -331,7 +331,7 @@
    "pics": {
     "blood": "img/sci3-blood-rich.svg",
     "food": "img/sci3-food.svg",
-    "air": "img/sci3-air.svg"
+    "air": "img/sci3-breathe.jpg"
    },
    "explain": "The circulatory system carries blood throughout the body."
   },
@@ -364,7 +364,8 @@
     "heart": "img/sci3-heart.jpg",
     "veins": "img/sci3-vein.jpg"
    },
-   "explain": "Gas exchange happens in the capillaries."
+   "explain": "Gas exchange happens in the capillaries.",
+   "img": "img/sci3-gas-exchange.jpg"
   },
   {
    "type": "tf",
@@ -429,6 +430,12 @@
    "q": "Blood goes throughout the body.",
    "a": true,
    "img": "img/sci3-body.jpg"
+  },
+  {
+   "type": "tf",
+   "q": "Gas exchange happens in the capillaries.",
+   "a": true,
+   "img": "img/sci3-gas-exchange.jpg"
   },
   {
    "type": "fill",
@@ -573,6 +580,18 @@
    ],
    "img": "img/sci3-capillaries.jpg",
    "explain": "tiny vessels"
+  },
+  {
+   "type": "fill",
+   "q": "gas exch _ nge",
+   "a": "a",
+   "w": [
+    "e",
+    "o",
+    "u"
+   ],
+   "img": "img/sci3-gas-exchange.jpg",
+   "explain": "gas exchange"
   },
   {
    "type": "match",
