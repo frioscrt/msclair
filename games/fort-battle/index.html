@@ -548,6 +548,8 @@ details.custom code { background: var(--paper); padding: 1px 5px; border-radius:
     <h2 id="tTitle">Teacher's tools</h2>
     <p class="tladder"><b>Too noisy</b> (each time): 1st = yellow card (warning) · 2nd = −1 heart · 3rd and more = skip a turn. <b>Quiet: +1 shield</b> = a reward for a calm, kind team.</p>
     <div class="trows" id="tRows"></div>
+    <div id="lvSound"></div>
+    <div id="lvMusic"></div>
     <div id="lvTimer"></div>
     <div id="lvRounds"></div>
     <div id="lvHearts"></div>
@@ -611,7 +613,7 @@ const store = {
   get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
 };
-let prefs = Object.assign({ teams: 4, hearts: 5, rounds: 8, timer: 0, set: "lib", lib: "", names: TEAM_DEFAULT.map(t => t[0]), custom: "", sound: true, intro: 1 }, store.get(STORE + "-prefs") || {});
+let prefs = Object.assign({ teams: 4, hearts: 5, rounds: 8, timer: 0, set: "lib", lib: "", names: TEAM_DEFAULT.map(t => t[0]), custom: "", sound: true, vol: "normal", music: true, intro: 1 }, store.get(STORE + "-prefs") || {});
 if (prefs.teams < 2) prefs.teams = 2;
 let S = null;               // game state (saved on this device)
 let curQ = null, locked = false, timerId = null, newArm = 0, endArm = 0, busy = false;
@@ -818,7 +820,7 @@ function showGame() {
   document.title = "Fort Battle" + (setLabel(S.set) ? " · " + setLabel(S.set) : "");
   $("setup").hidden = true; $("game").hidden = false;
   ["winOverlay", "qOverlay", "teacherOverlay", "cardFx"].forEach(id => $(id).hidden = true);
-  curQ = null; undoSnap = null; newArm = endArm = 0; busy = false; $("fx").innerHTML = "";
+  stopMusic(); curQ = null; undoSnap = null; newArm = endArm = 0; busy = false; $("fx").innerHTML = "";
   $("btnEnd").textContent = "End game"; $("btnEnd").classList.remove("warn");
   $("btnNew").textContent = "New game"; $("btnNew").classList.remove("warn");
   $("btnSound").textContent = "Sound: " + (prefs.sound ? "on" : "off");
@@ -854,7 +856,7 @@ function openQuestion() {
   $("qOpts").innerHTML = curQ.options.map((o, i) => `<button class="opt" data-i="${i}"><span class="k">${"ABCDE"[i]}</span><span class="ot">${KHO.optHTML(curQ, o)}</span></button>`).join("");
   $("qFeedback").hidden = true; $("qFoot").hidden = false;
   $("qOverlay").hidden = false;
-  startTimer(); save();
+  startTimer(); startMusic(); save();
 }
 function startTimer() {
   clearInterval(timerId);
@@ -863,8 +865,10 @@ function startTimer() {
   wrap.hidden = false;
   const dur = S.timer * 1000, end = Date.now() + dur;   // a question keeps the time it started with
   bar.style.transform = "scaleX(1)"; bar.style.background = "var(--good)";
+  let lastSec = -1;
   timerId = setInterval(() => {
-    const left = Math.max(0, end - Date.now()) / dur;
+    const left = Math.max(0, end - Date.now()) / dur, sec = Math.ceil((end - Date.now()) / 1000);
+    if (sec <= 5 && sec > 0 && sec !== lastSec) { lastSec = sec; sfx("clock", sec <= 3); if (sec === 5) stopMusic(); }
     bar.style.transform = `scaleX(${left})`;
     bar.style.background = left < .25 ? "var(--bad)" : left < .5 ? "var(--gold)" : "var(--good)";
     if (left <= 0) { clearInterval(timerId); answer(-1); }
@@ -872,7 +876,7 @@ function startTimer() {
 }
 function answer(i) {
   if (locked || !curQ) return;
-  locked = true; clearInterval(timerId);
+  locked = true; clearInterval(timerId); stopMusic();
   const ok = i === curQ.answer, t = cur();
   document.querySelectorAll(".opt").forEach((b, j) => { b.disabled = true; b.classList.add(j === curQ.answer ? "right" : j === i ? "wrong" : "dim"); });
   $("qFoot").hidden = true;
@@ -894,7 +898,7 @@ function answer(i) {
   }
 }
 function cancelQuestion() {
-  clearInterval(timerId); S.q = Math.max(0, S.q - 1); S.phase = "ready";
+  clearInterval(timerId); stopMusic(); S.q = Math.max(0, S.q - 1); S.phase = "ready";
   $("qOverlay").hidden = true; curQ = null; save(); render();
 }
 function swapQuestion() { S.q = Math.max(0, S.q - 1); openQuestion(); }
@@ -916,6 +920,7 @@ function spin() {
   const dur = reduced() ? 50 : 3600;
   if (w) { w.style.transition = `transform ${dur}ms cubic-bezier(.12,.75,.12,1)`; void w.offsetWidth; w.style.transform = `rotate(${rot}deg)`; }
   // ticking: fast then slow, following the wheel
+  sfx("roll", dur / 1000);
   const t0 = performance.now();
   let lastSlice = -1;
   const ease = (x) => 1 - Math.pow(1 - x, 3.2);
@@ -1183,7 +1188,7 @@ function winners() {
 function endGame(how) {
   if (S.over) { showWin(); return; }
   S.over = true; S.how = how; S.phase = "over"; busy = false;
-  clearInterval(timerId); $("qOverlay").hidden = true; KHO.picker.close();
+  clearInterval(timerId); stopMusic(); $("qOverlay").hidden = true; KHO.picker.close();
   save(); render();
   setTimeout(showWin, how === "last" ? 400 : 0);
 }
@@ -1220,6 +1225,13 @@ function renderTeacher() {
       <button class="tbtn sm" data-a="skip" data-i="${i}" ${S.over ? "disabled" : ""}>Skip turn</button>
     </div></div>`).join("");
   $("btnUndo").disabled = !undoSnap;
+  KHO.liveRow($("lvSound"), { label: "Sound", items: [["off", "Off"], ["soft", "Soft"], ["normal", "Normal"], ["loud", "Loud"]], cur: prefs.sound ? prefs.vol : "off",
+    note: "Loud is for a big TV in a noisy class.",
+    onPick: v => { if (v === "off") { prefs.sound = false; stopMusic(); } else { prefs.sound = true; prefs.vol = v; sfx("boom"); }
+      savePrefs(); $("btnSound").textContent = "Sound: " + (prefs.sound ? "on" : "off"); return v === "off" ? "Saved. No sound." : "Saved. Listen: this is a cannonball."; } });
+  KHO.liveRow($("lvMusic"), { label: "Thinking music", items: [[1, "On"], [0, "Off"]], cur: prefs.music ? 1 : 0,
+    note: "Quiet music while the class reads a question. It stops at the answer, or 5 seconds before time is up.",
+    onPick: v => { prefs.music = !!+v; savePrefs(); if (!prefs.music) stopMusic(); else if (!$("qOverlay").hidden && !locked) startMusic(); return prefs.music ? "Saved. Music is on." : "Saved. No music."; } });
   KHO.liveRow($("lvTimer"), { label: "Time to answer", items: TIMERS.map(t => [t, t ? t + " sec" : "Off"]), cur: S.timer,
     note: "Change any time. A question that is open keeps its time.",
     onPick: v => { S.timer = prefs.timer = +v; save(); savePrefs(); const open = !$("qOverlay").hidden; return v ? `Saved. ${v} seconds from the next ${open ? "question" : "turn"}.` : "Saved. No timer from the next question."; } });
@@ -1341,45 +1353,151 @@ function showSlide(i) {
 function closeIntro() { $("intro").hidden = true; const f = iAfter; iAfter = null; if (f) f(); }
 
 /* ----- Sound (made in the browser, no files) ----- */
-let AC = null, NOISE = null;
-function sfx(kind) {
-  if (!prefs.sound) return;
+// Everything goes: sound → master (volume) → compressor (keeps big booms loud but never cracking) → speakers
+const VOLS = { soft: .3, normal: .6, loud: 1 };
+let AC = null, NOISE = null, MASTER = null, ECHO = null;
+function audio() {
+  if (!prefs.sound) return null;
   try {
-    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    if (!AC) {
+      AC = new (window.AudioContext || window.webkitAudioContext)();
+      const comp = AC.createDynamicsCompressor();
+      comp.threshold.value = -20; comp.knee.value = 8; comp.ratio.value = 8; comp.attack.value = .003; comp.release.value = .3;
+      const make = AC.createGain(); make.gain.value = 1.6;
+      // last step: a soft clip, so even the biggest boom never cracks the TV speakers
+      const clip = AC.createWaveShaper(), cv = new Float32Array(1024);
+      for (let i = 0; i < cv.length; i++) { const x = i / 511.5 - 1; cv[i] = Math.tanh(x * 2.2) / Math.tanh(2.2); }
+      clip.curve = cv;
+      MASTER = AC.createGain(); MASTER.connect(comp); comp.connect(make); make.connect(clip); clip.connect(AC.destination);
+      // a short echo, for booms that roll across the field
+      ECHO = AC.createDelay(1); ECHO.delayTime.value = .22;
+      const fb = AC.createGain(), lp = AC.createBiquadFilter(); fb.gain.value = .35; lp.type = "lowpass"; lp.frequency.value = 1200;
+      ECHO.connect(lp); lp.connect(fb); fb.connect(ECHO); lp.connect(MASTER);
+      NOISE = AC.createBuffer(1, AC.sampleRate * 2, AC.sampleRate);
+      const ch = NOISE.getChannelData(0); for (let i = 0; i < ch.length; i++) ch[i] = Math.random() * 2 - 1;
+    }
+    MASTER.gain.value = VOLS[prefs.vol] || VOLS.normal;
     if (AC.state === "suspended") AC.resume();
-    const now = AC.currentTime;
-    const tone = (f, t0, d, type = "sine", vol = .25, f2) => {
-      const o = AC.createOscillator(), g = AC.createGain(); o.type = type; o.frequency.setValueAtTime(f, now + t0);
-      if (f2) o.frequency.exponentialRampToValueAtTime(f2, now + t0 + d);
-      g.gain.setValueAtTime(vol, now + t0); g.gain.exponentialRampToValueAtTime(.001, now + t0 + d);
-      o.connect(g).connect(AC.destination); o.start(now + t0); o.stop(now + t0 + d + .02);
-    };
-    const noise = (t0, d, vol = .4, freq = 800, q = .7) => {
-      if (!NOISE) { NOISE = AC.createBuffer(1, AC.sampleRate * 1.5, AC.sampleRate); const ch = NOISE.getChannelData(0); for (let i = 0; i < ch.length; i++) ch[i] = Math.random() * 2 - 1; }
-      const s = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain();
-      s.buffer = NOISE; f.type = "lowpass"; f.frequency.value = freq; f.Q.value = q;
-      g.gain.setValueAtTime(vol, now + t0); g.gain.exponentialRampToValueAtTime(.001, now + t0 + d);
-      s.connect(f).connect(g).connect(AC.destination); s.start(now + t0); s.stop(now + t0 + d + .02);
-    };
-    if (kind === "good") { tone(660, 0, .15, "triangle"); tone(990, .12, .25, "triangle"); }
-    else if (kind === "bad") { tone(220, 0, .25, "square", .12); tone(165, .18, .35, "square", .12); }
-    else if (kind === "tick") tone(1500, 0, .03, "square", .04);
-    else if (kind === "prize") [784, 988, 1175, 1568].forEach((f, i) => tone(f, i * .08, .22, "triangle", .2));
-    else if (kind === "oops") { tone(392, 0, .2, "sawtooth", .08); tone(330, .18, .2, "sawtooth", .08); tone(247, .36, .45, "sawtooth", .08); }
-    else if (kind === "cannon") { noise(0, .35, .7, 500); tone(110, 0, .3, "sine", .5, 50); tone(900, .1, .9, "sine", .05, 300); }
-    else if (kind === "throw") { tone(500, 0, .8, "sine", .08, 1200); }
-    else if (kind === "boom") { noise(0, .7, .8, 900); tone(90, 0, .5, "sine", .5, 40); }
-    else if (kind === "bigboom") { noise(0, 1.2, 1, 700); tone(70, 0, .9, "sine", .6, 30); noise(.15, .8, .5, 2000); }
-    else if (kind === "shield") { tone(1400, 0, .5, "sine", .2, 2400); tone(2100, .05, .45, "triangle", .12); }
-    else if (kind === "poison") { for (let i = 0; i < 6; i++) tone(300 + Math.random() * 500, i * .08, .12, "sine", .12, 900); }
-    else if (kind === "heal") [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, i * .07, .3, "sine", .14));
-    else if (kind === "thunder") { noise(0, .25, .9, 6000, 1); noise(.1, 1.4, .8, 400); tone(60, .1, 1.2, "sine", .4, 35); }
-    else if (kind === "collapse") { noise(0, 1.6, .7, 300); for (let i = 0; i < 6; i++) noise(.15 + i * .18, .2, .4, 1500); tone(80, 0, 1.4, "sine", .4, 30); }
-    else if (kind === "card") { tone(2100, 0, .14, "sine", .18); tone(2100, .2, .4, "sine", .18); }
-    else if (kind === "praise") [1047, 1319, 1568, 2093].forEach((f, i) => tone(f, i * .08, .3, "sine", .16));
-    else if (kind === "win") [523, 659, 784, 1047].forEach((f, i) => tone(f, i * .14, .35, "triangle", .22));
+    return AC;
+  } catch { return null; }
+}
+// a tone at absolute time `at`; wet = also send to the echo
+function T(at, f, d, type = "sine", vol = .25, f2, wet, atk = 0) {
+  const o = AC.createOscillator(), g = AC.createGain(); o.type = type; o.frequency.setValueAtTime(f, at);
+  if (f2) o.frequency.exponentialRampToValueAtTime(f2, at + d);
+  if (atk) { g.gain.setValueAtTime(.0001, at); g.gain.exponentialRampToValueAtTime(vol, at + atk); }
+  else g.gain.setValueAtTime(vol, at);
+  g.gain.exponentialRampToValueAtTime(.0001, at + d);
+  o.connect(g); g.connect(MASTER); if (wet) g.connect(ECHO);
+  o.start(at); o.stop(at + d + .05); return o;
+}
+// filtered noise: crack (highpass), body/rumble (lowpass), crowd/hiss (bandpass)
+function N(at, d, vol = .4, freq = 800, q = .7, type = "lowpass", wet, atk = 0, off = 0) {
+  const s = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain();
+  s.buffer = NOISE; f.type = type; f.frequency.value = freq; f.Q.value = q;
+  if (atk) { g.gain.setValueAtTime(.0001, at); g.gain.exponentialRampToValueAtTime(vol, at + atk); }
+  else g.gain.setValueAtTime(vol, at);
+  g.gain.exponentialRampToValueAtTime(.0001, at + d);
+  s.connect(f); f.connect(g); g.connect(MASTER); if (wet) g.connect(ECHO);
+  s.start(at, off || Math.random() * .5); s.stop(at + d + .05); return f;
+}
+// a crowd: many voices saying "ooh" (wow / oh no) or "aah" + noise (cheer)
+function crowd(at, d, vol, kind) {
+  const ah = kind === "cheer", n = 9;
+  const f1 = AC.createBiquadFilter(), f2 = AC.createBiquadFilter(), g = AC.createGain();
+  f1.type = f2.type = "bandpass"; f1.frequency.value = ah ? 750 : 420; f2.frequency.value = ah ? 1200 : 800; f1.Q.value = f2.Q.value = 4;
+  g.gain.setValueAtTime(.0001, at); g.gain.exponentialRampToValueAtTime(vol, at + (ah ? .15 : .3));
+  g.gain.setValueAtTime(vol, at + d * .45); g.gain.exponentialRampToValueAtTime(.0001, at + d);
+  f1.connect(g); f2.connect(g); g.connect(MASTER);
+  for (let i = 0; i < n; i++) {
+    const o = AC.createOscillator(), base = (ah ? 230 : 170) + Math.random() * 160;
+    o.type = "sawtooth"; o.frequency.setValueAtTime(base * .92, at);
+    o.frequency.linearRampToValueAtTime(base * (ah ? 1.15 : 1.08), at + d * .35);   // "ooo-OOH" rises
+    o.frequency.linearRampToValueAtTime(base * (ah ? 1.05 : .82), at + d);         // then falls away
+    const v = AC.createGain(); v.gain.value = 1 / n; o.connect(v); v.connect(f1); v.connect(f2);
+    o.start(at + Math.random() * .08); o.stop(at + d + .05);
+  }
+  if (ah) for (let k = 0; k < 10; k++) N(at + k * d / 12, d / 5, vol * .5, 1800 + Math.random() * 1200, .8, "bandpass", 0, .05);   // clapping and shouting
+  else N(at, d, vol * .25, 600, 1, "bandpass", 0, .3);
+}
+// a brass-like note for the fanfare
+function brass(at, f, d, vol = .2) {
+  const lp = AC.createBiquadFilter(), g = AC.createGain(); lp.type = "lowpass"; lp.Q.value = 1;
+  lp.frequency.setValueAtTime(400, at); lp.frequency.exponentialRampToValueAtTime(3200, at + .06); lp.frequency.exponentialRampToValueAtTime(1400, at + d);
+  g.gain.setValueAtTime(.0001, at); g.gain.exponentialRampToValueAtTime(vol, at + .03); g.gain.setValueAtTime(vol * .8, at + d * .7); g.gain.exponentialRampToValueAtTime(.0001, at + d);
+  lp.connect(g); g.connect(MASTER); g.connect(ECHO);
+  [0, -7, 6].forEach(c => { const o = AC.createOscillator(); o.type = "sawtooth"; o.frequency.value = f; o.detune.value = c; o.connect(lp); o.start(at); o.stop(at + d + .05); });
+}
+function boomAt(at, size) {   // size 1 = cannonball, 1.6 = big bomb
+  N(at, .12, .9 * size, 3500, .5, "highpass", 1);                        // crack
+  N(at, .9 * size, 1.1 * size, 900, .8, "lowpass", 1);                     // blast
+  T(at, 130, .7 * size, "sine", 1.2 * size, 32, 1);                       // thump you feel
+  N(at + .05, 1.6 * size, .7 * size, 220, .7, "lowpass", 0, .08);          // rumble that rolls on
+  for (let i = 0; i < 5 * size; i++) N(at + .25 + Math.random() * .7 * size, .06, .25, 2500, 1, "bandpass");   // bits of stone falling
+}
+function sfx(kind, arg) {
+  if (!audio()) return;
+  try {
+    const now = AC.currentTime + .01;
+    if (kind === "good") { T(now, 660, .18, "triangle", .3); T(now + .12, 990, .35, "triangle", .3); T(now + .12, 1320, .35, "sine", .12); }
+    else if (kind === "bad") { T(now, 220, .28, "square", .14); T(now + .2, 165, .45, "square", .14); }
+    else if (kind === "tick") T(now, 1500, .03, "square", .05);
+    else if (kind === "roll") {   // drum roll under the spinning wheel, getting louder
+      const d = arg || 3.6;
+      for (let t = 0, k = 0; t < d; t += .055, k++) { const v = .05 + .25 * (t / d); N(now + t, .07, v, 2200, .6, "highpass"); if (k % 4 === 0) T(now + t, 190, .08, "triangle", v * .6, 150); }
+    }
+    else if (kind === "prize") { N(now, 1.2, .35, 5000, .5, "highpass", 1); T(now, 90, .3, "sine", .6, 50); [784, 988, 1175, 1568].forEach((f, i) => T(now + .05 + i * .08, f, .3, "triangle", .22)); }
+    else if (kind === "oops") { T(now, 392, .22, "sawtooth", .1); T(now + .2, 330, .22, "sawtooth", .1); T(now + .4, 247, .6, "sawtooth", .1, 200); crowd(now + .3, 1.2, .25, "ooh"); }
+    else if (kind === "cannon") { N(now, .1, .7, 3000, .5, "highpass", 1); N(now, .5, .9, 500, .8, "lowpass", 1); T(now, 120, .45, "sine", 1, 40, 1); T(now + .15, 1100, .9, "sine", .06, 350); }
+    else if (kind === "throw") { T(now, 500, .8, "sine", .1, 1200); N(now, .6, .08, 1500, 2, "bandpass"); }
+    else if (kind === "boom") { boomAt(now, 1); crowd(now + .25, 1.1, .3, "ooh"); }
+    else if (kind === "bigboom") { boomAt(now, 1.6); boomAt(now + .18, .8); crowd(now + .3, 1.6, .45, "ooh"); }
+    else if (kind === "shield") { T(now, 1400, .55, "sine", .25, 2400, 1); T(now + .05, 2100, .5, "triangle", .14); N(now, .3, .2, 4000, 3, "bandpass"); }
+    else if (kind === "poison") { for (let i = 0; i < 8; i++) T(now + i * .07, 300 + Math.random() * 500, .14, "sine", .16, 900); }
+    else if (kind === "heal") [523, 659, 784, 1047, 1319].forEach((f, i) => T(now + i * .07, f, .35, "sine", .18));
+    else if (kind === "thunder") { N(now, .25, 1, 6000, 1, "lowpass", 1); N(now + .1, 1.8, 1, 400, .7, "lowpass", 1); T(now + .1, 60, 1.4, "sine", .8, 30); crowd(now + .5, 1.4, .35, "ooh"); }
+    else if (kind === "collapse") {
+      N(now, 2.2, 1, 300, .7, "lowpass", 1); T(now, 90, 1.8, "sine", 1, 28, 1);
+      for (let i = 0; i < 10; i++) N(now + .1 + i * .16, .25, .5, 1200 + Math.random() * 1500, 1, "bandpass");
+      crowd(now + .5, 2.2, .55, "ooh");
+    }
+    else if (kind === "card") { T(now, 2100, .16, "sine", .2); T(now + .2, 2100, .45, "sine", .2); }
+    else if (kind === "praise") [1047, 1319, 1568, 2093].forEach((f, i) => T(now + i * .08, f, .35, "sine", .2));
+    else if (kind === "clock") { const hi = arg; T(now, hi ? 1250 : 950, .07, "square", .12); T(now, hi ? 2500 : 1900, .04, "sine", .08); }
+    else if (kind === "win") {
+      // ta-ta-ta-taaa, then the crowd goes wild
+      [[392, 0, .16], [523, .17, .16], [659, .34, .16], [784, .51, .55], [659, 1.1, .16], [784, 1.27, 1.3]].forEach(([f, t, d]) => brass(now + t, f, d, .22));
+      [523, 659].forEach(f => brass(now + 1.27, f, 1.3, .12));
+      T(now + 1.27, 98, .5, "sine", .8, 50); N(now + 1.27, 1.5, .4, 5000, .5, "highpass", 1);
+      crowd(now + 1.2, 3, .5, "cheer");
+    }
   } catch {}
 }
+
+/* ----- Thinking music: a quiet loop while the class reads the question ----- */
+const MUS = { A2: 110, C3: 130.8, D3: 146.8, E3: 164.8, G2: 98, F2: 87.3, A3: 220, C4: 261.6, E4: 329.6, D4: 293.7, B3: 246.9 };
+const BASS = ["A2", "A2", "E3", "A2", "C3", "A2", "E3", "A2", "F2", "F2", "C3", "F2", "G2", "G2", "D3", "E3"];
+const TUNE = ["A3", 0, "C4", 0, "E4", 0, "D4", "C4", "A3", 0, "C4", 0, "B3", 0, "E4", 0];
+let musT = null, musNext = 0, musStep = 0;
+function startMusic() {
+  stopMusic();
+  if (!prefs.music || !audio()) return;
+  musNext = AC.currentTime + .1; musStep = 0;
+  const beat = .27;   // eighth notes, about 110 bpm
+  const plan = () => {
+    if (!AC) return;
+    while (musNext < AC.currentTime + .4) {
+      const s = musStep % 16, at = musNext;
+      T(at, MUS[BASS[s]], beat * .9, "triangle", .2, 0, 0, .01);
+      N(at, .04, s % 2 ? .03 : .05, 7000, .5, "highpass");                       // soft hi-hat
+      if (s % 4 === 0) T(at, 70, .18, "sine", .25, 45);                           // soft kick
+      if (TUNE[s]) T(at, MUS[TUNE[s]], beat * 1.6, "sine", .07, 0, 1, .02);       // little plucked tune
+      musNext += beat; musStep++;
+    }
+  };
+  plan(); musT = setInterval(plan, 100);
+}
+function stopMusic() { clearInterval(musT); musT = null; }
 function confetti() {
   if (reduced()) return;
   const cv = $("confetti"), ctx = cv.getContext("2d");
@@ -1482,7 +1600,7 @@ document.addEventListener("keydown", (e) => {
     e.preventDefault(); mainAction();
   }
 });
-$("btnSound").onclick = () => { prefs.sound = !prefs.sound; savePrefs(); $("btnSound").textContent = "Sound: " + (prefs.sound ? "on" : "off"); };
+$("btnSound").onclick = () => { prefs.sound = !prefs.sound; if (!prefs.sound) stopMusic(); savePrefs(); $("btnSound").textContent = "Sound: " + (prefs.sound ? "on" : "off"); if (!$("teacherOverlay").hidden) renderTeacher(); };
 $("btnFull").onclick = () => { try { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(() => {}); } catch {} };
 function arm(btn, label, armedLabel, flag, go) {
   if (!flag()) { flag(1); btn.textContent = armedLabel; btn.classList.add("warn"); setTimeout(() => { if (flag()) { flag(0); btn.textContent = label; btn.classList.remove("warn"); } }, 3000); return; }
