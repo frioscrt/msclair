@@ -197,10 +197,6 @@
     "back to the heart"
    ],
    "img": "img/sci3-artery.jpg",
-   "pics": {
-    "away from the heart": "img/sci3-away-heart.svg",
-    "back to the heart": "img/sci3-back-heart.svg"
-   },
    "explain": "Arteries carry blood away from the heart."
   },
   {
@@ -211,21 +207,17 @@
     "away from the heart"
    ],
    "img": "img/sci3-vein.jpg",
-   "pics": {
-    "back to the heart": "img/sci3-back-heart.svg",
-    "away from the heart": "img/sci3-away-heart.svg"
-   },
    "explain": "Veins carry blood back to the heart."
   },
   {
    "type": "mc",
-   "q": "Look at the picture. Which ones carry blood like this?",
+   "q": "Look at the red arrow. Which ones carry blood away from the heart?",
    "a": "arteries",
    "w": [
     "veins",
     "capillaries"
    ],
-   "img": "img/sci3-away-heart.svg",
+   "img": "img/sci3-heart-flow.jpg",
    "pics": {
     "arteries": "img/sci3-artery.jpg",
     "veins": "img/sci3-vein.jpg",
@@ -235,13 +227,13 @@
   },
   {
    "type": "mc",
-   "q": "Look at the picture. Which ones carry blood like this?",
+   "q": "Look at the blue arrow. Which ones carry blood back to the heart?",
    "a": "veins",
    "w": [
     "arteries",
     "capillaries"
    ],
-   "img": "img/sci3-back-heart.svg",
+   "img": "img/sci3-heart-flow.jpg",
    "pics": {
     "veins": "img/sci3-vein.jpg",
     "arteries": "img/sci3-artery.jpg",
@@ -335,7 +327,7 @@
     "food",
     "air"
    ],
-   "img": "img/sci3-body.svg",
+   "img": "img/sci3-body.jpg",
    "pics": {
     "blood": "img/sci3-blood-rich.svg",
     "food": "img/sci3-food.svg",
@@ -353,7 +345,7 @@
    ],
    "img": "img/sci3-heart.jpg",
    "pics": {
-    "body": "img/sci3-body.svg",
+    "body": "img/sci3-body.jpg",
     "stomach": "img/sci3-stomach.jpg",
     "mouth": "img/sci3-mouth.jpg"
    },
@@ -410,13 +402,13 @@
    "type": "tf",
    "q": "Arteries carry blood away from the heart.",
    "a": true,
-   "img": "img/sci3-away-heart.svg"
+   "img": "img/sci3-heart-flow.jpg"
   },
   {
    "type": "tf",
    "q": "Veins carry blood away from the heart.",
    "a": false,
-   "img": "img/sci3-back-heart.svg",
+   "img": "img/sci3-heart-flow.jpg",
    "explain": "Veins carry blood back to the heart."
   },
   {
@@ -436,7 +428,7 @@
    "type": "tf",
    "q": "Blood goes throughout the body.",
    "a": true,
-   "img": "img/sci3-body.svg"
+   "img": "img/sci3-body.jpg"
   },
   {
    "type": "fill",
@@ -555,7 +547,7 @@
     "u",
     "e"
    ],
-   "img": "img/sci3-body.svg",
+   "img": "img/sci3-body.jpg",
    "explain": "body"
   },
   {
