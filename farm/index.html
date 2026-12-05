@@ -32,7 +32,11 @@ html, body { margin: 0; min-height: 100%; }
 html { touch-action: manipulation; }
 body {
   min-height: 100vh;
-  background: linear-gradient(var(--sky1), var(--sky2) 220px, var(--grass-l) 221px, var(--grass) 900px) var(--grass) no-repeat;
+  /* pastel sky in hard pixel bands, then a tiled pixel meadow */
+  background:
+    linear-gradient(#bfe6ff 0 60px, #cdeeff 60px 120px, #ddf4ff 120px 170px, #ecf9ff 170px 212px, #7fbf63 212px 216px, transparent 216px) no-repeat,
+    var(--t-grass) 0 0 / 128px 128px, #a8dc84;
+  image-rendering: pixelated;
   color: var(--ink); font-family: var(--body); font-weight: 800; font-size: 16px;
   -webkit-user-select: none; user-select: none;
   padding: env(safe-area-inset-top, 0) max(16px, env(safe-area-inset-right, 0)) 24px max(16px, env(safe-area-inset-left, 0));
@@ -73,31 +77,29 @@ h1, h2, h3 { font-family: var(--display); margin: 0; font-weight: 700; }
 
 .plots { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; }
 .plot {
-  aspect-ratio: 1; border-radius: 20px; position: relative; display: grid; place-items: center;
-  background:
-    repeating-linear-gradient(0deg, rgba(0,0,0,.07) 0 6px, transparent 6px 18px),
-    radial-gradient(circle at 30% 25%, #c08650, var(--soil) 70%);
-  box-shadow: inset 0 -6px 0 var(--soil-d), 0 4px 0 rgba(0,0,0,.08);
+  aspect-ratio: 1; position: relative; display: grid; place-items: center;
+  background: var(--t-dry) 0 0 / 100% 100%; image-rendering: pixelated;
   font-size: 46px; overflow: hidden;
 }
-.plot.wet { background: repeating-linear-gradient(0deg, rgba(0,0,0,.1) 0 6px, transparent 6px 18px), radial-gradient(circle at 30% 25%, #8a5630, var(--soil-wet) 70%); }
+.plot.wet { background-image: var(--t-wet); }
 .plot.locked { background: rgba(255,255,255,.35); box-shadow: inset 0 0 0 3px rgba(255,255,255,.7); font-size: 15px; color: #2f5a1c; text-align: center; line-height: 1.2; font-family: var(--display); }
 .plot.locked b { font-size: 28px; display: block; font-weight: 400; }
-.plot .em { line-height: 1; transition: transform .3s; }
-.plot .em.s0 { transform: scale(.55); }
-.plot .em.s1 { transform: scale(.75); }
-.plot .em.s2 { transform: scale(1); }
+.px { image-rendering: pixelated; image-rendering: crisp-edges; image-rendering: pixelated; display: inline-block; vertical-align: middle; }
+.plot .em { width: 68%; margin-top: -10%; }
+img.coin { width: 20px; vertical-align: -3px; margin-right: 3px; }
+.pill img.coin { width: 26px; }
 .plot.ready .em { animation: bob 1.1s ease-in-out infinite; }
 @keyframes bob { 50% { transform: translateY(-6px) scale(1.06); } }
-.plot.ready::after { content: "✨"; position: absolute; top: 4px; right: 6px; font-size: 20px; animation: twinkle 1.2s infinite; }
+.plot.ready::after { content: ""; position: absolute; top: 8%; right: 9%; width: 21px; height: 21px; background: var(--t-sparkle) 0 0 / 100% 100%; image-rendering: pixelated; animation: twinkle 1.2s infinite; }
 @keyframes twinkle { 50% { opacity: .3; transform: scale(.8); } }
 .tag { position: absolute; left: 50%; transform: translateX(-50%); bottom: 8px; font-size: 12px; font-family: var(--display); background: rgba(255,255,255,.9); color: var(--ink); padding: 2px 8px; border-radius: 10px; white-space: nowrap; }
 .tag.thirsty { background: #dff0ff; color: var(--water); animation: pulse 1s infinite; }
 @keyframes pulse { 50% { transform: translateX(-50%) scale(1.08); } }
 .prog { position: absolute; left: 12px; right: 12px; bottom: 8px; height: 8px; background: rgba(0,0,0,.25); border-radius: 6px; overflow: hidden; }
 .prog i { display: block; height: 100%; background: #9be36b; border-radius: 6px; }
-.drop { position: absolute; top: 6px; left: 8px; font-size: 18px; }
-.plus { font-size: 34px; color: rgba(255,255,255,.75); font-family: var(--display); }
+.drop { position: absolute; top: 9%; left: 9%; width: 16px; }
+.plus { font-size: 34px; color: rgba(255,255,255,.8); font-family: var(--display); text-shadow: 0 2px 0 rgba(91,59,47,.35); }
+.plot.locked { image-rendering: auto; }
 
 .pens { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; }
 .pen {
@@ -175,12 +177,17 @@ input[type=text] { font: inherit; font-size: 18px; padding: 10px 12px; border-ra
 <div id="modal"></div>
 
 <script src="config.js"></script>
+<script src="pixel.js"></script>
 <script>
 /* Sunny Farm. Pure-fun farm game for a few friends.
    Data lives in a Store: Firebase Realtime Database when config.js has a config,
    otherwise this browser's localStorage (all farms on one iPad).
    Growth is computed from timestamps, so crops keep growing while the game is closed. */
 "use strict";
+
+// pixel tiles used by the CSS (drawn in pixel.js)
+[["--t-grass", tileURL("grass")], ["--t-dry", tileURL("dry")], ["--t-wet", tileURL("wet")], ["--t-sparkle", pxURL("sparkle")]]
+  .forEach(([k, u]) => document.documentElement.style.setProperty(k, `url(${u})`));
 
 // ---------------- game data ----------------
 const CROPS = [
@@ -235,6 +242,8 @@ const ALL_ITEMS = {};
 CROPS.forEach(c => ALL_ITEMS[c.id] = { em: c.em, name: c.name, sell: c.sell });
 Object.entries(PRODUCTS).forEach(([k, p]) => ALL_ITEMS[k] = p);
 const byId = (arr, id) => arr.find(x => x.id === id);
+// picture of an item: pixel art when drawn already, otherwise its emoji
+const icon = (id, size) => ART[id] ? px(id, size) : esc((ALL_ITEMS[id] || {}).em || "");
 
 const xpFor = L => 6 * L * (L - 1);                  // total xp needed to reach level L
 const levelOf = xp => { let L = 1; while (xp >= xpFor(L + 1)) L++; return L; };
@@ -360,7 +369,7 @@ function toast(msg) {
 }
 function fly(text, ev) {
   const x = ev && ev.clientX != null ? ev.clientX : innerWidth / 2, y = ev && ev.clientY != null ? ev.clientY : innerHeight / 2;
-  const f = document.createElement("div"); f.className = "fly"; f.textContent = text;
+  const f = document.createElement("div"); f.className = "fly"; f.innerHTML = text;
   f.style.left = (x - 20) + "px"; f.style.top = (y - 30) + "px"; document.body.appendChild(f);
   setTimeout(() => f.remove(), 1000);
 }
@@ -420,7 +429,7 @@ function render() {
       <div class="who"><div class="av">${esc(my.av)}</div>
         <div><div class="nm">${esc(my.name)}</div>
           <div class="lvl">Lv ${levelOf(my.xp)} <span class="xpbar"><i style="width:${Math.round((my.xp - xpFor(levelOf(my.xp))) / (xpFor(levelOf(my.xp) + 1) - xpFor(levelOf(my.xp))) * 100)}%"></i></span></div></div></div>
-      <div class="pill">🪙 ${my.coins}</div>
+      <div class="pill">${COIN()}${my.coins}</div>
       <div class="spacer"></div>
       <button class="tbtn" data-act="barn"><b>🧺</b>Barn</button>
       <button class="tbtn" data-act="shop"><b>🛒</b>Shop</button>
@@ -435,11 +444,11 @@ function render() {
     <div class="farm">
       <section class="area"><div class="house">${houseOf(L)}</div>
         <h2>🌾 ${visiting ? esc(f.name) + "'s fields" : "My fields"}</h2>
-        <div class="plots">${f.plots.map((p, i) => plotHTML(p, i, now, visiting)).join("")}${!visiting && f.plots.length < MAX_PLOTS ? `<button class="plot locked" data-act="buyplot"><span><b>➕</b>New plot<br>🪙 ${PLOT_COST[f.plots.length - START_PLOTS]}</span></button>` : ""}</div>
+        <div class="plots">${f.plots.map((p, i) => plotHTML(p, i, now, visiting)).join("")}${!visiting && f.plots.length < MAX_PLOTS ? `<button class="plot locked" data-act="buyplot"><span><b>➕</b>New plot<br>${COIN()}${PLOT_COST[f.plots.length - START_PLOTS]}</span></button>` : ""}</div>
       </section>
       <section class="area">
         <h2>🐾 ${visiting ? "Animals" : "My animals"}</h2>
-        <div class="pens">${f.pens.map((p, i) => penHTML(p, i, now, visiting)).join("")}${!visiting && f.pens.length < MAX_PENS ? `<button class="pen empty" data-act="buypen"><span><b>➕</b>New pen<br>🪙 ${PEN_COST[f.pens.length - START_PENS]}</span></button>` : ""}</div>
+        <div class="pens">${f.pens.map((p, i) => penHTML(p, i, now, visiting)).join("")}${!visiting && f.pens.length < MAX_PENS ? `<button class="pen empty" data-act="buypen"><span><b>➕</b>New pen<br>${COIN()}${PEN_COST[f.pens.length - START_PENS]}</span></button>` : ""}</div>
         ${!visiting ? `<p style="font-size:13px;color:#2f5a1c;margin:10px 4px 0">Feeding uses 1 🌽 corn from your barn, or ${FEED_COINS} coins if you have none.</p>` : ""}
       </section>
     </div>`;
@@ -449,13 +458,13 @@ function plotHTML(p, i, now, visiting) {
   const info = cropInfo(p, now);
   if (!info) return `<button class="plot" data-plot="${i}">${visiting ? "" : `<span class="plus">＋</span>`}</button>`;
   const stage = info.ready ? 2 : info.frac < .45 ? 0 : 1;
-  const em = stage === 0 ? "🌱" : stage === 1 && info.crop.time >= 40 ? "🌿" : info.crop.em;
+  const em = cropPx(info.crop.id, stage, 0, "em");
   let foot;
   if (info.ready) foot = `<span class="tag">Harvest!</span>`;
   else if (info.thirsty) foot = `<span class="tag thirsty">💧 Water me</span>`;
   else foot = `<span class="prog"><i data-prog="${i}" style="width:${Math.round(info.frac * 100)}%"></i></span>`;
   return `<button class="plot ${info.ready ? "ready" : ""} ${info.w ? "wet" : ""}" data-plot="${i}">
-    ${info.w && !info.ready ? `<span class="drop">💧</span>` : ""}<span class="em s${stage}">${em}</span>${foot}</button>`;
+    ${info.w && !info.ready ? px("drop", 0, "drop") : ""}${em}${foot}</button>`;
 }
 function penHTML(p, i, now, visiting) {
   const info = animalInfo(p, now);
@@ -497,7 +506,7 @@ function startScreen() {
     <div class="logo">🌻 Sunny Farm<small>Who's playing?</small></div>
     <div class="players">${PLAYER_IDS.map(id => { const f = farms[id] || newFarm(id); return `
       <button class="pcard" data-pick="${id}"><div class="av">${esc(f.av)}</div><div class="nm">${esc(f.name)}</div>
-      <div class="d">Lv ${levelOf(f.xp)} · 🪙 ${f.coins}</div></button>`; }).join("")}</div>
+      <div class="d">Lv ${levelOf(f.xp)} · ${COIN()}${f.coins}</div></button>`; }).join("")}</div>
     <button class="btn s" data-act="settings">⚙️ Names & settings</button>
     <p style="font-size:13px;color:#2f5a1c;margin-top:18px">${esc(Store.label)}</p>
   </div>`;
@@ -527,7 +536,7 @@ function tapPlot(i, ev) {
   if (!info) return openSeeds(i);
   if (info.ready) {
     f.plots[i] = { c: "" }; addBarn(f, info.crop.id); gainXP(info.crop.xp);
-    beep("harvest"); fly(`${info.crop.em} +1  ⭐+${info.crop.xp}`, ev); save(); render(); return;
+    beep("harvest"); fly(`${icon(info.crop.id, 30)} +1  ⭐+${info.crop.xp}`, ev); save(); render(); return;
   }
   if (info.thirsty) {
     settle(p, now); p.w = true; p.t = now;
@@ -542,7 +551,7 @@ function helpWater(id, i, ev) {
   if (!info.thirsty) return toast("This plant has water already 💧");
   Store.patch(id, "plots/" + i, { c: p.c, g: info.g, w: true, t: now });   // only touch that one plot
   const my = mine(); my.coins += HELP_COINS; my.helped = (my.helped || 0) + 1; gainXP(HELP_XP); save();
-  beep("water"); fly(`💧 Thanks! 🪙+${HELP_COINS}`, ev);
+  beep("water"); fly(`💧 Thanks! ${COIN()}+${HELP_COINS}`, ev);
 }
 // Picking from a friend's farm: max STEAL_MAX per friend per day. A farm dog may catch you.
 const STEAL_MAX = 2, CAUGHT_FINE = 5;
@@ -561,7 +570,7 @@ function trySteal(id, i, info, ev) {
   addBarn(my, info.crop.id); gainXP(1); save();
   Store.patch(id, "plots/" + i, { c: "" });
   Store.push(id, "inbox", { from: me, kind: "stolen", item: info.crop.id, ts: Date.now() });
-  beep("harvest"); fly(`🤭 ${info.crop.em} +1`, ev);
+  beep("harvest"); fly(`🤭 ${icon(info.crop.id, 30)} +1`, ev);
 }
 function tapPen(i, ev) {
   if (viewing !== me) return;
@@ -569,7 +578,7 @@ function tapPen(i, ev) {
   if (!info) return openShop("animals", i);
   if (info.hungry) {
     if (f.barn.corn > 0) { f.barn.corn--; if (!f.barn.corn) delete f.barn.corn; fly("🌽 Yum!", ev); }
-    else { if (!spend(FEED_COINS)) return; fly(`🪙 -${FEED_COINS}  Yum!`, ev); }
+    else { if (!spend(FEED_COINS)) return; fly(`${COIN()}-${FEED_COINS}  Yum!`, ev); }
     pen.f = now; beep("plant"); save(); render(); return;
   }
   if (info.ready) {
@@ -601,12 +610,12 @@ document.getElementById("modal").addEventListener("click", e => { if (e.target.d
 function openSeeds(i) {
   openModal(() => {
     const f = mine(), L = levelOf(f.xp);
-    sheet("🌱 Plant a seed", `You have 🪙 ${f.coins}. Plant, water, wait, harvest!`,
+    sheet("🌱 Plant a seed", `You have ${COIN()}${f.coins}. Plant, water, wait, harvest!`,
       `<div class="grid">${CROPS.map(c => {
         const lock = c.lvl > L, poor = c.cost > f.coins;
         return `<button class="card ${lock || poor ? "off" : ""}" data-seed="${c.id}" ${lock ? "disabled" : ""}>
-          <div class="ic">${lock ? "🔒" : c.em}</div><div class="n">${c.name}</div>
-          <div class="d">${lock ? "Level " + c.lvl : `🪙 ${c.cost} · ⏱ ${fmt(c.time * 1000)}<br>Sells for ${c.sell}`}</div></button>`;
+          <div class="ic">${lock ? "🔒" : px(c.id, 48)}</div><div class="n">${c.name}</div>
+          <div class="d">${lock ? "Level " + c.lvl : `${COIN()}${c.cost} · ⏱ ${fmt(c.time * 1000)}<br>Sells for ${c.sell}`}</div></button>`;
       }).join("")}</div>`);
     document.querySelectorAll("[data-seed]").forEach(b => b.onclick = ev => {
       const c = byId(CROPS, b.dataset.seed);
@@ -622,14 +631,14 @@ function openBarn() {
     const f = mine(), items = Object.entries(f.barn).filter(([, n]) => n > 0);
     sheet("🧺 My barn", items.length ? "Sell things for coins, or keep them to send as gifts." : "",
       items.length ? `<div class="list">${items.map(([k, n]) => { const it = ALL_ITEMS[k]; if (!it) return "";
-        return `<div class="li"><div class="ic">${it.em}</div><div class="grow"><div class="n">${it.name} × ${n}</div><div class="d">🪙 ${it.sell} each</div></div>
+        return `<div class="li"><div class="ic">${icon(k, 40)}</div><div class="grow"><div class="n">${it.name} × ${n}</div><div class="d">${COIN()}${it.sell} each</div></div>
           <button class="btn g sm" data-sell="${k}" data-n="1">Sell 1</button><button class="btn sm" data-sell="${k}" data-n="${n}">Sell all · ${it.sell * n}</button></div>`; }).join("")}</div>`
       : `<div class="empty-note">Your barn is empty.<br>Harvest crops and collect from animals to fill it!</div>`);
     document.querySelectorAll("[data-sell]").forEach(b => b.onclick = ev => {
       const k = b.dataset.sell, n = Math.min(+b.dataset.n, f.barn[k] || 0), it = ALL_ITEMS[k];
       if (!n) return;
       f.barn[k] -= n; if (!f.barn[k]) delete f.barn[k]; f.coins += it.sell * n;
-      beep("coin"); fly(`🪙 +${it.sell * n}`, ev); save(); render(); modalFn();
+      beep("coin"); fly(`${COIN()}+${it.sell * n}`, ev); save(); render(); modalFn();
     });
   });
 }
@@ -642,18 +651,18 @@ function openShop(tab, penIndex) {
       `<button class="${shopTab === k ? "on" : ""}" data-tab="${k}">${l}</button>`).join("")}</div>`;
     let body = "";
     if (shopTab === "seeds") body = `<p class="sub">Tap an empty plot on your farm to plant. Here is what you can grow:</p><div class="grid">${CROPS.map(c =>
-      `<div class="card ${c.lvl > L ? "off" : ""}"><div class="ic">${c.lvl > L ? "🔒" : c.em}</div><div class="n">${c.name}</div><div class="d">${c.lvl > L ? "Level " + c.lvl : `Seed 🪙 ${c.cost} · ⏱ ${fmt(c.time * 1000)}<br>Sells for ${c.sell}`}</div></div>`).join("")}</div>`;
+      `<div class="card ${c.lvl > L ? "off" : ""}"><div class="ic">${c.lvl > L ? "🔒" : px(c.id, 48)}</div><div class="n">${c.name}</div><div class="d">${c.lvl > L ? "Level " + c.lvl : `Seed ${COIN()}${c.cost} · ⏱ ${fmt(c.time * 1000)}<br>Sells for ${c.sell}`}</div></div>`).join("")}</div>`;
     if (shopTab === "animals") {
       const free = f.pens.findIndex(p => !p.a);
       body = `<p class="sub">${free < 0 ? "All your pens are full. Buy a new pen on your farm first." : "Your new animal goes into an empty pen."}</p><div class="grid">${ANIMALS.map(a => {
         const lock = a.lvl > L, pr = PRODUCTS[a.prod];
         return `<button class="card ${lock || a.cost > f.coins || free < 0 ? "off" : ""}" data-animal="${a.id}" ${lock || free < 0 ? "disabled" : ""}>
           <div class="ic">${lock ? "🔒" : a.em}</div><div class="n">${a.name}</div>
-          <div class="d">${lock ? "Level " + a.lvl : `🪙 ${a.cost}<br>Gives ${pr.em} every ${fmt(a.time * 1000)}`}</div></button>`; }).join("")}</div>`;
+          <div class="d">${lock ? "Level " + a.lvl : `${COIN()}${a.cost}<br>Gives ${pr.em} every ${fmt(a.time * 1000)}`}</div></button>`; }).join("")}</div>`;
     }
     if (shopTab === "decor") body = `<p class="sub">Make your farm pretty! Friends see it when they visit.</p><div class="grid">${DECOR.map(d =>
-      `<button class="card ${d.cost > f.coins ? "off" : ""}" data-decor="${d.id}"><div class="ic">${d.em}</div><div class="n">${d.name}</div><div class="d">🪙 ${d.cost}${f.decor.includes(d.id) ? " · ✅ owned" : ""}</div></button>`).join("")}</div>`;
-    sheet("🛒 Shop", `You have 🪙 ${f.coins}`, tabs + body);
+      `<button class="card ${d.cost > f.coins ? "off" : ""}" data-decor="${d.id}"><div class="ic">${d.em}</div><div class="n">${d.name}</div><div class="d">${COIN()}${d.cost}${f.decor.includes(d.id) ? " · ✅ owned" : ""}</div></button>`).join("")}</div>`;
+    sheet("🛒 Shop", `You have ${COIN()}${f.coins}`, tabs + body);
     document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { shopTab = b.dataset.tab; modalFn(); });
     document.querySelectorAll("[data-animal]").forEach(b => b.onclick = ev => {
       const a = byId(ANIMALS, b.dataset.animal);
@@ -688,14 +697,14 @@ function openGift(to) {
   openModal(() => {
     const f = mine(), t = farms[to], items = Object.entries(f.barn).filter(([, n]) => n > 0);
     sheet(`🎁 Gift for ${esc(t.name)}`, "Tap something from your barn to send 1. It goes to their 📬 mail.",
-      items.length ? `<div class="grid">${items.map(([k, n]) => { const it = ALL_ITEMS[k]; return it ? `<button class="card" data-give="${k}"><div class="ic">${it.em}</div><div class="n">${it.name}</div><div class="d">You have ${n}</div></button>` : ""; }).join("")}</div>`
+      items.length ? `<div class="grid">${items.map(([k, n]) => { const it = ALL_ITEMS[k]; return it ? `<button class="card" data-give="${k}"><div class="ic">${icon(k, 48)}</div><div class="n">${it.name}</div><div class="d">You have ${n}</div></button>` : ""; }).join("")}</div>`
       : `<div class="empty-note">Your barn is empty. Harvest something first!</div>`);
     document.querySelectorAll("[data-give]").forEach(b => b.onclick = ev => {
       const k = b.dataset.give; if (!f.barn[k]) return;
       f.barn[k]--; if (!f.barn[k]) delete f.barn[k];
       gainXP(1); save();
       Store.push(to, "inbox", { from: me, item: k, n: 1, ts: Date.now() });
-      beep("coin"); fly(`${ALL_ITEMS[k].em} sent!`, ev); render(); modalFn();
+      beep("coin"); fly(`${icon(k, 30)} sent!`, ev); render(); modalFn();
     });
   });
 }
@@ -706,9 +715,9 @@ function openMail() {
       list.length ? `<div class="list">${list.map(([key, g]) => { const it = ALL_ITEMS[g.item], from = farms[g.from] || { name: "A friend", av: "🎁" };
         if (!it) return "";
         const who = `${esc(from.av)} ${esc(from.name)}`;
-        if (g.kind === "stolen") return `<div class="li"><div class="ic">🤭</div><div class="grow"><div class="n">${who} picked your ${it.em} ${it.name}!</div><div class="d">Get a 🐕 farm dog in the Shop to guard your fields.</div></div><button class="btn s sm" data-take="${key}">OK</button></div>`;
-        if (g.kind === "caught") return `<div class="li"><div class="ic">🐕</div><div class="grow"><div class="n">Your dog caught ${who}!</div><div class="d">They tried to pick your ${it.em}. You get 🪙 ${g.coins || 0}.</div></div><button class="btn g sm" data-take="${key}">Take</button></div>`;
-        return `<div class="li"><div class="ic">${it.em}</div><div class="grow"><div class="n">${it.name} × ${g.n || 1}</div><div class="d">From ${who}</div></div>
+        if (g.kind === "stolen") return `<div class="li"><div class="ic">🤭</div><div class="grow"><div class="n">${who} picked your ${icon(g.item, 22)} ${it.name}!</div><div class="d">Get a 🐕 farm dog in the Shop to guard your fields.</div></div><button class="btn s sm" data-take="${key}">OK</button></div>`;
+        if (g.kind === "caught") return `<div class="li"><div class="ic">🐕</div><div class="grow"><div class="n">Your dog caught ${who}!</div><div class="d">They tried to pick your ${icon(g.item, 22)}. You get ${COIN()}${g.coins || 0}.</div></div><button class="btn g sm" data-take="${key}">Take</button></div>`;
+        return `<div class="li"><div class="ic">${icon(g.item, 40)}</div><div class="grow"><div class="n">${it.name} × ${g.n || 1}</div><div class="d">From ${who}</div></div>
         <button class="btn g sm" data-take="${key}">Take</button></div>`; }).join("")}</div>
         <div class="row" style="margin-top:12px;justify-content:flex-end"><button class="btn g" data-takeall>Take all</button></div>`
       : `<div class="empty-note">No mail yet. Visit friends and send them gifts — they might send some back!</div>`);
