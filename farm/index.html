@@ -13,7 +13,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@700;800;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;600;700&display=swap">
 <style>
 :root {
   color-scheme: light;
@@ -23,8 +23,8 @@
   --ink: #33281c; --ink-soft: #6d5d48;
   --card: #fffaf0; --line: #ead9b8;
   --coin: #f5b417; --accent: #f0661e; --good: #1f9a5c; --bad: #d63650; --water: #2d8fe0;
-  --display: "Fredoka", "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif;
-  --body: "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --display: "Pixelify Sans", "Trebuchet MS", system-ui, sans-serif;
+  --body: "Pixelify Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
 }
 [hidden] { display: none !important; }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -37,7 +37,7 @@ body {
     linear-gradient(#bfe6ff 0 60px, #cdeeff 60px 120px, #ddf4ff 120px 170px, #ecf9ff 170px 212px, #7fbf63 212px 216px, transparent 216px) no-repeat,
     var(--t-grass) 0 0 / 128px 128px, #a8dc84;
   image-rendering: pixelated;
-  color: var(--ink); font-family: var(--body); font-weight: 800; font-size: 16px;
+  color: var(--ink); font-family: var(--body); font-weight: 500; font-size: 16px;
   -webkit-user-select: none; user-select: none;
   padding: env(safe-area-inset-top, 0) max(16px, env(safe-area-inset-right, 0)) 24px max(16px, env(safe-area-inset-left, 0));
 }
@@ -174,11 +174,6 @@ input[type=text] { font: inherit; font-size: 18px; padding: 10px 12px; border-ra
 @keyframes up { to { transform: translateY(-60px); opacity: 0; } }
 .confetti { position: fixed; top: -20px; z-index: 50; font-size: 26px; pointer-events: none; animation: fall 2.2s linear forwards; }
 @keyframes fall { to { transform: translateY(110vh) rotate(540deg); } }
-body.f-pixel { font-weight: 500; }
-body.f-press h1, body.f-press h2, body.f-press h3 { font-size: .8em; line-height: 1.4; }
-body.f-press .logo { font-size: clamp(26px, 6vw, 44px); line-height: 1.3; }
-body.f-press .who .nm, body.f-press .pill, body.f-press .pcard .nm, body.f-press .card .n, body.f-press .li .n, body.f-press .btn, body.f-press .tabs button { font-size: 12px; line-height: 1.5; }
-body.f-press .tag, body.f-press .plot.locked, body.f-press .pen.empty { font-size: 10px; line-height: 1.5; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
 </style>
 </head>
@@ -772,17 +767,10 @@ function openSettings() {
       <div class="avs">${AVATARS.map(a => `<button class="${a === f.av ? "on" : ""}" data-av="${a}">${pxEm(a)}</button>`).join("")}</div>
       <div class="row" style="margin-top:14px"><button class="btn g" data-savename>Save</button></div>
       <hr style="border:0;border-top:3px dashed var(--line);margin:20px 0">
-      <div class="sub">Font (try them, for this iPad):</div>
-      <div class="tabs">${Object.entries(FONTS).map(([k, F]) => `<button class="${k === fontNow ? "on" : ""}" data-font="${k}">${F.name}</button>`).join("")}</div>
-      <hr style="border:0;border-top:3px dashed var(--line);margin:20px 0">
       <div class="sub">Start this farm again from zero. Type RESET to confirm.</div>
       <div class="row"><input type="text" id="rs" placeholder="RESET" style="max-width:160px"><button class="btn sm" style="background:var(--bad);box-shadow:0 3px 0 #94142b" data-reset>Reset ${esc(f.name)}'s farm</button></div>
       <p class="sub" style="margin-top:18px">${esc(Store.label)}${Store.online ? "" : " · Farms are not shared with other iPads yet."}</p>`);
     let av = f.av;
-    document.querySelectorAll("[data-font]").forEach(b => b.onclick = () => {
-      fontNow = b.dataset.font; try { localStorage.setItem("sunnyfarm:font", fontNow); } catch (e) {}
-      applyFont(fontNow); render(); modalFn();
-    });
     document.querySelectorAll("[data-ed]").forEach(b => b.onclick = () => { edit = b.dataset.ed; modalFn(); });
     document.querySelectorAll("[data-av]").forEach(b => b.onclick = () => { av = b.dataset.av; document.querySelectorAll("[data-av]").forEach(x => x.classList.toggle("on", x === b)); });
     document.querySelector("[data-savename]").onclick = () => {
@@ -798,27 +786,8 @@ function openSettings() {
   });
 }
 
-// ---------------- font (trying pixel fonts; Ms Clair picks one) ----------------
-const FONTS = {
-  now: { name: "Fredoka (now)" },
-  pixelify: { name: "Pixelify Sans", url: "Pixelify+Sans:wght@500;600;700", display: '"Pixelify Sans"', body: '"Pixelify Sans"' },
-  dotgothic: { name: "DotGothic16", url: "DotGothic16", display: '"DotGothic16"', body: '"DotGothic16"' },
-  press: { name: "Press Start 2P (titles only)", url: "Press+Start+2P", display: '"Press Start 2P"' },
-};
-function applyFont(k) {
-  const F = FONTS[k] || FONTS.now, root = document.documentElement.style;
-  if (F.url && !document.getElementById("font-" + k)) {
-    const l = document.createElement("link"); l.id = "font-" + k; l.rel = "stylesheet";
-    l.href = "https://fonts.googleapis.com/css2?family=" + F.url + "&display=swap"; document.head.appendChild(l);
-  }
-  root.setProperty("--display", F.display ? F.display + ", system-ui, sans-serif" : "");
-  root.setProperty("--body", F.body ? F.body + ", system-ui, sans-serif" : "");
-  document.body.classList.toggle("f-press", k === "press");
-  document.body.classList.toggle("f-pixel", !!F.body);
-}
-let fontNow = "now";
-try { fontNow = localStorage.getItem("sunnyfarm:font") || "now"; } catch (e) {}
-applyFont(fontNow);
+// Font is Pixelify Sans for everyone (Ms Clair picked it 05/12). Forget the old "try a font" choice.
+try { localStorage.removeItem("sunnyfarm:font"); } catch (e) {}
 
 // ---------------- boot ----------------
 (async function boot() {
