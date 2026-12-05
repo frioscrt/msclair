@@ -1,5 +1,5 @@
 // Sunny Farm: network first, cache as fallback so the game opens without wifi.
-const C = "sunnyfarm-v2";
+const C = "sunnyfarm-v3";
 self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(["./", "index.html", "config.js", "pixel.js", "icon.svg", "manifest.webmanifest"]).catch(() => {}))); });
 self.addEventListener("activate", e => e.waitUntil(self.clients.claim()));
 self.addEventListener("fetch", e => {
