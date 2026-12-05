@@ -313,9 +313,12 @@ function pxURL(name, swap) {
   rows.forEach((r, y) => [...r].forEach((ch, x) => { if (PAL[ch]) { c.fillStyle = PAL[ch]; c.fillRect(x, y, 1, 1); } }));
   return (pxCache[key] = cv.toDataURL());
 }
+// Sprites that are mostly white get a thicker outline so they don't melt into the cream cards.
+const PX_THICK = new Set(["cow"]);
 // <img> of a sprite. size = shown width in CSS px (height keeps the ratio).
 function px(name, size, cls) {
   const u = pxURL(name);
+  if (u && PX_THICK.has(name)) cls = (cls || "") + " px-thick";
   return u ? `<img class="px ${cls || ""}" src="${u}" alt=""${size ? ` style="width:${size}px"` : ""}>` : "";
 }
 // Crop picture at stage 0 (sprout), 1 (young plant) or 2 (ripe).
