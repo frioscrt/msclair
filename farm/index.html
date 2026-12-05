@@ -48,6 +48,7 @@ h1, h2, h3 { font-family: var(--display); margin: 0; font-weight: 700; }
 .top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 12px 0 8px; max-width: 1100px; margin: 0 auto; }
 .who { display: flex; align-items: center; gap: 10px; background: var(--card); border-radius: 18px; padding: 6px 14px 6px 6px; box-shadow: 0 3px 0 var(--line); }
 .who .av { font-size: 34px; width: 48px; height: 48px; display: grid; place-items: center; background: #ffe9b8; border-radius: 14px; }
+.who .av img { width: 40px; }
 .who .nm { font-family: var(--display); font-size: 20px; line-height: 1.1; }
 .lvl { font-size: 13px; color: var(--ink-soft); display: flex; align-items: center; gap: 6px; }
 .xpbar { width: 90px; height: 8px; background: #efe2c6; border-radius: 6px; overflow: hidden; }
@@ -69,8 +70,10 @@ h1, h2, h3 { font-family: var(--display); margin: 0; font-weight: 700; }
 @media (min-width: 900px) { .farm { grid-template-columns: 1.6fr 1fr; } }
 .area { background: rgba(255,255,255,.22); border-radius: 26px; padding: 14px; position: relative; }
 .area h2 { font-size: 20px; color: #2f5a1c; margin: 0 0 10px 4px; display: flex; align-items: center; gap: 8px; }
-.house { position: absolute; top: -54px; right: 18px; font-size: 64px; pointer-events: none; filter: drop-shadow(0 4px 0 rgba(0,0,0,.08)); }
-.decor { max-width: 1100px; margin: 0 auto 6px; min-height: 40px; display: flex; gap: 6px; flex-wrap: wrap; font-size: 34px; padding: 0 8px; }
+.house { position: absolute; top: -74px; right: 14px; pointer-events: none; filter: drop-shadow(0 4px 0 rgba(0,0,0,.08)); }
+.house img { width: 96px; }
+.decor { max-width: 1100px; margin: 0 auto 6px; min-height: 40px; display: flex; gap: 6px; flex-wrap: wrap; font-size: 34px; padding: 0 8px; align-items: flex-end; }
+.decor img { width: 44px; }
 .decor span { animation: sway 3s ease-in-out infinite; display: inline-block; transform-origin: bottom center; }
 .decor span:nth-child(2n) { animation-delay: -1.2s; }
 @keyframes sway { 50% { transform: rotate(-4deg); } }
@@ -108,10 +111,10 @@ img.coin { width: 20px; vertical-align: -3px; margin-right: 3px; }
 }
 .pen.empty { background: rgba(255,255,255,.35); box-shadow: inset 0 0 0 3px rgba(255,255,255,.7); font-size: 15px; color: #2f5a1c; font-family: var(--display); text-align: center; line-height: 1.2; }
 .pen.empty b { font-size: 28px; display: block; font-weight: 400; }
-.pen .em { line-height: 1; }
+.pen .em { line-height: 1; width: 62%; }
 .pen.hungry .em { filter: grayscale(.2); }
 .pen.ready .prod { animation: bob 1.1s ease-in-out infinite; }
-.prod { position: absolute; top: 6px; right: 10px; font-size: 30px; }
+.prod { position: absolute; top: 6px; right: 10px; width: 34px; }
 .pen.busy .em { animation: munch 1.6s ease-in-out infinite; }
 @keyframes munch { 50% { transform: rotate(-6deg) translateY(-2px); } }
 
@@ -147,7 +150,8 @@ img.coin { width: 20px; vertical-align: -3px; margin-right: 3px; }
 .empty-note { text-align: center; color: var(--ink-soft); padding: 18px; }
 input[type=text] { font: inherit; font-size: 18px; padding: 10px 12px; border-radius: 12px; border: 3px solid var(--line); width: 100%; background: #fff; color: var(--ink); -webkit-user-select: text; user-select: text; }
 .avs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-.avs button { font-size: 28px; width: 46px; height: 46px; border-radius: 12px; background: #f6ecd6; }
+.avs button { font-size: 28px; width: 46px; height: 46px; border-radius: 12px; background: #f6ecd6; display: grid; place-items: center; }
+.avs button img { width: 36px; }
 .avs button.on { background: #ffd36b; box-shadow: inset 0 0 0 3px var(--accent); }
 
 /* ---------- start screen ---------- */
@@ -157,6 +161,8 @@ input[type=text] { font: inherit; font-size: 18px; padding: 10px 12px; border-ra
 .players { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin: 34px 0 20px; }
 .pcard { background: var(--card); border-radius: 24px; padding: 16px 10px; box-shadow: 0 5px 0 var(--line); display: flex; flex-direction: column; align-items: center; gap: 4px; }
 .pcard .av { font-size: 58px; line-height: 1.1; }
+.pcard .av img { width: 72px; }
+.av-s { width: 22px; vertical-align: -5px; }
 .pcard .nm { font-family: var(--display); font-size: 22px; }
 .pcard .d { font-size: 13px; color: var(--ink-soft); }
 .pcard:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--line); }
@@ -168,6 +174,11 @@ input[type=text] { font: inherit; font-size: 18px; padding: 10px 12px; border-ra
 @keyframes up { to { transform: translateY(-60px); opacity: 0; } }
 .confetti { position: fixed; top: -20px; z-index: 50; font-size: 26px; pointer-events: none; animation: fall 2.2s linear forwards; }
 @keyframes fall { to { transform: translateY(110vh) rotate(540deg); } }
+body.f-pixel { font-weight: 500; }
+body.f-press h1, body.f-press h2, body.f-press h3 { font-size: .8em; line-height: 1.4; }
+body.f-press .logo { font-size: clamp(26px, 6vw, 44px); line-height: 1.3; }
+body.f-press .who .nm, body.f-press .pill, body.f-press .pcard .nm, body.f-press .card .n, body.f-press .li .n, body.f-press .btn, body.f-press .tabs button { font-size: 12px; line-height: 1.5; }
+body.f-press .tag, body.f-press .plot.locked, body.f-press .pen.empty { font-size: 10px; line-height: 1.5; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
 </style>
 </head>
@@ -178,6 +189,8 @@ input[type=text] { font: inherit; font-size: 18px; padding: 10px 12px; border-ra
 
 <script src="config.js"></script>
 <script src="pixel.js"></script>
+<script src="pixel2.js"></script>
+<script src="fx.js"></script>
 <script>
 /* Sunny Farm. Pure-fun farm game for a few friends.
    Data lives in a Store: Firebase Realtime Database when config.js has a config,
@@ -373,7 +386,13 @@ function fly(text, ev) {
   f.style.left = (x - 20) + "px"; f.style.top = (y - 30) + "px"; document.body.appendChild(f);
   setTimeout(() => f.remove(), 1000);
 }
+// pixel effects from fx.js (pixelfx). Each one does nothing if fx.js failed to load.
+const FX = (...a) => window.FarmFX ? FarmFX.play(...a) : null;
+const evXY = ev => [ev && ev.clientX != null ? ev.clientX : innerWidth / 2, ev && ev.clientY != null ? ev.clientY : innerHeight / 2];
+function burstAt(ev, kind) { const [x, y] = evXY(ev); FX(kind || "burst", x, y + 30 * 2, { scale: 2 }); }
+function splashAt(ev) { const [x, y] = evXY(ev); FX("splash", x, y + 10, { scale: 1.4 }); }
 function confetti() {
+  if (window.FarmFX) { const S = Math.max(2, Math.min(3.5, innerWidth / 300)); FX("confetti", innerWidth / 2, innerHeight - 10, { scale: S, z: 50 }); return; }
   const em = ["🎉", "⭐", "🌟", "🍀", "🌼", "✨"];
   for (let i = 0; i < 26; i++) {
     const c = document.createElement("div"); c.className = "confetti"; c.textContent = em[i % em.length];
@@ -426,7 +445,7 @@ function render() {
   const inbox = inboxList(my).length;
   app.innerHTML = `
     <div class="top">
-      <div class="who"><div class="av">${esc(my.av)}</div>
+      <div class="who"><div class="av">${pxEm(my.av)}</div>
         <div><div class="nm">${esc(my.name)}</div>
           <div class="lvl">Lv ${levelOf(my.xp)} <span class="xpbar"><i style="width:${Math.round((my.xp - xpFor(levelOf(my.xp))) / (xpFor(levelOf(my.xp) + 1) - xpFor(levelOf(my.xp))) * 100)}%"></i></span></div></div></div>
       <div class="pill">${COIN()}${my.coins}</div>
@@ -438,11 +457,11 @@ function render() {
       <button class="tbtn" data-act="switch"><b>🔁</b>Switch</button>
       <div class="net" id="net">${esc(Store.label)}</div>
     </div>
-    ${visiting ? `<div class="visit"><div class="t">${esc(f.av)} You're visiting <b>${esc(f.name)}</b>'s farm · Lv ${L}<br><small style="font-family:var(--body);font-size:14px">Tap a 💧 thirsty plant to help. Tap a ✨ ready one to sneak a pick 🤭</small></div>
+    ${visiting ? `<div class="visit"><div class="t">${pxEm(f.av, 0, "av-s")} You're visiting <b>${esc(f.name)}</b>'s farm · Lv ${L}<br><small style="font-family:var(--body);font-size:14px">Tap a 💧 thirsty plant to help. Tap a ✨ ready one to sneak a pick 🤭</small></div>
       <button class="btn" data-act="gift">🎁 Send a gift</button><button class="btn g" data-act="home">🏠 Back home</button></div>` : ""}
-    <div class="decor">${(f.decor || []).map(d => { const x = byId(DECOR, d); return x ? `<span>${x.em}</span>` : ""; }).join("")}</div>
+    <div class="decor">${(f.decor || []).map(d => { const x = byId(DECOR, d); return x ? `<span>${pxEm(x.em)}</span>` : ""; }).join("")}</div>
     <div class="farm">
-      <section class="area"><div class="house">${houseOf(L)}</div>
+      <section class="area"><div class="house">${pxEm(houseOf(L))}</div>
         <h2>🌾 ${visiting ? esc(f.name) + "'s fields" : "My fields"}</h2>
         <div class="plots">${f.plots.map((p, i) => plotHTML(p, i, now, visiting)).join("")}${!visiting && f.plots.length < MAX_PLOTS ? `<button class="plot locked" data-act="buyplot"><span><b>➕</b>New plot<br>${COIN()}${PLOT_COST[f.plots.length - START_PLOTS]}</span></button>` : ""}</div>
       </section>
@@ -472,9 +491,9 @@ function penHTML(p, i, now, visiting) {
   const prod = PRODUCTS[info.an.prod];
   let cls = "pen", top = "", foot;
   if (info.hungry) { cls += " hungry"; foot = `<span class="tag thirsty">🌽 Feed me</span>`; }
-  else if (info.ready) { cls += " ready"; top = `<span class="prod">${prod.em}</span>`; foot = `<span class="tag">Collect!</span>`; }
+  else if (info.ready) { cls += " ready"; top = icon(info.an.prod, 0).replace('class="px ', 'class="px prod '); foot = `<span class="tag">Collect!</span>`; }
   else { cls += " busy"; foot = `<span class="prog"><i style="width:${Math.round(info.frac * 100)}%"></i></span>`; }
-  return `<button class="${cls}" data-pen="${i}">${top}<span class="em">${info.an.em}</span>${foot}</button>`;
+  return `<button class="${cls}" data-pen="${i}">${top}${pxEm(info.an.em, 0, "em")}${foot}</button>`;
 }
 function renderNet() { const n = $("#net"); if (n) n.textContent = Store.label; }
 
@@ -500,12 +519,21 @@ setInterval(() => {
   });
 }, 500);
 
+// A butterfly now and then, and petals or leaves once in a while, only while a farm is on screen.
+function ambient() {
+  setTimeout(() => { if (me && !modalFn && !document.hidden && window.FarmFX) FarmFX.butterfly(); ambient(); }, 25000 + Math.random() * 35000);
+}
+function weather() {
+  setTimeout(() => { if (me && !modalFn && !document.hidden && window.FarmFX) FarmFX.weather(Math.random() < .6 ? "blossoms" : "leaves"); weather(); }, 150000 + Math.random() * 90000);
+}
+ambient(); weather();
+
 // ---------------- start screen ----------------
 function startScreen() {
   return `<div class="start">
     <div class="logo">🌻 Sunny Farm<small>Who's playing?</small></div>
     <div class="players">${PLAYER_IDS.map(id => { const f = farms[id] || newFarm(id); return `
-      <button class="pcard" data-pick="${id}"><div class="av">${esc(f.av)}</div><div class="nm">${esc(f.name)}</div>
+      <button class="pcard" data-pick="${id}"><div class="av">${pxEm(f.av)}</div><div class="nm">${esc(f.name)}</div>
       <div class="d">Lv ${levelOf(f.xp)} · ${COIN()}${f.coins}</div></button>`; }).join("")}</div>
     <button class="btn s" data-act="settings">⚙️ Names & settings</button>
     <p style="font-size:13px;color:#2f5a1c;margin-top:18px">${esc(Store.label)}</p>
@@ -536,11 +564,11 @@ function tapPlot(i, ev) {
   if (!info) return openSeeds(i);
   if (info.ready) {
     f.plots[i] = { c: "" }; addBarn(f, info.crop.id); gainXP(info.crop.xp);
-    beep("harvest"); fly(`${icon(info.crop.id, 30)} +1  ⭐+${info.crop.xp}`, ev); save(); render(); return;
+    beep("harvest"); burstAt(ev); fly(`${icon(info.crop.id, 30)} +1  ⭐+${info.crop.xp}`, ev); save(); render(); return;
   }
   if (info.thirsty) {
     settle(p, now); p.w = true; p.t = now;
-    beep("water"); fly("💧", ev); save(); render(); return;
+    beep("water"); splashAt(ev); save(); render(); return;
   }
   toast(`${info.crop.em} ${info.crop.name}: ${fmt(info.left)} to go`);
 }
@@ -551,7 +579,7 @@ function helpWater(id, i, ev) {
   if (!info.thirsty) return toast("This plant has water already 💧");
   Store.patch(id, "plots/" + i, { c: p.c, g: info.g, w: true, t: now });   // only touch that one plot
   const my = mine(); my.coins += HELP_COINS; my.helped = (my.helped || 0) + 1; gainXP(HELP_XP); save();
-  beep("water"); fly(`💧 Thanks! ${COIN()}+${HELP_COINS}`, ev);
+  beep("water"); splashAt(ev); fly(`💧 Thanks! ${COIN()}+${HELP_COINS}`, ev);
 }
 // Picking from a friend's farm: max STEAL_MAX per friend per day. A farm dog may catch you.
 const STEAL_MAX = 2, CAUGHT_FINE = 5;
@@ -570,7 +598,7 @@ function trySteal(id, i, info, ev) {
   addBarn(my, info.crop.id); gainXP(1); save();
   Store.patch(id, "plots/" + i, { c: "" });
   Store.push(id, "inbox", { from: me, kind: "stolen", item: info.crop.id, ts: Date.now() });
-  beep("harvest"); fly(`🤭 ${icon(info.crop.id, 30)} +1`, ev);
+  beep("harvest"); burstAt(ev, "pinkburst"); fly(`🤭 ${icon(info.crop.id, 30)} +1`, ev);
 }
 function tapPen(i, ev) {
   if (viewing !== me) return;
@@ -583,7 +611,7 @@ function tapPen(i, ev) {
   }
   if (info.ready) {
     const prod = PRODUCTS[info.an.prod]; pen.f = 0; addBarn(f, info.an.prod); gainXP(info.an.xp);
-    beep("harvest"); fly(`${prod.em} +1  ⭐+${info.an.xp}`, ev); save(); render(); return;
+    beep("harvest"); burstAt(ev, "pinkburst"); fly(`${icon(info.an.prod, 30)} +1  ⭐+${info.an.xp}`, ev); save(); render(); return;
   }
   toast(`${info.an.em} ${info.an.name}: ${fmt(info.left)} until ${PRODUCTS[info.an.prod].name.toLowerCase()}`);
 }
@@ -638,7 +666,7 @@ function openBarn() {
       const k = b.dataset.sell, n = Math.min(+b.dataset.n, f.barn[k] || 0), it = ALL_ITEMS[k];
       if (!n) return;
       f.barn[k] -= n; if (!f.barn[k]) delete f.barn[k]; f.coins += it.sell * n;
-      beep("coin"); fly(`${COIN()}+${it.sell * n}`, ev); save(); render(); modalFn();
+      beep("coin"); burstAt(ev); fly(`${COIN()}+${it.sell * n}`, ev); save(); render(); modalFn();
     });
   });
 }
@@ -657,11 +685,11 @@ function openShop(tab, penIndex) {
       body = `<p class="sub">${free < 0 ? "All your pens are full. Buy a new pen on your farm first." : "Your new animal goes into an empty pen."}</p><div class="grid">${ANIMALS.map(a => {
         const lock = a.lvl > L, pr = PRODUCTS[a.prod];
         return `<button class="card ${lock || a.cost > f.coins || free < 0 ? "off" : ""}" data-animal="${a.id}" ${lock || free < 0 ? "disabled" : ""}>
-          <div class="ic">${lock ? "🔒" : a.em}</div><div class="n">${a.name}</div>
-          <div class="d">${lock ? "Level " + a.lvl : `${COIN()}${a.cost}<br>Gives ${pr.em} every ${fmt(a.time * 1000)}`}</div></button>`; }).join("")}</div>`;
+          <div class="ic">${lock ? "🔒" : pxEm(a.em, 48)}</div><div class="n">${a.name}</div>
+          <div class="d">${lock ? "Level " + a.lvl : `${COIN()}${a.cost}<br>Gives ${icon(a.prod, 22)} every ${fmt(a.time * 1000)}`}</div></button>`; }).join("")}</div>`;
     }
     if (shopTab === "decor") body = `<p class="sub">Make your farm pretty! Friends see it when they visit.</p><div class="grid">${DECOR.map(d =>
-      `<button class="card ${d.cost > f.coins ? "off" : ""}" data-decor="${d.id}"><div class="ic">${d.em}</div><div class="n">${d.name}</div><div class="d">${COIN()}${d.cost}${f.decor.includes(d.id) ? " · ✅ owned" : ""}</div></button>`).join("")}</div>`;
+      `<button class="card ${d.cost > f.coins ? "off" : ""}" data-decor="${d.id}"><div class="ic">${pxEm(d.em, 48)}</div><div class="n">${d.name}</div><div class="d">${COIN()}${d.cost}${f.decor.includes(d.id) ? " · ✅ owned" : ""}</div></button>`).join("")}</div>`;
     sheet("🛒 Shop", `You have ${COIN()}${f.coins}`, tabs + body);
     document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { shopTab = b.dataset.tab; modalFn(); });
     document.querySelectorAll("[data-animal]").forEach(b => b.onclick = ev => {
@@ -675,7 +703,7 @@ function openShop(tab, penIndex) {
       const d = byId(DECOR, b.dataset.decor);
       if (f.decor.length >= 24) return toast("Your farm is full of decorations!");
       if (!spend(d.cost)) return;
-      f.decor.push(d.id); beep("coin"); fly(d.em, ev); save(); render(); modalFn();
+      f.decor.push(d.id); beep("coin"); fly(pxEm(d.em, 40), ev); burstAt(ev); save(); render(); modalFn();
     });
   });
 }
@@ -686,8 +714,8 @@ function openFriends() {
     sheet("👫 Friends' farms", "Visit a farm to water plants and send gifts.",
       `<div class="list">${rows.map(({ id, f }, k) => {
         const thirsty = f.plots.filter(p => { const i = cropInfo(p, now); return i && i.thirsty; }).length;
-        return `<div class="li"><div class="ic">${k === 0 ? "🏆" : esc(f.av)}</div>
-          <div class="grow"><div class="n">${esc(f.av)} ${esc(f.name)}${id === me ? " (you)" : ""}</div>
+        return `<div class="li"><div class="ic">${k === 0 ? "🏆" : pxEm(f.av, 40)}</div>
+          <div class="grow"><div class="n">${pxEm(f.av, 0, "av-s")} ${esc(f.name)}${id === me ? " (you)" : ""}</div>
           <div class="d">Lv ${levelOf(f.xp)} · ${f.plots.length} plots · ${f.pens.filter(p => p.a).length} animals · helped ${f.helped || 0}×${thirsty && id !== me ? ` · 💧 ${thirsty} thirsty` : ""}</div></div>
           ${id === me ? "" : `<button class="btn b sm" data-visit="${id}">Visit</button>`}</div>`; }).join("")}</div>`);
     document.querySelectorAll("[data-visit]").forEach(b => b.onclick = () => { viewing = b.dataset.visit; closeModal(); render(); window.scrollTo(0, 0); });
@@ -714,7 +742,7 @@ function openMail() {
     sheet("📬 Mail", list.length ? "Gifts from your friends!" : "",
       list.length ? `<div class="list">${list.map(([key, g]) => { const it = ALL_ITEMS[g.item], from = farms[g.from] || { name: "A friend", av: "🎁" };
         if (!it) return "";
-        const who = `${esc(from.av)} ${esc(from.name)}`;
+        const who = `${pxEm(from.av, 0, "av-s")} ${esc(from.name)}`;
         if (g.kind === "stolen") return `<div class="li"><div class="ic">🤭</div><div class="grow"><div class="n">${who} picked your ${icon(g.item, 22)} ${it.name}!</div><div class="d">Get a 🐕 farm dog in the Shop to guard your fields.</div></div><button class="btn s sm" data-take="${key}">OK</button></div>`;
         if (g.kind === "caught") return `<div class="li"><div class="ic">🐕</div><div class="grow"><div class="n">Your dog caught ${who}!</div><div class="d">They tried to pick your ${icon(g.item, 22)}. You get ${COIN()}${g.coins || 0}.</div></div><button class="btn g sm" data-take="${key}">Take</button></div>`;
         return `<div class="li"><div class="ic">${icon(g.item, 40)}</div><div class="grow"><div class="n">${it.name} × ${g.n || 1}</div><div class="d">From ${who}</div></div>
@@ -739,15 +767,22 @@ function openSettings() {
   openModal(() => {
     const f = farms[edit];
     sheet("⚙️ Names & settings", "Each player picks a name and an animal.",
-      `<div class="tabs">${PLAYER_IDS.map(id => `<button class="${id === edit ? "on" : ""}" data-ed="${id}">${esc(farms[id].av)} ${esc(farms[id].name)}</button>`).join("")}</div>
+      `<div class="tabs">${PLAYER_IDS.map(id => `<button class="${id === edit ? "on" : ""}" data-ed="${id}">${pxEm(farms[id].av, 0, "av-s")} ${esc(farms[id].name)}</button>`).join("")}</div>
       <input type="text" id="nm" maxlength="14" value="${esc(f.name)}">
-      <div class="avs">${AVATARS.map(a => `<button class="${a === f.av ? "on" : ""}" data-av="${a}">${a}</button>`).join("")}</div>
+      <div class="avs">${AVATARS.map(a => `<button class="${a === f.av ? "on" : ""}" data-av="${a}">${pxEm(a)}</button>`).join("")}</div>
       <div class="row" style="margin-top:14px"><button class="btn g" data-savename>Save</button></div>
+      <hr style="border:0;border-top:3px dashed var(--line);margin:20px 0">
+      <div class="sub">Font (try them, for this iPad):</div>
+      <div class="tabs">${Object.entries(FONTS).map(([k, F]) => `<button class="${k === fontNow ? "on" : ""}" data-font="${k}">${F.name}</button>`).join("")}</div>
       <hr style="border:0;border-top:3px dashed var(--line);margin:20px 0">
       <div class="sub">Start this farm again from zero. Type RESET to confirm.</div>
       <div class="row"><input type="text" id="rs" placeholder="RESET" style="max-width:160px"><button class="btn sm" style="background:var(--bad);box-shadow:0 3px 0 #94142b" data-reset>Reset ${esc(f.name)}'s farm</button></div>
       <p class="sub" style="margin-top:18px">${esc(Store.label)}${Store.online ? "" : " · Farms are not shared with other iPads yet."}</p>`);
     let av = f.av;
+    document.querySelectorAll("[data-font]").forEach(b => b.onclick = () => {
+      fontNow = b.dataset.font; try { localStorage.setItem("sunnyfarm:font", fontNow); } catch (e) {}
+      applyFont(fontNow); render(); modalFn();
+    });
     document.querySelectorAll("[data-ed]").forEach(b => b.onclick = () => { edit = b.dataset.ed; modalFn(); });
     document.querySelectorAll("[data-av]").forEach(b => b.onclick = () => { av = b.dataset.av; document.querySelectorAll("[data-av]").forEach(x => x.classList.toggle("on", x === b)); });
     document.querySelector("[data-savename]").onclick = () => {
@@ -762,6 +797,28 @@ function openSettings() {
     };
   });
 }
+
+// ---------------- font (trying pixel fonts; Ms Clair picks one) ----------------
+const FONTS = {
+  now: { name: "Fredoka (now)" },
+  pixelify: { name: "Pixelify Sans", url: "Pixelify+Sans:wght@500;600;700", display: '"Pixelify Sans"', body: '"Pixelify Sans"' },
+  dotgothic: { name: "DotGothic16", url: "DotGothic16", display: '"DotGothic16"', body: '"DotGothic16"' },
+  press: { name: "Press Start 2P (titles only)", url: "Press+Start+2P", display: '"Press Start 2P"' },
+};
+function applyFont(k) {
+  const F = FONTS[k] || FONTS.now, root = document.documentElement.style;
+  if (F.url && !document.getElementById("font-" + k)) {
+    const l = document.createElement("link"); l.id = "font-" + k; l.rel = "stylesheet";
+    l.href = "https://fonts.googleapis.com/css2?family=" + F.url + "&display=swap"; document.head.appendChild(l);
+  }
+  root.setProperty("--display", F.display ? F.display + ", system-ui, sans-serif" : "");
+  root.setProperty("--body", F.body ? F.body + ", system-ui, sans-serif" : "");
+  document.body.classList.toggle("f-press", k === "press");
+  document.body.classList.toggle("f-pixel", !!F.body);
+}
+let fontNow = "now";
+try { fontNow = localStorage.getItem("sunnyfarm:font") || "now"; } catch (e) {}
+applyFont(fontNow);
 
 // ---------------- boot ----------------
 (async function boot() {
