@@ -170,7 +170,7 @@ details.custom code { background: var(--paper); padding: 1px 5px; border-radius:
 /* shield dome: faint while the fort has a shield, bright when it blocks */
 .dome { position: absolute; left: 50%; bottom: -4%; width: 108%; aspect-ratio: 1.25; transform: translateX(-50%); border-radius: 50% 50% 8% 8% / 70% 70% 8% 8%;
   border: 4px solid rgba(76,201,240,.75); background: radial-gradient(ellipse at 50% 30%, rgba(255,255,255,.55), rgba(76,201,240,.18) 60%, rgba(76,201,240,.08)); opacity: 0; pointer-events: none; transition: opacity .3s; }
-.fort.shielded .dome { opacity: .75; animation: shimmer 2.2s ease-in-out infinite alternate; }
+.fort.shielded .dome { opacity: .42; animation: shimmer 2.2s ease-in-out infinite alternate; }
 @keyframes shimmer { to { opacity: .45; filter: hue-rotate(25deg); } }
 .fort.block .dome { opacity: 1 !important; animation: domeHit .8s ease-out; border-color: #fff; box-shadow: 0 0 30px 10px rgba(76,201,240,.7); }
 @keyframes domeHit { 0% { transform: translateX(-50%) scale(.9); } 30% { transform: translateX(-50%) scale(1.08); } 100% { transform: translateX(-50%) scale(1); } }
@@ -505,13 +505,27 @@ details.custom code { background: var(--paper); padding: 1px 5px; border-radius:
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition: none !important; }
 }
+
+/* ===== new painted pictures (11/12/2026) ===== */
+.arena { background: #8fd06a url(img/bg.webp) center / cover no-repeat !important; }
+.castle .pst { display: inline; }
+.fort.cheer .pst, .fort.ouch .pst, .fort.flee .pst { display: none; }
+.hearts .h img { height: 1em; width: auto; display: block; }
+.hearts .h.off { filter: none; opacity: .6; }
+.prize .chip img.e { height: 1.15em; width: auto; }
+.items-list div b img { height: 1.6em; width: auto; display: block; }
+.boom b img { width: 1em; height: auto; display: block; }
+.shot img { height: 1em; width: auto; display: block; }
+.dome { background: url(img/fx-dome.webp) center bottom / 100% 100% no-repeat !important; border: 0 !important; border-radius: 0 !important; box-shadow: none; }
+.smoke { background: url(img/fx-smoke.webp) center / contain no-repeat; border-radius: 0; }
+.hero h1 .logo { width: min(100%, 420px); height: auto; display: block; }
 </style>
 </head>
 <body>
 <main id="setup">
   <div class="setup-card">
     <section class="hero">
-      <h1>Fort<span>Battle</span></h1>
+      <h1><img class="logo" src="img/title.webp" alt="Fort Battle"></h1>
       <div class="forts" id="heroForts" aria-hidden="true"></div>
       <ol class="howto">
         <li>Every team has a <b>fort</b> with hearts.</li>
@@ -557,7 +571,6 @@ details.custom code { background: var(--paper); padding: 1px 5px; border-radius:
     <button class="tool" id="btnNew">New game</button>
   </header>
   <div class="arena" id="arena">
-    <div class="rays"></div><div class="sun"></div><svg class="hills" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 200V90C90 40 170 40 260 80S420 30 520 60 700 20 800 70 940 50 1000 60V200z" fill="#cfe7f2"/><path d="M0 200V130C110 80 200 90 300 120S480 70 590 110 780 80 880 115 970 100 1000 105V200z" fill="#b5dca3"/><path d="M0 200V170C120 135 230 150 340 165S560 130 680 158 880 140 1000 160V200z" fill="#a8dc7e"/></svg><svg class="deco tree " style="left:4%;bottom:47%" viewBox="0 0 60 80" aria-hidden="true"><rect x="26" y="50" width="8" height="30" rx="2" fill="#8a5a3a" stroke="#2b2340" stroke-width="2.5"/><circle cx="30" cy="34" r="22" fill="#5fae4a" stroke="#2b2340" stroke-width="2.5"/><circle cx="20" cy="30" r="8" fill="#7cc561"/><circle cx="38" cy="44" r="5" fill="#4a9a3a"/></svg><svg class="deco tree sm" style="left:11%;bottom:47.5%" viewBox="0 0 50 90" aria-hidden="true"><rect x="21" y="66" width="8" height="24" rx="2" fill="#8a5a3a" stroke="#2b2340" stroke-width="2.5"/><path d="M25 4L4 46h12L6 70h38L34 46h12z" fill="#3f9a5a" stroke="#2b2340" stroke-width="2.5" stroke-linejoin="round"/><path d="M25 4L46 46H34l10 24H25z" fill="#2f8049"/><path d="M25 4L4 46h12L6 70h38L34 46h12z" fill="none" stroke="#2b2340" stroke-width="2.5" stroke-linejoin="round"/></svg><svg class="deco tree sm" style="left:16%;bottom:47%" viewBox="0 0 60 80" aria-hidden="true"><rect x="26" y="50" width="8" height="30" rx="2" fill="#8a5a3a" stroke="#2b2340" stroke-width="2.5"/><circle cx="30" cy="34" r="22" fill="#5fae4a" stroke="#2b2340" stroke-width="2.5"/><circle cx="20" cy="30" r="8" fill="#7cc561"/><circle cx="38" cy="44" r="5" fill="#4a9a3a"/></svg><svg class="deco tree " style="right:4%;bottom:47%" viewBox="0 0 60 80" aria-hidden="true"><rect x="26" y="50" width="8" height="30" rx="2" fill="#8a5a3a" stroke="#2b2340" stroke-width="2.5"/><circle cx="30" cy="34" r="22" fill="#5fae4a" stroke="#2b2340" stroke-width="2.5"/><circle cx="20" cy="30" r="8" fill="#7cc561"/><circle cx="38" cy="44" r="5" fill="#4a9a3a"/></svg><svg class="deco tree sm" style="right:12%;bottom:47.5%" viewBox="0 0 50 90" aria-hidden="true"><rect x="21" y="66" width="8" height="24" rx="2" fill="#8a5a3a" stroke="#2b2340" stroke-width="2.5"/><path d="M25 4L4 46h12L6 70h38L34 46h12z" fill="#3f9a5a" stroke="#2b2340" stroke-width="2.5" stroke-linejoin="round"/><path d="M25 4L46 46H34l10 24H25z" fill="#2f8049"/><path d="M25 4L4 46h12L6 70h38L34 46h12z" fill="none" stroke="#2b2340" stroke-width="2.5" stroke-linejoin="round"/></svg><svg class="deco tree sm" style="right:17%;bottom:47%" viewBox="0 0 60 80" aria-hidden="true"><rect x="26" y="50" width="8" height="30" rx="2" fill="#8a5a3a" stroke="#2b2340" stroke-width="2.5"/><circle cx="30" cy="34" r="22" fill="#5fae4a" stroke="#2b2340" stroke-width="2.5"/><circle cx="20" cy="30" r="8" fill="#7cc561"/><circle cx="38" cy="44" r="5" fill="#4a9a3a"/></svg><svg class="deco bush" style="left:27%;bottom:2%" viewBox="0 0 70 36" aria-hidden="true"><path d="M4 34a12 12 0 0 1 10-18 14 14 0 0 1 24-8 13 13 0 0 1 22 8 10 10 0 0 1 6 18z" fill="#6cbf4e" stroke="#2b2340" stroke-width="2.5" stroke-linejoin="round"/><circle cx="22" cy="18" r="3" fill="#ff7aa8"/><circle cx="46" cy="16" r="3" fill="#ffd23f"/></svg><svg class="deco bush" style="right:28%;bottom:3%" viewBox="0 0 70 36" aria-hidden="true"><path d="M4 34a12 12 0 0 1 10-18 14 14 0 0 1 24-8 13 13 0 0 1 22 8 10 10 0 0 1 6 18z" fill="#6cbf4e" stroke="#2b2340" stroke-width="2.5" stroke-linejoin="round"/><circle cx="22" cy="18" r="3" fill="#ff7aa8"/><circle cx="46" cy="16" r="3" fill="#ffd23f"/></svg><svg class="deco bush" style="left:8%;bottom:44.5%" viewBox="0 0 70 36" aria-hidden="true"><path d="M4 34a12 12 0 0 1 10-18 14 14 0 0 1 24-8 13 13 0 0 1 22 8 10 10 0 0 1 6 18z" fill="#6cbf4e" stroke="#2b2340" stroke-width="2.5" stroke-linejoin="round"/><circle cx="22" cy="18" r="3" fill="#ff7aa8"/><circle cx="46" cy="16" r="3" fill="#ffd23f"/></svg><svg class="deco bush" style="right:9%;bottom:44%" viewBox="0 0 70 36" aria-hidden="true"><path d="M4 34a12 12 0 0 1 10-18 14 14 0 0 1 24-8 13 13 0 0 1 22 8 10 10 0 0 1 6 18z" fill="#6cbf4e" stroke="#2b2340" stroke-width="2.5" stroke-linejoin="round"/><circle cx="22" cy="18" r="3" fill="#ff7aa8"/><circle cx="46" cy="16" r="3" fill="#ffd23f"/></svg><svg class="deco flower" style="left:33%;bottom:6%" viewBox="0 0 20 34" aria-hidden="true"><path d="M10 34V14" stroke="#3f8a35" stroke-width="2.5"/><path d="M10 26c-5-1-7-4-7-6 4 0 6 2 7 6z" fill="#5fae4a"/><g fill="#ff7aa8" stroke="#2b2340" stroke-width="1.5"><circle cx="10" cy="5" r="4"/><circle cx="15" cy="10" r="4"/><circle cx="10" cy="15" r="4"/><circle cx="5" cy="10" r="4"/></g><circle cx="10" cy="10" r="3" fill="#ffd23f" stroke="#2b2340" stroke-width="1.5"/></svg><svg class="deco flower" style="left:38%;bottom:2%" viewBox="0 0 20 34" aria-hidden="true"><path d="M10 34V14" stroke="#3f8a35" stroke-width="2.5"/><path d="M10 26c-5-1-7-4-7-6 4 0 6 2 7 6z" fill="#5fae4a"/><g fill="#fff" stroke="#2b2340" stroke-width="1.5"><circle cx="10" cy="5" r="4"/><circle cx="15" cy="10" r="4"/><circle cx="10" cy="15" r="4"/><circle cx="5" cy="10" r="4"/></g><circle cx="10" cy="10" r="3" fill="#ffd23f" stroke="#2b2340" stroke-width="1.5"/></svg><svg class="deco flower" style="left:44%;bottom:7%" viewBox="0 0 20 34" aria-hidden="true"><path d="M10 34V14" stroke="#3f8a35" stroke-width="2.5"/><path d="M10 26c-5-1-7-4-7-6 4 0 6 2 7 6z" fill="#5fae4a"/><g fill="#ffb347" stroke="#2b2340" stroke-width="1.5"><circle cx="10" cy="5" r="4"/><circle cx="15" cy="10" r="4"/><circle cx="10" cy="15" r="4"/><circle cx="5" cy="10" r="4"/></g><circle cx="10" cy="10" r="3" fill="#ffd23f" stroke="#2b2340" stroke-width="1.5"/></svg><svg class="deco flower" style="left:56%;bottom:3%" viewBox="0 0 20 34" aria-hidden="true"><path d="M10 34V14" stroke="#3f8a35" stroke-width="2.5"/><path d="M10 26c-5-1-7-4-7-6 4 0 6 2 7 6z" fill="#5fae4a"/><g fill="#ff7aa8" stroke="#2b2340" stroke-width="1.5"><circle cx="10" cy="5" r="4"/><circle cx="15" cy="10" r="4"/><circle cx="10" cy="15" r="4"/><circle cx="5" cy="10" r="4"/></g><circle cx="10" cy="10" r="3" fill="#ffd23f" stroke="#2b2340" stroke-width="1.5"/></svg><svg class="deco flower" style="left:62%;bottom:8%" viewBox="0 0 20 34" aria-hidden="true"><path d="M10 34V14" stroke="#3f8a35" stroke-width="2.5"/><path d="M10 26c-5-1-7-4-7-6 4 0 6 2 7 6z" fill="#5fae4a"/><g fill="#b388ff" stroke="#2b2340" stroke-width="1.5"><circle cx="10" cy="5" r="4"/><circle cx="15" cy="10" r="4"/><circle cx="10" cy="15" r="4"/><circle cx="5" cy="10" r="4"/></g><circle cx="10" cy="10" r="3" fill="#ffd23f" stroke="#2b2340" stroke-width="1.5"/></svg><svg class="deco flower" style="left:67%;bottom:2.5%" viewBox="0 0 20 34" aria-hidden="true"><path d="M10 34V14" stroke="#3f8a35" stroke-width="2.5"/><path d="M10 26c-5-1-7-4-7-6 4 0 6 2 7 6z" fill="#5fae4a"/><g fill="#fff" stroke="#2b2340" stroke-width="1.5"><circle cx="10" cy="5" r="4"/><circle cx="15" cy="10" r="4"/><circle cx="10" cy="15" r="4"/><circle cx="5" cy="10" r="4"/></g><circle cx="10" cy="10" r="3" fill="#ffd23f" stroke="#2b2340" stroke-width="1.5"/></svg><svg class="deco flower" style="left:3%;bottom:47%" viewBox="0 0 20 34" aria-hidden="true"><path d="M10 34V14" stroke="#3f8a35" stroke-width="2.5"/><path d="M10 26c-5-1-7-4-7-6 4 0 6 2 7 6z" fill="#5fae4a"/><g fill="#ffb347" stroke="#2b2340" stroke-width="1.5"><circle cx="10" cy="5" r="4"/><circle cx="15" cy="10" r="4"/><circle cx="10" cy="15" r="4"/><circle cx="5" cy="10" r="4"/></g><circle cx="10" cy="10" r="3" fill="#ffd23f" stroke="#2b2340" stroke-width="1.5"/></svg><svg class="deco flower" style="right:3%;bottom:48%" viewBox="0 0 20 34" aria-hidden="true"><path d="M10 34V14" stroke="#3f8a35" stroke-width="2.5"/><path d="M10 26c-5-1-7-4-7-6 4 0 6 2 7 6z" fill="#5fae4a"/><g fill="#b388ff" stroke="#2b2340" stroke-width="1.5"><circle cx="10" cy="5" r="4"/><circle cx="15" cy="10" r="4"/><circle cx="10" cy="15" r="4"/><circle cx="5" cy="10" r="4"/></g><circle cx="10" cy="10" r="3" fill="#ffd23f" stroke="#2b2340" stroke-width="1.5"/></svg><svg class="deco flower" style="left:21%;bottom:45%" viewBox="0 0 20 34" aria-hidden="true"><path d="M10 34V14" stroke="#3f8a35" stroke-width="2.5"/><path d="M10 26c-5-1-7-4-7-6 4 0 6 2 7 6z" fill="#5fae4a"/><g fill="#fff" stroke="#2b2340" stroke-width="1.5"><circle cx="10" cy="5" r="4"/><circle cx="15" cy="10" r="4"/><circle cx="10" cy="15" r="4"/><circle cx="5" cy="10" r="4"/></g><circle cx="10" cy="10" r="3" fill="#ffd23f" stroke="#2b2340" stroke-width="1.5"/></svg><svg class="deco flower" style="right:22%;bottom:44%" viewBox="0 0 20 34" aria-hidden="true"><path d="M10 34V14" stroke="#3f8a35" stroke-width="2.5"/><path d="M10 26c-5-1-7-4-7-6 4 0 6 2 7 6z" fill="#5fae4a"/><g fill="#ff7aa8" stroke="#2b2340" stroke-width="1.5"><circle cx="10" cy="5" r="4"/><circle cx="15" cy="10" r="4"/><circle cx="10" cy="15" r="4"/><circle cx="5" cy="10" r="4"/></g><circle cx="10" cy="10" r="3" fill="#ffd23f" stroke="#2b2340" stroke-width="1.5"/></svg><div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div><div class="grass-tuft"></div>
     <div id="forts"></div>
     <div class="center" id="center"></div>
     <div class="fx" id="fx"></div>
@@ -665,6 +678,7 @@ const ITEMS = {
   potion:    { ic: "❤️", name: "Potion", say: "+1 heart for your fort", col: "#ffb3cb" },
   oops:      { ic: "😅", name: "Oops", say: "Nothing this time!", col: "#e4def0" },
 };
+for (const k in ITEMS) ITEMS[k].k = k;
 const WHEEL = ["cannon", "shield", "bomb", "potion", "cannon", "poison", "lightning", "shield", "cannon", "potion", "poison", "oops"];
 const WHEEL_REVENGE = ["cannon", "bomb", "poison", "cannon", "lightning", "oops", "cannon", "poison", "bomb", "cannon"];
 
@@ -725,99 +739,31 @@ function setLabel(set) {
 /* =====================================================================
    PICTURES: fort, ruins, wheel
    ===================================================================== */
+const TEAM_ART = { "#e0457b": "pink", "#2563c9": "blue", "#178a5c": "green", "#e0661b": "orange" };
+const art = (color) => TEAM_ART[String(color).toLowerCase()] || "pink";
+const IMG = (n) => `img/${n}.webp`;
 function fortSVG(color, st) {
   // st: { dmg: 0 none · 1 a few cracks · 2 many cracks + a broken tower, fire: last heart }
   st = st || {};
-  const ink = "#2b2340", lt = "#e4deee", md = "#cbc2db", dk = "#a89dbd", glow = "#ffd65c";
-  const roofD = mixHex(color, "#000000", .3), roofL = mixHex(color, "#ffffff", .3), wood = "#7a4f32";
-  const bat = (x, y, w, f) => { let d = ""; for (let k = 0; k + 7 <= w; k += 12) d += `<rect x="${x + k}" y="${y - 9}" width="7" height="10" fill="${f || lt}" stroke="${ink}" stroke-width="2.5"/>`; return d; };
-  // bricks: short staggered lines on a wall face
-  const bricks = (x0, y0, w, h, step) => { let d = ""; for (let y = y0 + step, r = 0; y < y0 + h - 4; y += step, r++) { d += `M${x0} ${y}h${w}`; for (let x = x0 + (r % 2 ? 9 : 18); x < x0 + w - 4; x += 18) d += `M${x} ${y}v${-step}`; } return `<path d="${d}" stroke="${ink}" stroke-width="1.6" opacity=".2" fill="none"/>`; };
+  const c = art(color), dmg = Math.max(0, Math.min(2, st.dmg || 0));
+  // little soldiers stand behind the middle wall; pose pictures swap with the fort's cheer / ouch / flee class
   const soldier = (x, k) => `<g class="sol s${k}"><g transform="translate(${x} 0)">
-      <g class="aup"><path d="M-6 66l-8-14M6 66l8-14" stroke="${ink}" stroke-width="3" stroke-linecap="round"/><circle cx="-14" cy="51" r="3" fill="#f6c99a" stroke="${ink}" stroke-width="1.8"/><circle cx="14" cy="51" r="3" fill="#f6c99a" stroke="${ink}" stroke-width="1.8"/></g>
-      <g class="ahd"><path d="M-6 66l-6-9 5-6M6 66l6-9-5-6" stroke="${ink}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>
-      <rect x="-7" y="60" width="14" height="22" rx="4" fill="${color}" stroke="${ink}" stroke-width="2.5"/>
-      <circle cy="53" r="7" fill="#f6c99a" stroke="${ink}" stroke-width="2.5"/>
-      <circle cx="-2.6" cy="54" r="1.3" fill="${ink}"/><circle cx="2.6" cy="54" r="1.3" fill="${ink}"/>
-      <path d="M-8.5 51a8.5 8 0 0 1 17 0z" fill="#9a93ad" stroke="${ink}" stroke-width="2.2"/>
-      <path d="M0 43v-5" stroke="${color}" stroke-width="4" stroke-linecap="round"/>
-    </g></g>`;
-  const crack = (d) => `<path d="${d}" fill="none" stroke="${ink}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`;
-  const flame = (x, y, s) => `<g class="fire" transform="translate(${x} ${y}) scale(${s})"><g class="fl">
-      <path d="M0 0c-12 0-16-10-10-20 2 6 6 6 6 2 0-8 4-14 10-20 0 8 4 10 6 6 6 8 6 16 2 22-2 6-8 10-14 10z" fill="#ff7a1a" stroke="${ink}" stroke-width="2.4" stroke-linejoin="round"/>
-      <path d="M1-3c-6 0-8-6-4-11 1 3 3 3 3 0 0-4 2-7 5-10 0 5 2 6 3 4 3 4 3 9 0 12-1 3-4 5-7 5z" fill="#ffd23f"/></g>
-      <circle class="fsmk" cx="4" cy="-30" r="7" fill="rgba(110,100,120,.55)"/><circle class="fsmk f2" cx="0" cy="-30" r="6" fill="rgba(110,100,120,.5)"/></g>`;
-  const dmg = st.dmg || 0;
-  // right tower: full battlements, or a broken top when badly hit
-  const rTower = dmg >= 2
-    ? `<path d="M154 170V72l8 2 6-10 8 12 6-4 4 8 6-6 6 4v92z" fill="${lt}" stroke="${ink}" stroke-width="3.5" stroke-linejoin="round"/>
-       <path d="M186 170V78l6-6 6 4v94z" fill="${md}"/><path d="M154 170V72l8 2 6-10 8 12 6-4 4 8 6-6 6 4v92z" fill="none" stroke="${ink}" stroke-width="3.5" stroke-linejoin="round"/>`
-    : `<rect x="154" y="66" width="44" height="104" rx="3" fill="${lt}" stroke="${ink}" stroke-width="3.5"/>
-       <rect x="186" y="68" width="10.5" height="100.5" fill="${md}"/>${bat(155, 66, 42)}`;
-  return `<svg viewBox="0 0 220 180" aria-hidden="true">
-    <ellipse cx="110" cy="173" rx="106" ry="8" fill="rgba(43,35,64,.2)"/>
-    ${soldier(86, 0)}${soldier(110, 1)}${soldier(134, 2)}
-    <rect x="58" y="78" width="104" height="92" fill="${md}" stroke="${ink}" stroke-width="3.5"/>
-    <rect x="58" y="78" width="104" height="10" fill="${dk}" opacity=".55"/>
-    ${bricks(60, 88, 100, 82, 12)}
-    ${bat(60, 78, 100, md)}
-    <path d="M64 92h92v18H64z" fill="${color}" stroke="${ink}" stroke-width="3"/>
-    <path d="M64 92h92v5H64z" fill="${roofL}" opacity=".7"/>
-    <path d="M70 110l8 12 8-12M134 110l8 12 8-12" fill="${color}" stroke="${ink}" stroke-width="3" stroke-linejoin="round"/>
-    <circle cx="110" cy="101" r="6" fill="${glow}" stroke="${ink}" stroke-width="2.2"/>
-    <rect x="16" y="52" width="50" height="118" rx="3" fill="${lt}" stroke="${ink}" stroke-width="3.5"/>
-    <rect x="54" y="54" width="10.5" height="114.5" fill="${md}"/>
-    ${bricks(18, 56, 36, 112, 13)}
-    <rect x="31" y="80" width="16" height="24" rx="8" fill="${glow}" stroke="${ink}" stroke-width="3"/>
-    <path d="M39 80v24M31 92h16" stroke="${ink}" stroke-width="2"/>
-    <rect x="33" y="82" width="5" height="9" rx="2.5" fill="#fff6c9"/>
-    <path d="M9 56L41 22l32 34z" fill="${color}" stroke="${ink}" stroke-width="3.5" stroke-linejoin="round"/>
-    <path d="M41 22l32 34H47z" fill="${roofD}"/>
-    <path d="M9 56L41 22l32 34z" fill="none" stroke="${ink}" stroke-width="3.5" stroke-linejoin="round"/>
-    <path d="M22 44h30M16 50h46M31 33h17" stroke="${ink}" stroke-width="1.8" opacity=".3"/>
-    <path d="M41 23V3" stroke="${ink}" stroke-width="3.5" stroke-linecap="round"/>
-    <path class="flag" d="M43 3h34l-8 9 8 9H43z" fill="${color}" stroke="${ink}" stroke-width="3" stroke-linejoin="round"/>
-    ${rTower}
-    ${bricks(156, 72, 30, 96, 13)}
-    <rect x="168" y="96" width="14" height="21" rx="7" fill="${glow}" stroke="${ink}" stroke-width="3"/>
-    <path d="M175 96v21" stroke="${ink}" stroke-width="2"/>
-    ${dmg >= 2 ? "" : `<path d="M176 57V38" stroke="${ink}" stroke-width="3" stroke-linecap="round"/>
-    <path class="flag" d="M178 38h22l-6 7 6 7h-22z" fill="${color}" stroke="${ink}" stroke-width="2.6" stroke-linejoin="round"/>`}
-    <g class="barrel"><rect x="150" y="122" width="54" height="16" rx="7" fill="#3a3150" stroke="${ink}" stroke-width="3"/><rect x="196" y="119" width="9" height="22" rx="3" fill="#3a3150" stroke="${ink}" stroke-width="3"/><path d="M156 126h40" stroke="#6d6385" stroke-width="2.5" stroke-linecap="round"/></g>
-    <circle cx="160" cy="142" r="11" fill="${wood}" stroke="${ink}" stroke-width="3"/><circle cx="160" cy="142" r="3" fill="${ink}"/>
-    <path d="M88 170v-35a22 22 0 0 1 44 0v35z" fill="#5a3a26" stroke="${ink}" stroke-width="3.5"/>
-    <path d="M93 170v-34a17 17 0 0 1 34 0v34z" fill="${wood}"/>
-    <path d="M101 170v-44M110 170v-50M119 170v-44" stroke="${ink}" stroke-width="2" opacity=".45"/>
-    <path d="M96 144c2-3 2-6 0-9M114 156c2-3 2-6 0-9M123 140c-2-3-2-6 0-9" stroke="#3d2618" stroke-width="1.5" fill="none" opacity=".6"/>
-    <path d="M93 142h34M93 158h34" stroke="#3a3150" stroke-width="3.5"/>
-    <circle cx="97" cy="142" r="1.8" fill="#d8d0e6"/><circle cx="123" cy="142" r="1.8" fill="#d8d0e6"/><circle cx="97" cy="158" r="1.8" fill="#d8d0e6"/><circle cx="123" cy="158" r="1.8" fill="#d8d0e6"/>
-    ${dmg >= 1 ? crack("M24 120l7 6-4 8 8 5-3 9") + crack("M72 126l6-5 5 6 7-4") + crack("M146 150l-6-6 4-6-5-5") : ""}
-    ${dmg >= 2 ? crack("M58 66l-6 10 5 6-7 10 4 8") + crack("M96 88l4 8-5 6 6 7") + crack("M162 80l8 10-4 8 7 6-3 10") + crack("M30 150l8-6 6 4")
-      + `<g fill="${md}" stroke="${ink}" stroke-width="2.4"><path d="M170 164l8-7 9 3 2 9h-19z"/><path d="M190 168l5-6 7 2 1 6z"/><path d="M60 166l6-5 7 3v4z"/></g>` : ""}
-    ${st.fire ? flame(38, 50, 1) + flame(170, dmg >= 2 ? 72 : 60, .75) : ""}
+      <image class="pst" href="${IMG(`sol-${c}-stand`)}" x="-23" y="100" width="46" height="59"/>
+      <image class="aup" href="${IMG(`sol-${c}-cheer`)}" x="-23" y="100" width="46" height="59"/>
+      <image class="ahd" href="${IMG(`sol-${c}-ouch`)}" x="-23" y="100" width="46" height="59"/></g></g>`;
+  const flame = (x, y, s) => `<g class="fire" transform="translate(${x} ${y}) scale(${s})"><g class="fl"><image href="${IMG("fx-flame")}" x="-28" y="-60" width="56" height="60"/></g>
+      <image class="fsmk" href="${IMG("fx-smoke")}" x="-12" y="-86" width="24" height="24"/></g>`;
+  return `<svg viewBox="0 0 240 272" aria-hidden="true">
+    <ellipse cx="120" cy="266" rx="112" ry="7" fill="rgba(43,35,64,.2)"/>
+    ${soldier(94, 0)}${soldier(117, 1)}${soldier(140, 2)}
+    <image href="${IMG(`fort-${c}-${dmg}`)}" x="0" y="0" width="240" height="270"/>
+    ${st.fire ? flame(64, 66, .85) + flame(184, 104, .75) : ""}
   </svg>`;
 }
 function ruinSVG(color) {
-  const ink = "#2b2340", lt = "#d6cfe2", md = "#bdb4cf", dk = "#9d93b2", roofD = mixHex(color, "#000000", .3);
-  return `<svg class="ruin" viewBox="0 0 220 180" aria-hidden="true">
-    <ellipse cx="110" cy="173" rx="106" ry="8" fill="rgba(43,35,64,.2)"/>
-    <path d="M16 170V104l10-8 8 10 10-14 8 9 14-5v74z" fill="${lt}" stroke="${ink}" stroke-width="3.5" stroke-linejoin="round"/>
-    <path d="M54 170V100l12-4v74z" fill="${md}"/>
-    <path d="M16 170V104l10-8 8 10 10-14 8 9 14-5v74z" fill="none" stroke="${ink}" stroke-width="3.5" stroke-linejoin="round"/>
-    <rect x="31" y="118" width="16" height="22" rx="8" fill="#3a3150" stroke="${ink}" stroke-width="3"/>
-    <path d="M58 170v-30l14 6 12-10 16 8 14-6 18 10 16-4 14 8v18z" fill="${md}" stroke="${ink}" stroke-width="3.5" stroke-linejoin="round"/>
-    <path d="M154 170v-46l12 6 10-12 12 10 10-4v46z" fill="${lt}" stroke="${ink}" stroke-width="3.5" stroke-linejoin="round"/>
-    <path d="M187 170v-50l11-4v54z" fill="${md}"/>
-    <path d="M154 170v-46l12 6 10-12 12 10 10-4v46z" fill="none" stroke="${ink}" stroke-width="3.5" stroke-linejoin="round"/>
-    <path d="M20 128h30M20 146h40M60 156h90M158 140h26M158 156h30" stroke="${ink}" stroke-width="1.6" opacity=".22"/>
-    <path d="M80 170l10-24 22 4 6 20z" fill="${color}" stroke="${ink}" stroke-width="3" stroke-linejoin="round"/>
-    <path d="M90 146l22 4 6 20h-10z" fill="${roofD}"/>
-    <path d="M80 170l10-24 22 4 6 20z" fill="none" stroke="${ink}" stroke-width="3" stroke-linejoin="round"/>
-    <g fill="${md}" stroke="${ink}" stroke-width="2.5"><rect x="64" y="156" width="18" height="12" rx="3" transform="rotate(-12 73 162)"/><rect x="122" y="158" width="15" height="11" rx="3" transform="rotate(18 129 163)"/><rect x="140" y="160" width="13" height="10" rx="3"/><rect x="34" y="160" width="14" height="10" rx="3" transform="rotate(25 41 165)"/><rect x="196" y="161" width="12" height="9" rx="3" transform="rotate(-20 202 165)"/></g>
-    <g fill="${dk}"><circle cx="58" cy="168" r="3"/><circle cx="150" cy="168" r="2.5"/><circle cx="112" cy="171" r="2.5"/></g>
-    <path d="M142 166l30-26" stroke="${ink}" stroke-width="3.5" stroke-linecap="round"/>
-    <path d="M172 140l16 10-6 9-16-8z" fill="${color}" stroke="${ink}" stroke-width="2.6" stroke-linejoin="round" opacity=".9"/>
-    <path d="M28 150l12-10M170 150l10-8M24 120l8 6-4 8" stroke="${ink}" stroke-width="2" opacity=".4" fill="none"/>
+  return `<svg class="ruin" viewBox="0 0 240 272" aria-hidden="true">
+    <ellipse cx="120" cy="266" rx="112" ry="7" fill="rgba(43,35,64,.2)"/>
+    <image href="${IMG(`ruin-${art(color)}`)}" x="0" y="74" width="240" height="196"/>
   </svg>`;
 }
 function wheelSVG(slices) {
@@ -827,7 +773,7 @@ function wheelSVG(slices) {
   slices.forEach((k, i) => {
     const a0 = i * seg, a1 = a0 + seg, [x0, y0] = pt(a0, R), [x1, y1] = pt(a1, R), [tx, ty] = pt(a0 + seg / 2, R * .66);
     out += `<path d="M110 110L${x0.toFixed(2)} ${y0.toFixed(2)}A${R} ${R} 0 0 1 ${x1.toFixed(2)} ${y1.toFixed(2)}Z" fill="${ITEMS[k].col}" stroke="#2b2340" stroke-width="2.5"/>`
-      + `<text x="${tx.toFixed(2)}" y="${ty.toFixed(2)}" font-size="${n > 10 ? 24 : 27}" text-anchor="middle" dominant-baseline="central" transform="rotate(${(a0 + seg / 2).toFixed(2)} ${tx.toFixed(2)} ${ty.toFixed(2)})">${ITEMS[k].ic}</text>`;
+      + `<image href="${IMG("item-" + k)}" x="${(tx - (n > 10 ? 13 : 15)).toFixed(2)}" y="${(ty - (n > 10 ? 13 : 15)).toFixed(2)}" width="${n > 10 ? 26 : 30}" height="${n > 10 ? 26 : 30}" transform="rotate(${(a0 + seg / 2).toFixed(2)} ${tx.toFixed(2)} ${ty.toFixed(2)})"/>`;
   });
   const dots = Array.from({ length: n }, (_, i) => { const [x, y] = pt(i * seg, R + 5); return `<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="3.4" fill="#ffc93c" stroke="#2b2340" stroke-width="1.5"/>`; }).join("");
   return `<svg class="wheel" viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="109" fill="#2b2340"/>${out}${dots}<circle cx="110" cy="110" r="16" fill="#fff" stroke="#2b2340" stroke-width="4"/><circle cx="110" cy="110" r="6" fill="#ef5b2a"/></svg>`;
@@ -862,7 +808,7 @@ function heartsHTML(t, mark) {
   let s = "";
   for (let k = 0; k < S.hearts; k++) {
     const on = k < t.hp, cls = mark && mark.lost && k >= t.hp && k < t.hp + mark.lost ? " pop" : mark && mark.gain && on && k >= t.hp - mark.gain ? " gain" : "";
-    s += `<span class="h${on ? "" : " off"}${cls}">❤️</span>`;
+    s += `<span class="h${on ? "" : " off"}${cls}"><img src="${IMG(on ? "fx-heart" : "fx-heart-off")}" alt=""></span>`;
   }
   return s;
 }
@@ -925,7 +871,7 @@ function renderCenter() {
     const w = c.querySelector(".wheel"); w.style.transition = "none"; w.style.transform = `rotate(${S.rot}deg)`;
   } else if (S.phase === "target") {
     const it = ITEMS[S.item], tg = targetsFor(S.turn);
-    c.innerHTML = `${head}<div class="prize"><span class="chip" style="--ic:${it.col}"><span class="e">${it.ic}</span>${esc(it.name)}</span></div>
+    c.innerHTML = `${head}<div class="prize"><span class="chip" style="--ic:${it.col}"><img class="e" src="${IMG("item-" + it.k)}" alt="">${esc(it.name)}</span></div>
       <p class="csay">${it.dmg ? `−${it.dmg} heart${it.dmg > 1 ? "s" : ""}! ` : ""}Choose a fort to ${S.item === "poison" ? "poison" : "fire at"}:</p>
       <div class="targets">${tg.map(j => { const o = S.teams[j]; return `<button class="pick" data-j="${j}" style="${teamStyle(o.color)}">${kbd(j + 1)}${esc(o.name)}<small>${"❤️".repeat(o.hp)}${o.shield ? " · 🛡️" + o.shield : ""}</small></button>`; }).join("")}</div>
       ${prefs.pick && tg.length > 1 ? `<div class="autopick" id="autoPick"><b id="apSec">${prefs.pick}</b><div class="timer"><i id="apBar"></i></div></div>` : ""}
@@ -935,7 +881,7 @@ function renderCenter() {
       <button class="btn-big cbtn" id="cMain">Next team${kbd("Space")}</button>`;
   } else if (S.phase === "busy") {
     const it = S.item && ITEMS[S.item];
-    c.innerHTML = `${head}${it ? `<div class="prize"><span class="chip" style="--ic:${it.col}"><span class="e">${it.ic}</span>${esc(it.name)}</span></div><p class="cnote">${esc(it.say)}</p>` : ""}`;
+    c.innerHTML = `${head}${it ? `<div class="prize"><span class="chip" style="--ic:${it.col}"><img class="e" src="${IMG("item-" + it.k)}" alt="">${esc(it.name)}</span></div><p class="cnote">${esc(it.say)}</p>` : ""}`;
   } else {
     c.innerHTML = head;
   }
@@ -1190,7 +1136,7 @@ function boom(at, kind) {
   let smk = "";
   for (let k = 0; k < 7; k++) { const a = (k / 7) * Math.PI * 2 + Math.random() * .5, r = 30 + Math.random() * 50;
     smk += `<span class="bsmk" style="--dx:${(Math.cos(a) * r).toFixed(0)}px;--dy:${(Math.sin(a) * r * .6 - 50).toFixed(0)}px;--d:${(.25 + Math.random() * .2).toFixed(2)}s"></span>`; }
-  const d = fxEl("boom " + (kind || ""), at, `<span class="fball"></span>${smk}<i></i><b>💥</b>`);
+  const d = fxEl("boom " + (kind || ""), at, `<span class="fball"></span>${smk}<i></i><b><img src="${IMG("fx-boom")}" alt=""></b>`);
   setTimeout(() => d.remove(), 2000);
 }
 function sparks(at) {
@@ -1208,10 +1154,11 @@ function dust(at, w) {
     setTimeout(() => d.remove(), 1700);
   }
 }
+const SHOT_IMG = { "💣": "item-cannon", "💥": "item-bomb", "☠️": "item-poison", "🧪": "item-poison", "⚡": "item-lightning" };
 // A cannonball (or bomb / poison bottle) flies in an arc from one fort to another
 function fly(from, to, ch, kind, ms) {
   return new Promise(res => {
-    const d = fxEl("shot " + (kind || "")); d.textContent = ch;
+    const d = fxEl("shot " + (kind || "")); const pic = kind === "big" ? "item-bomb" : SHOT_IMG[ch]; d.innerHTML = pic ? `<img src="${IMG(pic)}" alt="">` : ch;
     const dist = Math.hypot(to.x - from.x, to.y - from.y), h = Math.max(90, dist * .38);
     const dur = reduced() ? 60 : (ms || 1000), t0 = performance.now();
     let lastPuff = 0;
@@ -1495,7 +1442,7 @@ function introSlides() {
   const h = (n, of) => Array.from({ length: of }, (_, k) => `<span class="h${k < n ? "" : " off"}">❤️</span>`).join("");
   const art1 = `<div class="art-forts"><div>${fortSVG("#e0457b")}<div class="hearts">${h(hp, hp)}</div></div><div>${fortSVG("#2563c9").replace("<svg", '<svg class="r"')}<div class="hearts">${h(hp, hp)}</div></div></div>`;
   const art2 = `<div class="wheel-wrap idle" style="width:min(260px,34vh)">${PIN}${wheelSVG(WHEEL)}</div>`;
-  const art3 = `<div class="items-list">${["cannon", "bomb", "lightning", "poison", "shield", "potion", "oops"].map(k => `<div><b>${ITEMS[k].ic}</b><span><strong>${ITEMS[k].name}</strong>${ITEMS[k].say}</span></div>`).join("")}</div>`;
+  const art3 = `<div class="items-list">${["cannon", "bomb", "lightning", "poison", "shield", "potion", "oops"].map(k => `<div><b><img src="${IMG("item-" + k)}" alt=""></b><span><strong>${ITEMS[k].name}</strong>${ITEMS[k].say}</span></div>`).join("")}</div>`;
   const art4 = `<svg viewBox="0 0 420 200"><g transform="translate(0 40) scale(.7)">${ruinSVG("#e0457b").replace(/^<svg[^>]*>|<\/svg>\s*$/g, "")}</g>
     <text x="80" y="48" font-size="40" text-anchor="middle">👻</text>
     <g transform="translate(270 40) scale(.68)"><g transform="translate(220 0) scale(-1 1)">${fortSVG("#2563c9").replace(/^<svg[^>]*>|<\/svg>\s*$/g, "")}</g></g>
