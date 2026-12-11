@@ -16,13 +16,18 @@
   --bg: #fff8ec; --card: #fff; --ink: #2d2a32; --muted: #7a7380; --line: #eadfce;
   --orange: #e56b1c; --orange-l: #fde7d6; --good: #188f61; --good-l: #dcf3e8; --bad: #cf3446; --bad-l: #fbe0e4;
   --blue: #2563c9; --blue-l: #e2ecfb;
+  --navy: #2b2f4a; --cream: #fff3dc;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: var(--bg) url(img/bg-page.webp) center bottom / cover no-repeat; pointer-events: none; }
 body { margin: 0; background: var(--bg); color: var(--ink); font-family: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 18px; line-height: 1.45; -webkit-text-size-adjust: 100%; }
-main { max-width: 860px; margin: 0 auto; padding: 24px 16px 120px; }
+main { max-width: 980px; margin: 0 auto; padding: 24px 16px 120px; }
 a { color: var(--blue); }
-h1 { color: var(--orange); margin: 0; font-size: 1.9em; line-height: 1.15; }
+h1 { margin: 0; font-size: 2.6em; line-height: 1.1; font-weight: 900; color: var(--orange); -webkit-text-stroke: 9px var(--navy); paint-order: stroke fill; text-shadow: 0 5px 0 var(--navy); letter-spacing: .01em; }
+h1 .hub-logo { display: block; width: min(440px, 80vw); height: auto; margin: -6px 0 2px -8px; }
+h2 { font-weight: 900; color: var(--navy); }
+h2 .n { display: inline-grid; place-items: center; width: 1.6em; height: 1.6em; margin-right: 8px; border-radius: 50%; background: var(--orange); color: #fff; border: 3px solid var(--navy); font-size: .85em; vertical-align: 1px; }
 h2 { font-size: 1.15em; margin: 28px 0 12px; }
 .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
 .top p { margin: 4px 0 0; color: var(--muted); }
@@ -33,20 +38,33 @@ nav button[aria-pressed="true"] { background: var(--orange); border-color: var(-
 .badge { display: inline-block; min-width: 1.5em; padding: 0 6px; margin-left: 6px; border-radius: 999px; background: var(--bad); color: #fff; font-size: .8em; text-align: center; }
 nav button[aria-pressed="true"] .badge { background: #fff; color: var(--orange); }
 button { font: inherit; }
-.btn { font-weight: 700; border: 0; border-radius: 14px; padding: 10px 18px; cursor: pointer; background: var(--orange); color: #fff; text-decoration: none; display: inline-block; text-align: center; }
-.btn.alt { background: var(--card); color: var(--ink); border: 2px solid var(--line); }
+.btn { font-weight: 800; border: 3px solid var(--navy); box-shadow: 0 3px 0 var(--navy); border-radius: 14px; padding: 10px 18px; cursor: pointer; background: var(--orange); color: #fff; text-decoration: none; display: inline-block; text-align: center; }
+.btn.alt { background: var(--card); color: var(--navy); }
 .btn.small { padding: 6px 12px; font-size: .9em; border-radius: 10px; }
 .btn:disabled { opacity: .5; cursor: default; }
-.games { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
-.game { text-align: left; border: 3px solid transparent; background: var(--card); border-radius: 20px; padding: 16px; cursor: pointer; box-shadow: 0 4px 0 rgba(0,0,0,.05), 0 8px 22px rgba(80,50,10,.07); color: inherit; display: flex; gap: 12px; align-items: center; }
-.game img, .game .ico { width: 56px; height: 56px; border-radius: 14px; flex: none; }
-.game .ico { display: grid; place-items: center; font-size: 30px; background: var(--orange-l); }
-.game b { display: block; font-size: 1.08em; }
-.game span { color: var(--muted); font-size: .85em; display: block; }
-.game[aria-pressed="true"] { border-color: var(--orange); }
+.games { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px; }
+.game { --c: #f4a261; position: relative; text-align: left; padding: 0; border: 4px solid var(--navy); background: var(--card); border-radius: 24px; cursor: pointer; color: inherit; overflow: hidden; box-shadow: 0 6px 0 var(--navy); transition: transform .15s ease, box-shadow .15s ease; display: flex; flex-direction: column; }
+.game:hover { transform: translateY(-3px); box-shadow: 0 9px 0 var(--navy); }
+.game:active { transform: translateY(3px); box-shadow: 0 3px 0 var(--navy); }
+.game .scene { position: relative; aspect-ratio: 16 / 9; background: var(--c) center / cover no-repeat; display: grid; place-items: center; border-bottom: 4px solid var(--navy); }
+.game .scene::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(255,255,255,.55), rgba(255,255,255,0) 70%); }
+.game .logo { position: relative; z-index: 1; max-width: 88%; max-height: 82%; filter: drop-shadow(0 4px 0 rgba(43,47,74,.25)); }
+.game .scene .ico { position: relative; z-index: 1; width: 72px; height: 72px; border-radius: 18px; margin-bottom: 6px; filter: drop-shadow(0 3px 0 rgba(43,47,74,.25)); }
+.game .scene .fake { position: relative; z-index: 1; display: grid; justify-items: center; }
+.game .fake b { font-size: 1.5em; padding: 0 8px; text-align: center; font-weight: 900; line-height: 1; color: #fff; letter-spacing: .01em; -webkit-text-stroke: 7px var(--navy); paint-order: stroke fill; text-shadow: 0 4px 0 var(--navy); }
+.game .info { padding: 10px 14px 12px; display: grid; gap: 6px; flex: 1; align-content: start; }
+.game .name { font-weight: 900; font-size: 1.05em; }
+.game .name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.game .note { color: var(--muted); font-size: .9em; line-height: 1.35; }
+.game .tags { display: flex; gap: 5px; flex-wrap: wrap; }
+.game .tags i { font-style: normal; font-weight: 800; font-size: .72em; padding: 2px 9px; border-radius: 999px; background: var(--cream); color: var(--navy); border: 2px solid var(--line); }
+.game[aria-pressed="true"] { border-color: var(--orange); box-shadow: 0 6px 0 #b4500f, 0 0 0 5px rgba(229,107,28,.25); }
+.game[aria-pressed="true"] .scene { border-color: var(--orange); }
+.game[aria-pressed="true"]::before { content: "✓"; position: absolute; top: 10px; right: 10px; z-index: 2; width: 36px; height: 36px; border-radius: 50%; background: var(--orange); color: #fff; font-weight: 900; font-size: 20px; display: grid; place-items: center; border: 3px solid #fff; }
 .game:disabled { opacity: .55; cursor: default; }
+@media (prefers-reduced-motion: reduce) { .game { transition: none; } }
 .rows { display: grid; gap: 10px; }
-.row { background: var(--card); border-radius: 16px; padding: 12px 14px; display: flex; gap: 12px; align-items: center; box-shadow: 0 2px 0 rgba(0,0,0,.04); }
+.row { background: var(--card); border-radius: 16px; padding: 12px 14px; display: flex; gap: 12px; align-items: center; border: 3px solid var(--line); }
 .row .grow { flex: 1; min-width: 0; }
 .row b { display: block; }
 .row small { color: var(--muted); display: block; }
@@ -58,11 +76,11 @@ button { font: inherit; }
 .filters [data-chips] { display: grid; gap: 8px; }
 .filters .chips { display: flex; gap: 6px; flex-wrap: wrap; }
 .chip { font-weight: 700; border: 2px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 5px 14px; cursor: pointer; font-size: .92em; }
-.chip[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: #fff; }
+.chip[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
 .filters input[type=search] { font: inherit; width: 100%; box-sizing: border-box; padding: 9px 14px; border-radius: 14px; border: 2px solid var(--line); background: var(--card); color: var(--ink); }
 .grp { font-size: .95em; color: var(--muted); margin: 16px 0 2px; font-weight: 800; }
 .grp:first-child, .prog:first-child { margin-top: 0; }
-.prog { font-size: 1.12em; font-weight: 800; color: var(--orange); margin: 26px 0 0; padding-bottom: 4px; border-bottom: 2px solid var(--line); }
+.prog { font-size: 1.12em; font-weight: 900; color: var(--orange); margin: 26px 0 0; padding-bottom: 4px; border-bottom: 2px solid var(--line); }
 .prog + .grp { margin-top: 8px; }
 .empty { color: var(--muted); background: var(--card); border-radius: 16px; padding: 16px; }
 .note { color: var(--muted); font-size: .9em; }
@@ -120,7 +138,7 @@ dialog textarea { width: 100%; min-height: 160px; font: 13px/1.4 ui-monospace, M
 <body>
 <main>
   <div class="top">
-    <div><h1>Game Library</h1><p>Pick a game, pick a question set, then play on the big screen.</p></div>
+    <div><h1><img class="hub-logo" src="img/logo-hub.webp" alt="Game Library" width="900" height="219"></h1><p>Pick a game, pick a question set, then play on the big screen.</p></div>
     <a class="back" href="../">← All apps</a>
   </div>
   <!-- Mục Duyệt + Chìa khoá ẩn từ 26/11 (Claude tự duyệt). Mở lại bằng link có đuôi #duyet -->
@@ -132,10 +150,10 @@ dialog textarea { width: 100%; min-height: 160px; font: 13px/1.4 ui-monospace, M
 
   <!-- CHƠI -->
   <section id="tab-play">
-    <h2>1. Choose a game</h2>
+    <h2><span class="n">1</span>Choose a game</h2>
     <div class="games" id="games"></div>
     <div id="pickSet" hidden>
-      <h2>2. Choose a question set</h2>
+      <h2><span class="n">2</span>Choose a question set</h2>
       <div class="filters" data-filters></div>
       <div class="rows" id="setRows"></div>
     </div>
@@ -226,41 +244,41 @@ const ls = {
 /* ---------- Game trong kho ---------- */
 // builtin: bộ câu hỏi có sẵn trong code của game (không nằm ở games/bo/)
 const GAMES = [
-  { id: "sea", name: "Sea Battle", note: "Answer right to fire at the enemy ships", icon: "../sea-battle/icon.svg", url: (id) => "../sea-battle/#bo=" + encodeURIComponent(id),
+  { id: "sea", name: "Sea Battle", note: "Answer right to fire at the enemy ships", short: "Answer right to fire at the enemy ships", tags: ["Look: Storybook sea"], color: "#4cc9f0", card: "img/card-sea.webp", logo: "img/logo-sea.webp", icon: "../sea-battle/icon.svg", url: (id) => "../sea-battle/#bo=" + encodeURIComponent(id),
     builtin: [
       { title: "Triangles · Grade 5", note: "Grade 5 triangles, auto-made questions with pictures", url: "../sea-battle/#triangles" },
       { title: "Angles · Grade 3", note: "Grade 3 angles, with angle and clock pictures", url: "../sea-battle/#angles" },
       { title: "My questions", note: "Questions you type in the game (saved on that device only)", url: "../sea-battle/#custom" },
     ] },
-  { id: "box", name: "Mystery Box", note: "Pick a box, answer right to open it", icon: "mystery-box/icon.svg", url: (id) => "mystery-box/#bo=" + encodeURIComponent(id),
+  { id: "box", name: "Mystery Box", note: "Pick a box, answer right to open it", short: "Pick a box, answer right to open it", tags: [], color: "#ffd6e0", card: "img/card-box.webp", logo: "img/logo-box.webp", icon: "mystery-box/icon.svg", url: (id) => "mystery-box/#bo=" + encodeURIComponent(id),
     builtin: [
       { title: "My questions", note: "Questions you type in the game (saved on that device only)", url: "mystery-box/#custom" },
     ] },
-  { id: "boat", name: "Boat Race", note: "Answer right to move your boat, first to the finish wins", icon: "boat-race/icon.svg", url: (id) => "boat-race/#bo=" + encodeURIComponent(id),
+  { id: "boat", name: "Boat Race", note: "Answer right to move your boat, first to the finish wins", short: "Answer right to move your boat. First to the finish wins", tags: [], color: "#8ecae6", card: "img/card-boat.webp", logo: "img/logo-boat.webp", icon: "boat-race/icon.svg", url: (id) => "boat-race/#bo=" + encodeURIComponent(id),
     builtin: [
       { title: "My questions", note: "Questions you type in the game (saved on that device only)", url: "boat-race/#custom" },
     ] },
-  { id: "bowl", name: "Bowling", note: "Answer right to bowl, aim and choose your power", icon: "bowling/icon.svg", url: (id) => "bowling/#bo=" + encodeURIComponent(id),
+  { id: "bowl", name: "Bowling", note: "Answer right to bowl, aim and choose your power", short: "Answer right to bowl: aim, then choose your power", tags: [], color: "#cdb4db", icon: "bowling/icon.svg", url: (id) => "bowling/#bo=" + encodeURIComponent(id),
     builtin: [
       { title: "My questions", note: "Questions you type in the game (saved on that device only)", url: "bowling/#custom" },
     ] },
-  { id: "land", name: "Land Explorers", note: "Pick a place, answer right to claim it; 100 / 200 / 300 points by question type", icon: "land-explorers/icon.svg", url: (id) => "land-explorers/#bo=" + encodeURIComponent(id),
+  { id: "land", name: "Land Explorers", note: "Pick a place, answer right to claim it; 100 / 200 / 300 points by question type", short: "Pick a place, answer right to claim it", tags: ["100 / 200 / 300 points", "Raid"], color: "#a7d8a0", card: "img/card-land.webp", logo: "img/logo-land.webp", icon: "land-explorers/icon.svg", url: (id) => "land-explorers/#bo=" + encodeURIComponent(id),
     builtin: [
       { title: "Area & Length Units · Grade 5", note: "Grade 5 units (m², ha, acre, km², km), auto-made questions with pictures", url: "land-explorers/#units" },
     ] },
-  { id: "mole", name: "Whack-a-Mole", note: "Pick a hole, answer right to whack the moles; 3 levels: Easy (Grade 1) · Medium · Hard", icon: "whack-a-mole/icon.svg", url: (id) => "whack-a-mole/#bo=" + encodeURIComponent(id),
+  { id: "mole", name: "Whack-a-Mole", note: "Pick a hole, answer right to whack the moles; 3 levels: Easy (Grade 1) · Medium · Hard", short: "Pick a hole, answer right to whack the moles", tags: ["Easy · Medium · Hard · Expert"], color: "#9bd36a", card: "img/card-mole.webp", logo: "img/logo-mole.webp", icon: "whack-a-mole/icon.svg", url: (id) => "whack-a-mole/#bo=" + encodeURIComponent(id),
     builtin: [
       { title: "My questions", note: "Questions you type in the game (saved on that device only)", url: "whack-a-mole/#custom" },
     ] },
-  { id: "star", name: "Star Collector", note: "Each team flies its own spaceship: pick a planet, answer right to collect its stars, open ? surprise planets; count the stars at the end. Has a Calm mode for slow TVs", icon: "star-collector/icon.svg", url: (id) => "star-collector/#bo=" + encodeURIComponent(id),
+  { id: "star", name: "Star Collector", note: "Each team flies its own spaceship: pick a planet, answer right to collect its stars, open ? surprise planets; count the stars at the end. Has a Calm mode for slow TVs", short: "Fly your spaceship, collect stars from the planets, open ? surprises", tags: ["Calm mode for slow TVs"], color: "#3d348b", card: "img/card-star.webp", logo: "img/logo-star.webp", icon: "star-collector/icon.svg", url: (id) => "star-collector/#bo=" + encodeURIComponent(id),
     builtin: [
       { title: "My questions", note: "Questions you type in the game (saved on that device only)", url: "star-collector/#custom" },
     ] },
-  { id: "fort", name: "Fort Battle", note: "No touch screen needed: the teacher clicks on the laptop. Each team has a fort; answer right, spin the wheel, fire at the other forts. Last fort standing wins", icon: "fort-battle/icon.svg", url: (id) => "fort-battle/#bo=" + encodeURIComponent(id),
+  { id: "fort", name: "Fort Battle", note: "No touch screen needed: the teacher clicks on the laptop. Each team has a fort; answer right, spin the wheel, fire at the other forts. Last fort standing wins", short: "Answer right, spin the wheel, fire at the other forts. Last fort standing wins", tags: ["No touch screen needed"], color: "#a8dadc", card: "img/card-fort.webp", logo: "img/logo-fort.webp", icon: "fort-battle/icon.svg", url: (id) => "fort-battle/#bo=" + encodeURIComponent(id),
     builtin: [
       { title: "My questions", note: "Questions you type in the game (saved on that device only)", url: "fort-battle/#custom" },
     ] },
-  { id: "basket", name: "Basketball", note: "Answer right, pick a spot (close = 2 points, far = 3), then swipe up to shoot. Gold ball = double points. 3 levels: Easy · Normal (the hoop moves) · Hard (fast hoop + wind)", icon: "basketball/icon.svg", url: (id) => "basketball/#bo=" + encodeURIComponent(id),
+  { id: "basket", name: "Basketball", note: "Answer right, pick a spot (close = 2 points, far = 3), then swipe up to shoot. Gold ball = double points. 3 levels: Easy · Normal (the hoop moves) · Hard (fast hoop + wind)", short: "Answer right, then swipe up to shoot. Clean shots score more, gold ball = double", tags: ["Easy · Normal · Hard"], color: "#f4a261", card: "img/card-basket.webp", logo: "img/logo-basket.webp", icon: "basketball/icon.svg", url: (id) => "basketball/#bo=" + encodeURIComponent(id),
     builtin: [
       { title: "My questions", note: "Questions you type in the game (saved on that device only)", url: "basketball/#custom" },
     ] },
@@ -339,8 +357,9 @@ const noMatch = `<div class="empty">No sets match. Tap "All subjects" / "All boo
 const filtering = () => !!(flt.subj || flt.prog || flt.grade || flt.q.trim());
 
 function renderGames() {
-  $("games").innerHTML = GAMES.map((g) => `<button class="game" data-g="${g.id}" aria-pressed="${game === g.id}" ${g.soon ? "disabled" : ""}>
-    ${g.icon ? `<img src="${g.icon}" alt="">` : `<span class="ico">${g.emoji}</span>`}<div><b>${esc(g.name)}</b><span>${esc(g.note)}</span></div></button>`).join("");
+  $("games").innerHTML = GAMES.map((g) => `<button class="game" data-g="${g.id}" aria-pressed="${game === g.id}" ${g.soon ? "disabled" : ""} style="--c:${g.color || "#f4a261"}">
+    <span class="scene"${g.card ? ` style="background-image:url(${g.card})"` : ""}>${g.logo ? `<img class="logo" src="${g.logo}" alt="">` : `<span class="fake"><img class="ico" src="${g.icon}" alt=""><b>${esc(g.name)}</b></span>`}</span>
+    <span class="info"><span class="name">${esc(g.name)}</span><span class="note">${esc(g.short || g.note)}</span>${(g.tags || []).length ? `<span class="tags">${g.tags.map((t) => `<i>${esc(t)}</i>`).join("")}</span>` : ""}</span></button>`).join("");
   const g = GAMES.find((x) => x.id === game);
   $("pickSet").hidden = !g;
   if (!g) return;
