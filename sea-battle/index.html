@@ -650,6 +650,77 @@ html[data-look="g"] {
 [data-look="g"] .banner { background: #e94f88; border: 4px solid #2f3a56; border-radius: 12px; box-shadow: 6px 6px 0 #2f3a56; }
 [data-look="g"] .banner.miss { background: #fff; color: #2f3a56; }
 
+/* ===== S · Storybook sea (pictures drawn with ChatGPT, in img/) ===== */
+.look-sw.s { background: url(img/sea-tile.webp) center/cover; }
+.shipgrid { display: none; }
+html[data-look="s"] { --ink: #2b2340; --ink-soft: #5a5470; --line: #9ad7e3; --paper: #eef9fb; --signal: #f0645a; --brass: #ffd23f; --o1: #ffe08a; --o2: #a8e6f0; --o3: #ffc2b8; --o4: #c9f0b5; --o5: #e3d4ff; --opt-ink: #2b2340; --fig-fill: #fff; --fig-sig: #f0645a; }
+[data-look="s"] body { background: #1cc6d6 url(img/bg.webp) center / cover no-repeat fixed; }
+[data-look="s"] .setup-card { border: 4px solid #2b2340; border-radius: 26px; box-shadow: 0 8px 0 #2b2340; }
+[data-look="s"] .hero h1 .setname { color: #2b2340; }
+[data-look="s"] .hero h1 .sb { width: min(100%, 300px); aspect-ratio: 640 / 382; background: url(img/title.webp) left center / contain no-repeat; color: transparent; font-size: 0; margin-top: 4px; }
+[data-look="s"] .seg button { border: 2.5px solid #2b2340; border-radius: 999px; }
+[data-look="s"] .seg button[aria-pressed="true"] { background: #ffd23f; color: #2b2340; box-shadow: 0 3px 0 #2b2340; }
+[data-look="s"] .seg button[aria-pressed="true"] small { color: #5a5470; }
+[data-look="s"] .btn-big { background: #f0645a; border: 3px solid #2b2340; border-radius: 999px; box-shadow: 0 5px 0 #2b2340; }
+[data-look="s"] .btn-big:active { transform: translateY(3px); box-shadow: 0 2px 0 #2b2340; }
+[data-look="s"] .btn-big.alt { background: #fff; color: #2b2340; }
+[data-look="s"] .to-kho { color: #2b2340; }
+[data-look="s"] .topbar h2 { background: #fff; border: 3px solid #2b2340; border-radius: 999px; padding: 2px 16px 2px 10px; box-shadow: 0 4px 0 #2b2340; }
+[data-look="s"] .topbar h2 .setname { color: #2b2340; }
+[data-look="s"] .topbar h2 .sb { width: 96px; flex: none; aspect-ratio: 640 / 382; background: url(img/title.webp) center / contain no-repeat; color: transparent; font-size: 0; height: auto; }
+[data-look="s"] .topbar h2 { font-size: clamp(1.3rem, 2.2vw, 1.9rem); }
+[data-look="s"] .tool { background: #fff; border: 2.5px solid #2b2340; border-radius: 999px; box-shadow: 0 3px 0 #2b2340; }
+[data-look="s"] .tool.warn { background: #f0645a; color: #fff; }
+[data-look="s"] .board { background: rgba(255,255,255,.92); border: 4px solid #2b2340; border-radius: 22px; padding: 8px; box-shadow: 0 6px 0 #2b2340; }
+[data-look="s"] .lbl { color: #2b2340; }
+[data-look="s"] .cell { background: #3cc9d6 url(img/sea-tile.webp) center / cover; border-radius: 8px; box-shadow: inset 0 -3px 0 rgba(15,90,110,.35); }
+[data-look="s"] .cell:hover:not([data-s]) { background-color: #3cc9d6; filter: brightness(1.12); }
+[data-look="s"] .cell::after { content: ""; position: absolute; left: 12%; top: 12%; width: 76%; height: 76%; background: center / contain no-repeat; border-radius: 0; color: transparent; font-size: 0; }
+[data-look="s"] .cell.aim { box-shadow: inset 0 0 0 4px #ffd23f; }
+[data-look="s"] .cell.aim::after { background-image: url(img/cell-aim.webp); }
+[data-look="s"] .cell[data-s="miss"] { background: #8fdde6; box-shadow: none; }
+[data-look="s"] .cell[data-s="miss"]::after { background: url(img/cell-miss.webp) center / contain no-repeat; left: 14%; top: 14%; width: 72%; height: 72%; border-radius: 0; }
+[data-look="s"] .cell[data-s="hit"] { background: #3cc9d6 url(img/sea-tile.webp) center / cover; box-shadow: inset 0 0 0 3px #f0645a; }
+[data-look="s"] .cell[data-s="hit"]::after { content: ""; background-image: url(img/cell-hit.webp); }
+[data-look="s"] .cell[data-s="sunk"] { background: #3cc9d6 url(img/sea-tile.webp) center / cover; box-shadow: none; }
+[data-look="s"] .cell[data-s="sunk"]::after { content: ""; background: none; }
+[data-look="s"] .cell[data-s="reveal"] { background: #3cc9d6 url(img/sea-tile.webp) center / cover; box-shadow: none; }
+[data-look="s"] .board { position: relative; }
+[data-look="s"] .shipgrid { display: grid; position: absolute; top: 8px; right: 8px; bottom: 8px; left: 8px; grid-template-columns: .55fr repeat(var(--n), 1fr); grid-template-rows: .55fr repeat(var(--n), 1fr); gap: 3px; pointer-events: none; z-index: 2; }
+[data-look="s"] .shipimg { position: relative; }
+[data-look="s"] .shipimg img { position: absolute; left: 0; top: -15%; width: 100%; height: 130%; display: block; }
+[data-look="s"] .shipimg.v img { left: -15%; top: 0; width: 130%; height: 100%; }
+[data-look="s"] .shipimg.sunk img { filter: grayscale(.55) brightness(.78); }
+[data-look="s"] .shipimg .fl { position: absolute; display: flex; left: 0; top: 0; width: 100%; height: 100%; }
+[data-look="s"] .shipimg.v .fl { flex-direction: column; }
+[data-look="s"] .shipimg .fl i { flex: 1; background: url(img/cell-hit.webp) center / 55% no-repeat; }
+[data-look="s"] .fx.boom { background: url(img/cell-boom.webp) center / contain no-repeat; z-index: 3; }
+[data-look="s"] .fx.splash { border: none; border-radius: 0; background: url(img/fx-splash.webp) center / contain no-repeat; }
+[data-look="s"] .side .panel { background: rgba(255,255,255,.95); border: 3px solid #2b2340; border-radius: 20px; box-shadow: 0 5px 0 #2b2340; }
+[data-look="s"] .panel h3 { color: #2b2340; }
+[data-look="s"] .ship .segs i { background: #8fdde6; border: 2px solid #2b2340; border-radius: 4px; }
+[data-look="s"] .ship .segs i.h { background: #f0645a; }
+[data-look="s"] .ship.sunk .nm { text-decoration-color: #f0645a; }
+[data-look="s"] .stats div { background: #eef9fb; }
+[data-look="s"] .stats div:nth-child(1) b { color: #138fa3; }
+[data-look="s"] .stats div:nth-child(2) b { color: #f0645a; }
+[data-look="s"] .hint { background: rgba(255,255,255,.9); border-radius: 12px; padding: 6px 10px; color: #2b2340; }
+[data-look="s"] .overlay { background: rgba(20, 40, 70, .5); }
+[data-look="s"] .qbox { border: 4px solid #2b2340; border-top: 14px solid var(--tc, #2b2340); border-radius: 26px; box-shadow: 0 8px 0 #2b2340; }
+[data-look="s"] .fig { background: #eef9fb; border: 2.5px solid #2b2340; border-radius: 16px; }
+[data-look="s"] .qcoord { background: #ffd23f; }
+[data-look="s"] .opt { border: 3px solid #2b2340; border-radius: 18px; box-shadow: 0 4px 0 #2b2340; }
+[data-look="s"] .opt .k { border: 2px solid #2b2340; border-radius: 50%; }
+[data-look="s"] .opts .opt.right { border-color: #0d6b47; }
+[data-look="s"] .opts .opt.wrong { border-color: #8a1c2a; }
+[data-look="s"] .banner { background: #f0645a; border: 4px solid #2b2340; border-radius: 26px; box-shadow: 0 6px 0 #2b2340; }
+[data-look="s"] .banner.miss { background: #fff; color: #2b2340; }
+[data-look="s"] #sinkFx { background: radial-gradient(circle at 50% 45%, rgba(20,80,110,.88), rgba(10,25,50,.95) 70%); }
+[data-look="s"] .sk-wave { animation: skWaveS 4s linear infinite; }
+@keyframes skWaveS { to { transform: translateX(-278px); } }
+[data-look="s"] .sp-res .pimg { width: clamp(90px, 14vw, 150px); height: auto; display: block; }
+[data-look="s"] .sp-res .prow { display: flex; align-items: center; gap: 14px; }
+
 /* Short screens (small classroom TVs, browsers with many toolbars): keep the whole setup on one screen */
 @media (min-width: 861px) and (max-height: 820px) {
   #setup { padding-block: 10px; }
@@ -1273,9 +1344,9 @@ async function loadLib(id) {
 }
 
 // Looks the teacher can pick on the setup screen. Each question set starts with its own look.
-const LOOKS = { e: "Pastel notebook", f: "Sticker book", g: "Math notebook" };
-const LOOK_DEFAULT = { tri: "g", ang: "e", custom: "e", lib: "e" };
-const lookFor = (set) => (prefs.looks && LOOKS[prefs.looks[set]]) ? prefs.looks[set] : (LOOK_DEFAULT[set] || "e");
+const LOOKS = { s: "Storybook sea", e: "Pastel notebook", f: "Sticker book", g: "Math notebook" };
+const LOOK_DEFAULT = { tri: "s", ang: "s", custom: "s", lib: "s" };
+const lookFor = (set) => (prefs.looks && LOOKS[prefs.looks[set]]) ? prefs.looks[set] : (LOOK_DEFAULT[set] || "s");
 
 /* =====================================================================
    PART 2 · GAME
@@ -1296,6 +1367,7 @@ const store = {
 };
 
 let prefs = Object.assign({ teams: 2, size: "S", timer: 0, set: "tri", names: TEAM_DEFAULT.map(t => t[0]), custom: "", lib: "", sound: true, looks: {}, intro: 1 }, store.get(STORE + "-prefs") || {});
+if (prefs.lookV !== 2) { prefs.looks = {}; prefs.lookV = 2; } // 12/2026: new storybook pictures become the first look for every set
 let S = null; // game state
 let aim = null, curQ = null, locked = false, timerId = null, revealArm = 0, newArm = 0, endArm = 0;
 
@@ -1364,7 +1436,18 @@ function renderBoard() {
       h += `<button class="cell${isAim ? " aim" : ""}" data-r="${r}" data-c="${c}"${st ? ` data-s="${st}"` : ""} aria-label="${COLS[c]}${r + 1}${st ? " " + st : ""}"></button>`;
     }
   }
-  b.innerHTML = h;
+  // Storybook look: ship pictures over the sea once a ship is sunk or the ships are revealed
+  let sh = "";
+  S.ships.forEach(s => {
+    const sunk = s.hits === s.cells.length;
+    if (!sunk && !S.revealed) return;
+    const ys = s.cells.map(c => c[0]), xs = s.cells.map(c => c[1]), r0 = Math.min(...ys), c0 = Math.min(...xs), len = s.cells.length;
+    const v = s.cells.length > 1 && ys[0] !== ys[1], n = Math.min(5, Math.max(2, len));
+    const pos = v ? `grid-row:${r0 + 2} / span ${len};grid-column:${c0 + 2}` : `grid-row:${r0 + 2};grid-column:${c0 + 2} / span ${len}`;
+    const fl = s.cells.map(([y, x]) => S.shots[key(y, x)] === "hit" ? "<i></i>" : "<b style=\"flex:1\"></b>").join("");
+    sh += `<div class="shipimg${v ? " v" : ""}${sunk ? " sunk" : ""}" style="${pos}"><img src="img/ship-${n}${v ? "v" : ""}.webp" alt=""><span class="fl">${fl}</span></div>`;
+  });
+  b.innerHTML = h + `<div class="shipgrid">${sh}</div>`;
 }
 function renderSide() {
   const solo = S.teams.length === 1;
@@ -1549,6 +1632,7 @@ function win(early) {
 
 /* ----- Sink animation ----- */
 function sinkSVG() {
+  if (document.documentElement.dataset.look === "s") return sinkArt();
   const hullL = `<polygon points="-150,-42 6,-42 -6,-28 8,-14 -4,0 -2,14 -128,14" fill="#2f4858" stroke="#10222e" stroke-width="4" stroke-linejoin="round"/>
     <rect x="-140" y="-27" width="134" height="8" fill="#e8452c"/>
     <circle cx="-110" cy="-6" r="5" fill="#cfe5ee"/><circle cx="-80" cy="-6" r="5" fill="#cfe5ee"/><circle cx="-50" cy="-6" r="5" fill="#cfe5ee"/>
@@ -1583,6 +1667,27 @@ function sinkSVG() {
     <circle class="sk-flash" cx="200" cy="140" r="70" fill="url(#skg)"/>
     ${sparks}
     <path class="sk-wave" d="${wave}" fill="#1b6fa8" opacity=".93"/></g>
+    ${bubbles}
+  </svg>`;
+}
+// Storybook look: the same sinking scene, made from the ChatGPT pictures (same light CSS animations)
+function sinkArt() {
+  const smoke = [[170, 70, 0], [200, 60, .5], [150, 80, 1], [190, 76, 1.5]]
+    .map(([x, y, d]) => `<image class="sk-smoke" href="img/fx-smoke.webp" x="${x}" y="${y}" width="56" height="58" style="animation-delay:${.6 + d}s"/>`).join("");
+  const bubbles = [[140, 0], [190, .4], [240, .2], [205, .8]]
+    .map(([x, d]) => `<image class="sk-bub" href="img/fx-bubbles.webp" x="${x}" y="214" width="34" height="36" style="animation-delay:${1.5 + d}s"/>`).join("");
+  const wave = [-260, 18, 296, 574].map(x => `<image href="img/fx-wave.webp" x="${x}" y="166" width="280" height="62" preserveAspectRatio="none"/>`).join("");
+  return `<svg viewBox="0 0 400 260" aria-hidden="true">
+    <defs><linearGradient id="skf"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".18" stop-color="#fff"/><stop offset=".82" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <mask id="skm"><rect x="0" y="-50" width="400" height="360" fill="url(#skf)"/></mask></defs>
+    <g mask="url(#skm)">
+    <g class="sk-bob">
+      <g transform="translate(200 170)"><g class="sk-l"><image href="img/side-back.webp" x="-150" y="-112" width="150" height="118"/></g></g>
+      <g transform="translate(200 170)"><g class="sk-r"><image href="img/side-front.webp" x="-4" y="-118" width="160" height="124"/></g></g>
+    </g>
+    ${smoke}
+    <image class="sk-flash" href="img/fx-boom.webp" x="150" y="80" width="100" height="95"/>
+    <g class="sk-wave">${wave}</g><rect x="-200" y="226" width="800" height="200" fill="#01ace2"/></g>
     ${bubbles}
   </svg>`;
 }
@@ -1700,8 +1805,12 @@ function stealFrom(i, v) {
   o.pts -= take; t.pts += take;
   return take ? `You took ${take} point${take > 1 ? "s" : ""} from ${esc(o.name)}!` : `${esc(o.name)} has no points to take!`;
 }
+function prizeImg(p) {
+  const k = p.bad ? "cloud" : p.gold ? "chest" : p.k === "mul" ? "stars" : p.k === "steal" ? "steal" : p.k === "free" ? "shot" : "coins";
+  return document.documentElement.dataset.look === "s" ? `<img class="pimg" src="img/prize-${k}.webp" alt="">` : "";
+}
 function prizeHTML(p, what, chg) {
-  return `<div class="sp-res"><span class="prize${p.bad ? " bad" : p.gold ? " gold" : ""}">${p.l}</span><span class="what">${what}</span>${chg ? `<span class="chg">${chg}</span>` : ""}</div>`;
+  return `<div class="sp-res"><span class="prow">${prizeImg(p)}<span class="prize${p.bad ? " bad" : p.gold ? " gold" : ""}">${p.l}</span></span><span class="what">${what}</span>${chg ? `<span class="chg">${chg}</span>` : ""}</div>`;
 }
 function finishPrize() {
   save(); renderSide();
@@ -2026,6 +2135,10 @@ function setTitle(set) {
   document.querySelectorAll(".grade").forEach(el => { el.textContent = st.grade; el.hidden = !st.grade; });
   document.documentElement.style.setProperty("--accent", st.accent);
   document.documentElement.dataset.look = lookFor(set);
+  if (lookFor(set) === "s" && !setTitle.pre) { // load the pop-up pictures early so they show at once
+    setTitle.pre = ["side-back", "side-front", "fx-smoke", "fx-bubbles", "fx-wave", "fx-boom", "fx-splash", "cell-boom", "cell-hit", "cell-miss", "cell-aim", "ship-2", "ship-3", "ship-4", "ship-5", "ship-2v", "ship-3v", "ship-4v", "ship-5v", "prize-coins", "prize-chest", "prize-stars", "prize-steal", "prize-shot", "prize-cloud"]
+      .map(n => { const im = new Image(); im.src = "img/" + n + ".webp"; return im; });
+  }
   document.title = st.title + " Sea Battle" + (st.grade ? " · " + st.grade : "");
 }
 function start(data) {
