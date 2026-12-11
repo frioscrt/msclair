@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Basketball</title>
-<meta name="description" content="Classroom game: answer correctly, choose a spot, swipe to shoot the ball into the hoop.">
+<meta name="description" content="Classroom game: answer correctly, swipe to shoot the ball into the hoop, the game gives 0 to 3 points.">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -140,6 +140,7 @@ details.custom code { background: var(--paper); padding: 1px 5px; border-radius:
 .cell.in { background: var(--tc); color: #fff; border-color: var(--tc); }
 .cell.in.gd { background: var(--gold); color: var(--ink); border-color: #d99a00; }
 .cell.ms { color: var(--ink-soft); }
+.cell.rm { color: var(--tc); border-color: var(--tc); }
 .cell.wr { color: var(--bad); }
 .cell.cur { border-color: var(--tc); box-shadow: 0 0 0 2px var(--tc); }
 .sbrow .tot { display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 8px; background: var(--tc); color: #fff; font-family: var(--display); font-weight: 600; font-size: 1.6rem; line-height: 1; font-variant-numeric: tabular-nums; }
@@ -364,9 +365,9 @@ details.custom code { background: var(--paper); padding: 1px 5px; border-radius:
       <ol class="howto">
         <li>Answer the question <b>correctly</b> to shoot.</li>
         <li>Wrong answer? <b>No shot</b> this turn.</li>
-        <li>Pick a spot: <b>close = 2 points</b>, <b>far = 3 points</b>.</li>
+        <li>The game gives points: <b>3</b> clean shot, <b>2</b> in off the rim, <b>1</b> hits the rim.</li>
         <li><b>Swipe up</b> to throw. Long swipe = strong throw.</li>
-        <li><b>Gold ball</b>: score it for double points!</li>
+        <li><b>Gold ball</b>: your points count double!</li>
       </ol>
     </section>
     <section class="settings">
@@ -416,7 +417,7 @@ details.custom code { background: var(--paper); padding: 1px 5px; border-radius:
     <aside class="side">
       <div class="panel"><h3>Score <small id="turnInfo"></small></h3>
         <div class="sb" id="sb"></div>
-        <p class="legend"><b>2</b> close · <b>3</b> far · <b style="background:var(--gold);padding:0 4px;border-radius:4px">gold</b> double · <b>–</b> missed · <b style="color:var(--bad)">✗</b> wrong answer</p></div>
+        <p class="legend"><b>3</b> clean · <b>2</b> off the rim · <b>1</b> hit the rim · <b style="background:var(--gold);padding:0 4px;border-radius:4px">gold</b> double · <b>–</b> missed · <b style="color:var(--bad)">✗</b> wrong answer</p></div>
       <div class="panel"><div class="now-box"><svg class="ball" id="nowBall" viewBox="-34 -34 68 68" aria-hidden="true"></svg><div class="now-txt" id="nowTxt"></div></div></div>
       <p class="hint" id="hint"></p>
     </aside>
@@ -514,7 +515,7 @@ const store = {
 };
 let prefs = Object.assign({ teams: 2, turns: 5, level: "easy", timer: 0, set: "lib", lib: "", names: TEAM_DEFAULT.map(t => t[0]), custom: "", sound: true, intro: 1, calm: 0 }, store.get(STORE + "-prefs") || {});
 let S = null;               // game state (saved on this device)
-let phase = "idle";         // idle · question · spot · shoot · flying · result · over
+let phase = "idle";         // idle · question · shoot · flying · result · over
 let curQ = null, locked = false, timerId = null, newArm = 0, endArm = 0;
 const reducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const calm = () => !!prefs.calm || reducedMotion();
@@ -574,6 +575,8 @@ function setLabel(set) {
 const G = 9.8, HOOP_Z = 6.4, RIM_Y = 3.05, BALL_R = 0.12, TUBE = 0.022, START_Y = 1.0;
 const BOARD_GAP = 0.15;                      // board face is this far behind the back of the rim
 const BOARD_W = 1.8, BOARD_LOW = RIM_Y - 0.15, BOARD_HIGH = RIM_Y + 0.9;
+const SHOT_SPOT = 2;   // everyone shoots from the close spot; the game gives 0–3 points for how good the shot is
+const CLEAN_HIT = 0.8; // a rim touch softer than this (m/s into the rim) still counts as a clean shot
 const SPOTS = {
   2: { d: 2.6, T: 0.92, ideal: 230, label: "Close", note: "easy" },
   3: { d: 5.0, T: 1.08, ideal: 290, label: "Far line", note: "hard" },
@@ -601,7 +604,7 @@ function makeShot(spotKey, power, aimX, wind, L, t0) {
   const vz0 = dd / T, vy0 = (RIM_Y - START_Y + 0.5 * G * T * T) / T;
   const hx0 = hoopX(t0, L), ax = hx0 + (aimX - hx0) * L.aim;
   const ball = { x: 0, y: START_Y, z: HOOP_Z - d, vx: ax / T, vy: vy0 * k, vz: vz0 * k, spin: 0 };
-  const st = { ball, t: 0, t0, scored: false, scoredAt: 0, rims: 0, board: false, floor: 0, done: false, hx: hoopX(t0, L), net: 0, events: [] };
+  const st = { ball, t: 0, t0, scored: false, scoredAt: 0, rims: 0, rimHit: 0, board: false, floor: 0, done: false, hx: hoopX(t0, L), net: 0, events: [] };
   const boardZ = HOOP_Z + L.R + BOARD_GAP;
   function step(dt) {
     const n = Math.max(1, Math.ceil(dt / 0.003)), h = dt / n;
@@ -628,6 +631,7 @@ function makeShot(spotKey, power, aimX, wind, L, t0) {
         b.x = qx + ux * (BALL_R + TUBE); b.y = RIM_Y + uy * (BALL_R + TUBE); b.z = qz + uz * (BALL_R + TUBE);
         const rvx = b.vx - hvx, vn = rvx * ux + b.vy * uy + b.vz * uz;
         if (vn < 0) {
+          st.rimHit = Math.max(st.rimHit, -vn);   // how hard the ball hit the rim (a light touch still counts as clean)
           const e = 0.5;
           b.vx -= (1 + e) * vn * ux; b.vy -= (1 + e) * vn * uy; b.vz -= (1 + e) * vn * uz;
           b.vx = (b.vx - hvx) * .9 + hvx; b.vz *= .9;
@@ -802,7 +806,7 @@ function nowBallSVG(color, gold) { return ballSVG(0, 0, gold ? 20 : 26, gold, 0)
    SCORING
    ===================================================================== */
 function total(t) { return t.f.reduce((s, f) => s + (f ? f.p : 0), 0) + (t.adj || 0); }
-const madeShots = (t) => t.f.filter(f => f && f.p > 0).length;
+const madeShots = (t) => t.f.filter(f => f && f.p > 0 && f.s !== 1).length;
 
 /* =====================================================================
    GAME
@@ -830,7 +834,7 @@ function renderSide() {
     const cells = Array.from({ length: N }, (_, i) => {
       const f = t.f[i];
       let cls = "cell", txt = "";
-      if (f) { if (f.w) { cls += " wr"; txt = "✗"; } else if (f.p > 0) { cls += " in" + (f.g ? " gd" : ""); txt = f.p; } else { cls += " ms"; txt = "–"; } }
+      if (f) { if (f.w) { cls += " wr"; txt = "✗"; } else if (f.s === 1) { cls += " rm"; txt = f.p; } else if (f.p > 0) { cls += " in" + (f.g ? " gd" : ""); txt = f.p; } else { cls += " ms"; txt = "–"; } }
       if (now && i === S.fi) cls += " cur";
       return `<div class="${cls}">${txt}</div>`;
     }).join("");
@@ -848,15 +852,12 @@ function renderActs() {
   const box = $("acts"), t = curTeam(), court = $("court");
   box.style.setProperty("--tc", S.over ? "#2a1f1a" : t.color);
   court.classList.toggle("swipe", phase === "shoot");
-  court.classList.toggle("pickspot", phase === "spot");
   if (S.over) box.innerHTML = "";
   else if (phase === "idle") box.innerHTML = `<button class="act" id="btnAct">▶ Question<small>${esc(teamName(t))} · shot ${S.fi + 1}</small></button>`;
-  else if (phase === "spot") box.innerHTML = [2, 3].map(k => `<button class="act spot" data-spot="${k}"><b>${k} points</b><small>${SPOTS[k].label} · ${SPOTS[k].note}</small></button>`).join("");
   else if (phase === "shoot") box.innerHTML = `<div class="swipe-say">Swipe up to shoot!</div>`;
   else box.innerHTML = "";
   const a = $("btnAct"); if (a) a.onclick = (e) => { e.stopPropagation(); openQuestion(); };
-  box.querySelectorAll("[data-spot]").forEach(b => b.onclick = () => chooseSpot(+b.dataset.spot));
-  $("hint").textContent = S.over ? "" : phase === "idle" ? "Press the button (or Space) for a question." : phase === "spot" ? "Close is easier. Far is harder but 3 points." : phase === "shoot" ? (S.level === "hard" ? "Watch the wind and the moving hoop!" : S.level === "normal" ? "The hoop moves. Shoot at the right time!" : "Long swipe = strong throw. Short swipe = soft throw.") : "";
+  $("hint").textContent = S.over ? "" : phase === "idle" ? "Press the button (or Space) for a question." : phase === "shoot" ? (S.level === "hard" ? "Watch the wind and the moving hoop!" : S.level === "normal" ? "The hoop moves. Shoot at the right time!" : "Long swipe = strong throw. Short swipe = soft throw.") : "";
 }
 function render() { renderSide(); renderActs(); drawDyn(); }
 
@@ -967,17 +968,12 @@ function startSpot() {
   const L = lvl();
   S.wind = L.wind ? (Math.random() < .5 ? -1 : 1) * pick([0.6, 1.2, 1.8]) : 0;
   save();
-  phase = "spot"; clock0 = performance.now();
-  view.color = curTeam().color; view.picking = true; view.spot = 0; view.gold = S.gold; view.wind = S.wind; view.shot = null;
+  phase = "shoot"; clock0 = performance.now();
+  view.color = curTeam().color; view.picking = false; view.spot = SHOT_SPOT; view.gold = S.gold; view.wind = S.wind; view.shot = null;
+  view.hand = S.level === "easy" || S.fi === 0;
+  sfx("tick");
   render(); runHoop();
   if (S.gold) { banner("GOLD BALL!", "Score it for double points", "gold"); sfx("gold"); }
-}
-function chooseSpot(k) {
-  if (phase !== "spot") return;
-  view.spot = k; view.picking = false;
-  view.hand = S.level === "easy" || S.fi === 0;
-  phase = "shoot"; sfx("tick");
-  render(); runHoop();
 }
 /* swipe: start anywhere on the court, drag up towards the hoop, let go */
 let drag = null;
@@ -986,7 +982,6 @@ function svgPoint(e) {
   const m = svg.getScreenCTM(); return m ? pt.matrixTransform(m.inverse()) : { x: 0, y: 0 };
 }
 function onDown(e) {
-  if (phase === "spot") { const g = e.target.closest && e.target.closest("[data-spot]"); if (g) { e.preventDefault(); chooseSpot(+g.dataset.spot); } return; }
   if (phase !== "shoot") return;
   e.preventDefault();
   try { $("court").setPointerCapture(e.pointerId); } catch {}
@@ -1041,16 +1036,18 @@ async function shoot(power, aimX) {
     raf = requestAnimationFrame(loop);
   });
   if (phase !== "flying") return;       // game ended while the ball was flying
-  const base = shot.scored ? view.spot : 0, p = base * (S.gold ? 2 : 1);
-  record({ p, s: view.spot, g: S.gold, w: false });
+  // 3 = in without really touching the rim (a bank off the board is fine), 2 = in off the rim, 1 = hit the rim but out, 0 = missed
+  const base = shot.scored ? (shot.rimHit < CLEAN_HIT ? 3 : 2) : shot.rims ? 1 : 0, p = base * (S.gold ? 2 : 1);
+  record({ p, s: base, g: S.gold, w: false });
 }
 function record(f) {
   const t = curTeam(), nm = teamName(t);
   t.f[S.fi] = f;
   let msg, sub = nm, cls = "";
   if (f.w) { msg = "No shot"; cls = "miss"; sub = `${nm} · wrong answer`; }
+  else if (f.s === 1) { msg = `Hit the rim! +${f.p}`; sub = `${nm} · ${f.p} point${f.p === 1 ? "" : "s"}`; cls = "miss"; sfx("tick"); }
   else if (f.p > 0) {
-    msg = f.g ? `GOLD! +${f.p}` : f.s === 3 ? "THREE POINTS!" : "SCORE! +2";
+    msg = f.g ? `GOLD! +${f.p}` : f.s === 3 ? "CLEAN SHOT! +3" : "SCORE! +2";
     sub = `${nm} · ${f.p} point${f.p === 1 ? "" : "s"}`; cls = f.g || f.s === 3 ? "gold" : "";
     sfx(f.s === 3 || f.g ? "big" : "score"); confetti();
   } else { msg = "So close!"; cls = "miss"; sfx("oh"); }
@@ -1177,21 +1174,19 @@ function introSlides() {
     <rect class="a-card" x="200" y="20" width="190" height="220" rx="18" fill="#fff" stroke="#2a1f1a" stroke-width="4"/>
     <g class="a-card"><text x="295" y="62" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="34" font-weight="700" fill="#2a1f1a">?</text>
     ${[0, 1, 2, 3].map(i => `<rect ${i === 2 ? 'class="a-right"' : ""} x="${216 + (i % 2) * 84}" y="${96 + Math.floor(i / 2) * 64}" width="74" height="52" rx="10" fill="#fff" stroke="#2a1f1a" stroke-width="3"/><text x="${253 + (i % 2) * 84}" y="${123 + Math.floor(i / 2) * 64}" text-anchor="middle" dominant-baseline="central" font-family="Fredoka, sans-serif" font-size="24" font-weight="700" fill="#2a1f1a">${"ABCD"[i]}</text>`).join("")}</g></svg>`;
-  const art3 = `<svg viewBox="0 0 300 260"><polygon points="70,250 230,250 190,110 110,110" fill="#f5c88f"/>${hoopArt(150, 70, .7)}
-    <ellipse class="a-glow" cx="150" cy="160" rx="34" ry="10" fill="#e8590c"/><text x="150" y="146" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="26" font-weight="600" fill="#2a1f1a">2 points</text>
-    <ellipse class="a-glow" cx="150" cy="232" rx="50" ry="13" fill="#2563c9"/><text x="150" y="214" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="26" font-weight="600" fill="#2a1f1a">3 points</text></svg>`;
+  const art3 = `<div class="pts-list"><div>In, no rim <b>3 points</b></div><div>In off the rim <b>2 points</b></div><div>Hits the rim, out <b>1 point</b></div><div>Missed <b>0</b></div></div>`;
   const art4 = `<svg viewBox="0 0 300 260">${hoopArt(150, 70, .8)}${ballArt(150, 215, 22)}<g transform="translate(176 250) scale(.8)"><g class="a-hand">${HAND}</g></g>
     <path d="M150 190V120" stroke="#e8590c" stroke-width="8" stroke-linecap="round" stroke-dasharray="2 16"/></svg>`;
   const art5 = `<svg viewBox="0 0 300 220">${ballArt(150, 110, 62, true)}<circle class="a-glow" cx="150" cy="110" r="78" fill="none" stroke="#ffe066" stroke-width="8"/></svg>`;
   const art6 = `<div class="cards-art"><div class="c1"><small>1st time</small>Warning</div><div class="c2"><small>2nd time</small>−2 points</div><div class="c3"><small>3rd time</small>−3 points</div><div class="c4"><small>Quiet &amp; kind</small>+2 points</div></div>`;
-  const art7 = `<div class="pts-list"><div>Close shot <b>2 points</b></div><div>Far shot <b>3 points</b></div><div>Gold ball <b>× 2</b></div><div>Shots for each team <b>${N}</b></div></div>`;
+  const art7 = `<div class="pts-list"><div>Clean shot <b>3 points</b></div><div>Off the rim <b>2 points</b></div><div>Hits the rim <b>1 point</b></div><div>Gold ball <b>× 2</b></div><div>Shots for each team <b>${N}</b></div></div>`;
   const how = level === "hard" ? "Hard: the hoop moves fast and the wind pushes the ball. Look at the WIND arrow!" : level === "normal" ? "Normal: the hoop moves. Shoot at the right time!" : "Long swipe = strong throw. Short swipe = soft throw.";
   return [
     ["Basketball time!", ["Throw the ball into the hoop!", "Score points for your team."], art1],
     ["Answer first", ["Right answer: you can shoot!", "Wrong answer: no shot this turn."], art2],
-    ["Pick a spot", ["Close: easier, 2 points.", "Far line: harder, 3 points."], art3],
+    ["The game gives points", ["In without touching the rim: 3 points!", "In off the rim: 2. Hits the rim but out: 1."], art3],
     ["Swipe to shoot", ["Put your finger on the court and swipe up to the hoop.", how], art4],
-    ["Gold ball", ["Sometimes you get a gold ball.", "Score it: double points!"], art5],
+    ["Gold ball", ["Sometimes you get a gold ball.", "Your points count double!"], art5],
     ["Teacher's cards", ["Too noisy? The teacher gives your team a card.", "Quiet and kind teams get +2 points!"], art6],
     ["How to win", [`Every team gets ${N} shots.`, "The team with the most points wins!"], art7],
   ];
@@ -1363,7 +1358,6 @@ document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") cancelQuestion();
     return;
   }
-  if (phase === "spot" && (e.key === "2" || e.key === "3")) { e.preventDefault(); chooseSpot(+e.key); return; }
   if ((e.key === " " || e.key === "Enter") && phase === "idle") {
     if (e.target.closest && e.target.closest("button")) return;   // a focused button already clicks by itself
     e.preventDefault(); openQuestion();
