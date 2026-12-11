@@ -1,0 +1,570 @@
+{
+ "id": "e5-u5-p3-shopping",
+ "title": "Unit 5 · Part 3 · Shopping",
+ "subject": "English",
+ "grade": "5",
+ "book": "Communication",
+ "lang": "en",
+ "status": "approved",
+ "source": "Lớp 5 giao tiếp, Unit 5 Shopping (Clair gửi từ 11/12/2026): bargain, traditional, modern, bustling, convenient, atmosphere. Hình do ChatGPT vẽ theo prompt, hình modern cắt từ nửa phải hình so sánh.",
+ "updated": "2026-12-11T00:45:00Z",
+ "questions": [
+  {
+   "type": "mc",
+   "q": "Look at the picture. Which word is it?",
+   "a": "bargain",
+   "w": [
+    "modern",
+    "convenient",
+    "atmosphere"
+   ],
+   "img": "img/e5-u5s-bargain.jpg",
+   "explain": "The woman wants a lower price. She is bargaining."
+  },
+  {
+   "type": "mc",
+   "q": "Look at the picture. Which word is it?",
+   "a": "traditional",
+   "w": [
+    "modern",
+    "convenient",
+    "bargain"
+   ],
+   "img": "img/e5-u5s-traditional.jpg",
+   "explain": "It is an old-style market with baskets and conical hats."
+  },
+  {
+   "type": "mc",
+   "q": "Look at the picture. Which word is it?",
+   "a": "modern",
+   "w": [
+    "traditional",
+    "bustling",
+    "bargain"
+   ],
+   "img": "img/e5-u5s-modern.jpg",
+   "explain": "It is a new shopping mall with an escalator."
+  },
+  {
+   "type": "mc",
+   "q": "Look at the picture. Which word is it?",
+   "a": "bustling",
+   "w": [
+    "modern",
+    "convenient",
+    "bargain"
+   ],
+   "img": "img/e5-u5s-bustling.jpg",
+   "explain": "There are many people and motorbikes. It is very busy."
+  },
+  {
+   "type": "mc",
+   "q": "Look at the picture. Which word is it?",
+   "a": "convenient",
+   "w": [
+    "traditional",
+    "bustling",
+    "bargain"
+   ],
+   "img": "img/e5-u5s-convenient.jpg",
+   "explain": "The shop is near home and open at night. It is easy."
+  },
+  {
+   "type": "mc",
+   "q": "Look at the picture. Which word is it?",
+   "a": "atmosphere",
+   "w": [
+    "modern",
+    "convenient",
+    "bargain"
+   ],
+   "img": "img/e5-u5s-atmosphere.jpg",
+   "explain": "Everyone is smiling. The atmosphere is happy and friendly."
+  },
+  {
+   "type": "mc",
+   "q": "What does “bargain” mean?",
+   "a": "talk to the seller to get a lower price",
+   "w": [
+    "pay with a bank card",
+    "buy things very quickly",
+    "look at new clothes"
+   ]
+  },
+  {
+   "type": "mc",
+   "q": "What does “bustling” mean?",
+   "a": "busy and full of people",
+   "w": [
+    "quiet and empty",
+    "new and shiny",
+    "old and small"
+   ]
+  },
+  {
+   "type": "mc",
+   "q": "What does “convenient” mean?",
+   "a": "easy and saves time",
+   "w": [
+    "very old",
+    "full of noise",
+    "far away"
+   ]
+  },
+  {
+   "type": "mc",
+   "q": "What does “atmosphere” mean?",
+   "a": "the feeling of a place",
+   "w": [
+    "the price of a thing",
+    "the name of a shop",
+    "the size of a bag"
+   ]
+  },
+  {
+   "type": "mc",
+   "q": "Which one is a traditional market?",
+   "a": "a market with open stalls and baskets of vegetables",
+   "w": [
+    "a shopping mall with an escalator",
+    "a supermarket with trolleys",
+    "a clothes shop with glass doors"
+   ]
+  },
+  {
+   "type": "mc",
+   "q": "Which one is a modern place?",
+   "a": "a shopping mall with an escalator and bright lights",
+   "w": [
+    "a market with umbrellas and baskets",
+    "a seller with a conical hat",
+    "an old street stall"
+   ]
+  },
+  {
+   "type": "mc",
+   "q": "A: Why do you like the shopping mall? B: Because it is very ___.",
+   "a": "modern",
+   "w": [
+    "traditional",
+    "bargain",
+    "atmosphere"
+   ]
+  },
+  {
+   "type": "mc",
+   "q": "A: Why do you buy milk at the shop near your house? B: Because it is ___.",
+   "a": "convenient",
+   "w": [
+    "traditional",
+    "bustling",
+    "atmosphere"
+   ]
+  },
+  {
+   "type": "mc",
+   "q": "A: What is the market like at the weekend? B: It is very ___. There are lots of people.",
+   "a": "bustling",
+   "w": [
+    "quiet",
+    "modern",
+    "convenient"
+   ]
+  },
+  {
+   "type": "mc",
+   "q": "A: What can you do at the traditional market? B: I can ___ with the sellers.",
+   "a": "bargain",
+   "w": [
+    "modern",
+    "convenient",
+    "bustling"
+   ]
+  },
+  {
+   "type": "mc",
+   "q": "A: Do you like the market? B: Yes, I do. The ___ is friendly.",
+   "a": "atmosphere",
+   "w": [
+    "bargain",
+    "convenient",
+    "modern"
+   ]
+  },
+  {
+   "type": "mc",
+   "q": "A: Is the market new? B: No, it isn't. It is a very old, ___ market.",
+   "a": "traditional",
+   "w": [
+    "modern",
+    "convenient",
+    "atmosphere"
+   ]
+  },
+  {
+   "type": "mc",
+   "q": "Look at the pictures. Which sentence is correct?",
+   "a": "In picture 1, people can bargain, but in picture 2, people pay with a card.",
+   "w": [
+    "In picture 1, people pay with a card, but in picture 2, people can bargain.",
+    "In picture 1, there is an escalator, but in picture 2, there are baskets.",
+    "In picture 1, it is a shopping mall, but in picture 2, it is a market."
+   ],
+   "img": "img/e5-u5s-compare.jpg",
+   "explain": "Picture 1 is on the left. Picture 2 is on the right."
+  },
+  {
+   "type": "mc",
+   "q": "Which picture shows a traditional market?",
+   "a": "Picture 1",
+   "w": [
+    "Picture 2"
+   ],
+   "img": "img/e5-u5s-compare.jpg",
+   "explain": "Picture 1 has umbrellas, baskets and conical hats."
+  },
+  {
+   "type": "mc",
+   "q": "Which picture shows a modern place?",
+   "a": "Picture 2",
+   "w": [
+    "Picture 1"
+   ],
+   "img": "img/e5-u5s-compare.jpg",
+   "explain": "Picture 2 is a shopping mall with an escalator."
+  },
+  {
+   "type": "mc",
+   "q": "Which picture has an escalator?",
+   "a": "Picture 2",
+   "w": [
+    "Picture 1"
+   ],
+   "img": "img/e5-u5s-compare.jpg"
+  },
+  {
+   "type": "mc",
+   "q": "What can you buy at the stall in picture 1?",
+   "a": "fish and vegetables",
+   "w": [
+    "clothes and shoes",
+    "toys and books",
+    "phones and bags"
+   ],
+   "img": "img/e5-u5s-compare.jpg"
+  },
+  {
+   "type": "mc",
+   "q": "How does the woman pay in picture 2?",
+   "a": "with a card",
+   "w": [
+    "with fish",
+    "with vegetables",
+    "with a basket"
+   ],
+   "img": "img/e5-u5s-compare.jpg"
+  },
+  {
+   "type": "mc",
+   "q": "I prefer the traditional market because I can ___ for a lower price.",
+   "a": "bargain",
+   "w": [
+    "modern",
+    "convenient",
+    "atmosphere"
+   ]
+  },
+  {
+   "type": "mc",
+   "q": "I prefer the shopping mall because it is clean and ___.",
+   "a": "modern",
+   "w": [
+    "traditional",
+    "bargain",
+    "atmosphere"
+   ]
+  },
+  {
+   "type": "mc",
+   "q": "Which sentence is correct?",
+   "a": "The atmosphere at the market is warm and friendly.",
+   "w": [
+    "I atmosphere with the seller.",
+    "This bag is very atmosphere.",
+    "The shop is very bargain."
+   ],
+   "explain": "Atmosphere is the feeling of a place."
+  },
+  {
+   "type": "mc",
+   "q": "Which sentence is correct?",
+   "a": "My mum likes to bargain at the market.",
+   "w": [
+    "My mum likes to modern at the market.",
+    "The market is very bargain.",
+    "I bought a convenient with the seller."
+   ]
+  },
+  {
+   "type": "mc",
+   "q": "Look at the picture. What is the girl doing?",
+   "a": "She is buying vegetables at a bustling market.",
+   "w": [
+    "She is paying with a card in a mall.",
+    "She is sleeping at home.",
+    "She is buying milk at night."
+   ],
+   "img": "img/e5-u5s-bustling.jpg"
+  },
+  {
+   "type": "mc",
+   "q": "Look at the picture. Why is the shop convenient?",
+   "a": "It is near home and open at night.",
+   "w": [
+    "It is very far away.",
+    "It is always closed.",
+    "It is full of motorbikes."
+   ],
+   "img": "img/e5-u5s-convenient.jpg"
+  },
+  {
+   "type": "fill",
+   "q": "My mum likes to ___ with the sellers to get a lower price.",
+   "a": "bargain",
+   "w": [
+    "modern",
+    "bustling",
+    "convenient"
+   ]
+  },
+  {
+   "type": "fill",
+   "q": "We buy fresh vegetables at a ___ market. The sellers wear conical hats.",
+   "a": "traditional",
+   "w": [
+    "modern",
+    "convenient",
+    "atmosphere"
+   ]
+  },
+  {
+   "type": "fill",
+   "q": "The new shopping mall has an escalator. It is very ___.",
+   "a": "modern",
+   "w": [
+    "traditional",
+    "bustling",
+    "bargain"
+   ]
+  },
+  {
+   "type": "fill",
+   "q": "The street market is full of people and motorbikes. It is ___.",
+   "a": "bustling",
+   "w": [
+    "quiet",
+    "modern",
+    "convenient"
+   ]
+  },
+  {
+   "type": "fill",
+   "q": "The shop is next to my house, so it is very ___.",
+   "a": "convenient",
+   "w": [
+    "traditional",
+    "bustling",
+    "atmosphere"
+   ]
+  },
+  {
+   "type": "fill",
+   "q": "Everyone is smiling. The market has a happy ___.",
+   "a": "atmosphere",
+   "w": [
+    "bargain",
+    "modern",
+    "convenient"
+   ]
+  },
+  {
+   "type": "fill",
+   "q": "At a traditional market, you can ___, but in a mall, you can't.",
+   "a": "bargain",
+   "w": [
+    "modern",
+    "bustling",
+    "atmosphere"
+   ]
+  },
+  {
+   "type": "fill",
+   "q": "Everything is in one place, so shopping in the mall is ___.",
+   "a": "convenient",
+   "w": [
+    "traditional",
+    "bustling",
+    "bargain"
+   ]
+  },
+  {
+   "type": "fill",
+   "q": "Ben Thanh Market is always ___ with tourists and shoppers.",
+   "a": "bustling",
+   "w": [
+    "quiet",
+    "convenient",
+    "atmosphere"
+   ]
+  },
+  {
+   "type": "fill",
+   "q": "I like the friendly ___ of my grandma's market.",
+   "a": "atmosphere",
+   "w": [
+    "bargain",
+    "modern",
+    "convenient"
+   ]
+  },
+  {
+   "type": "tf",
+   "q": "This picture shows a bustling place.",
+   "a": false,
+   "img": "img/e5-u5s-convenient.jpg",
+   "explain": "It shows a small shop at night with only two people."
+  },
+  {
+   "type": "tf",
+   "q": "This picture shows a bustling place.",
+   "a": true,
+   "img": "img/e5-u5s-bustling.jpg",
+   "explain": "There are many people and motorbikes."
+  },
+  {
+   "type": "tf",
+   "q": "This is a traditional market.",
+   "a": true,
+   "img": "img/e5-u5s-traditional.jpg"
+  },
+  {
+   "type": "tf",
+   "q": "This is a traditional market.",
+   "a": false,
+   "img": "img/e5-u5s-modern.jpg",
+   "explain": "It is a modern shopping mall."
+  },
+  {
+   "type": "tf",
+   "q": "The woman is bargaining with the seller.",
+   "a": true,
+   "img": "img/e5-u5s-bargain.jpg",
+   "explain": "She wants a lower price for the fruit."
+  },
+  {
+   "type": "tf",
+   "q": "The atmosphere here is sad and quiet.",
+   "a": false,
+   "img": "img/e5-u5s-atmosphere.jpg",
+   "explain": "Everyone is laughing. The atmosphere is happy."
+  },
+  {
+   "type": "tf",
+   "q": "In picture 1, people can buy fish.",
+   "a": true,
+   "img": "img/e5-u5s-compare.jpg"
+  },
+  {
+   "type": "tf",
+   "q": "In picture 2, people bargain at an open stall.",
+   "a": false,
+   "img": "img/e5-u5s-compare.jpg",
+   "explain": "Picture 2 is a modern shopping mall. The woman pays with a card."
+  },
+  {
+   "type": "tf",
+   "q": "A shopping mall is usually more modern than a traditional market.",
+   "a": true
+  },
+  {
+   "type": "match",
+   "q": "Match the word and the meaning.",
+   "pairs": [
+    [
+     "bargain",
+     "talk to get a lower price"
+    ],
+    [
+     "traditional",
+     "old style, from long ago"
+    ],
+    [
+     "modern",
+     "new style"
+    ]
+   ]
+  },
+  {
+   "type": "match",
+   "q": "Match the word and the meaning.",
+   "pairs": [
+    [
+     "bustling",
+     "busy and full of people"
+    ],
+    [
+     "convenient",
+     "easy and saves time"
+    ],
+    [
+     "atmosphere",
+     "the feeling of a place"
+    ]
+   ]
+  },
+  {
+   "type": "match",
+   "q": "Match the place and the word.",
+   "pairs": [
+    [
+     "a market with baskets and conical hats",
+     "traditional"
+    ],
+    [
+     "a mall with an escalator",
+     "modern"
+    ],
+    [
+     "a shop near your home, open at night",
+     "convenient"
+    ],
+    [
+     "a street full of people and motorbikes",
+     "bustling"
+    ]
+   ]
+  },
+  {
+   "type": "match",
+   "q": "Match the two halves.",
+   "pairs": [
+    [
+     "At the market, you can",
+     "bargain with the sellers."
+    ],
+    [
+     "A modern mall has",
+     "an escalator and bright lights."
+    ],
+    [
+     "A convenient shop",
+     "saves you time."
+    ],
+    [
+     "A happy market has",
+     "a friendly atmosphere."
+    ]
+   ]
+  }
+ ]
+}
