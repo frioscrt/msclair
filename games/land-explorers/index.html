@@ -279,7 +279,7 @@ details.custom code { background: var(--paper); padding: 1px 5px; border-radius:
   background: radial-gradient(circle at 30% 20%, #8fdcec 0, #5fc3dc 60%, #48b2d0 100%);
   box-shadow: 0 0 0 10px #f9edcd, 0 0 0 18px rgba(255,255,255,.35), 0 14px 30px rgba(16,80,106,.25);
 }
-.map svg.world { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 34px; }
+.map .world { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 34px; }
 #chips { position: absolute; top: 0; left: 0; right: 0; bottom: 0; }
 .chip {
   position: absolute; transform: translate(-50%, -50%); width: 11.5%; background: #fff; border-radius: 14px;
@@ -306,11 +306,34 @@ details.custom code { background: var(--paper); padding: 1px 5px; border-radius:
   .island { display: grid; }
 }
 .heroMap { position: relative; width: min(520px, 100%); padding-top: min(281px, 54%); margin: 0 auto 6px; border-radius: 26px; background: #5fc3dc; box-shadow: 0 0 0 6px #f9edcd; }
-.heroMap svg.world { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 26px; }
+.heroMap .world { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 26px; }
 .hpin { position: absolute; transform: translate(-50%, -50%); width: 9%; }
 .hpin .flg { display: block; width: 100%; height: auto; border-radius: 2px; box-shadow: 0 0 0 2px #fff, 0 3px 4px rgba(0,0,0,.25); }
 @media (prefers-reduced-motion: reduce) { .chip.treasure { animation: none; } }
 @media (prefers-reduced-motion: reduce) { .tile.treasure, .tcard, .slide.on .txt, .slide.on .art, .slide.on .art .tile, .slide.on .cards-art div { animation: none !important; } }
+
+/* ---------- Storybook pictures (ChatGPT art, Dec 2026) ---------- */
+.ic { display: inline-block; height: 1.25em; width: auto; vertical-align: -.28em; }
+.ic.tf { height: 1.35em; vertical-align: -.32em; }
+.map .world, .heroMap .world { object-fit: fill; display: block; user-select: none; -webkit-user-drag: none; }
+.map { background: #2bc3d8; box-shadow: 0 0 0 8px #fff, 0 0 0 12px #2b2340, 0 14px 30px rgba(16,80,106,.25); }
+.heroMap { background: #2bc3d8; box-shadow: 0 0 0 6px #fff, 0 0 0 9px #2b2340; }
+.chip { border: 3px solid #2b2340; box-shadow: 0 4px 0 #2b2340; }
+.chip.owned { box-shadow: 0 4px 0 #2b2340, 0 0 0 3px #fff; }
+.chip .pts, .chip .shield, .chip .sword, .chip .lock, .chip .bonus { border: 2px solid #2b2340; box-shadow: none; display: inline-flex; align-items: center; gap: 2px; white-space: nowrap; }
+.chip .ot { display: flex; align-items: center; justify-content: center; gap: 2px; }
+.tile .shield, .tile .sword, .tile .lock, .tile .bonus, .tile .flag { display: inline-flex; align-items: center; gap: 3px; }
+.tile .flag { justify-content: center; }
+.qhead .ptag, .qhead .btag, .qhead .mode { display: inline-flex; align-items: center; gap: 4px; }
+.qhead [hidden] { display: none !important; }
+.hero h1 { line-height: 0; margin: 6px 0 4px; }
+.hero .title { width: min(380px, 80%); height: auto; }
+.tierart b { display: inline-flex; align-items: center; gap: 4px; }
+.art .big .cup { width: 4.2em; height: auto; }
+.wincup { display: block; width: min(180px, 40vw); height: auto; margin: 16px auto -6px; }
+.wincup[hidden] { display: none; }
+.podium .medal { display: grid; place-items: center; }
+.podium .mimg { width: 1.6em; height: auto; display: block; }
 </style>
 </head>
 <body>
@@ -320,7 +343,7 @@ details.custom code { background: var(--paper); padding: 1px 5px; border-radius:
   <div class="wrap">
     <div class="hero">
       <div class="heroMap" id="heroMap"></div>
-      <h1>Land Explorers</h1>
+      <h1><img class="title" src="img/title.webp" alt="Land Explorers"></h1>
       <p id="heroSub">Grade 5 Math · Area &amp; Length Units · m², hectares, acres, km², km</p>
     </div>
 
@@ -375,12 +398,12 @@ details.custom code { background: var(--paper); padding: 1px 5px; border-radius:
       <h3>Rules</h3>
       <div class="row">
         <button class="pill" id="optSteal">🔁 Steal on wrong answer</button>
-        <button class="pill" id="optRaid">⚔️ Raid other teams' countries</button>
-        <button class="pill" id="optTreasure">💰 Treasure on empty countries</button>
+        <button class="pill" id="optRaid"><img class="ic" src="img/ic-swords.webp" alt=""> Raid other teams' countries</button>
+        <button class="pill" id="optTreasure"><img class="ic" src="img/ic-chest.webp" alt=""> Treasure on empty countries</button>
       </div>
       <p class="rules-note"><b>Steal:</b> if a team answers wrong, the next team can answer the same question and win the country for half the points.<br>
-      <b>Raid:</b> a team that owns at least one country may attack a country owned by another team with a harder question. Right: the country and its points change owner. Wrong: the raiding team loses half the country's points. A newly planted country has a 🛡️ shield for one round, so nobody can raid it yet.<br>
-      <b>Treasure:</b> from round 3, a country that nobody owns gets a 💰 bonus at the end of every round (+50, up to +200). The team that wins the country takes the treasure too.</p>
+      <b>Raid:</b> a team that owns at least one country may attack a country owned by another team with a harder question. Right: the country and its points change owner. Wrong: the raiding team loses half the country's points. A newly planted country has a <img class="ic" src="img/ic-shield.webp" alt=""> shield for one round, so nobody can raid it yet.<br>
+      <b>Treasure:</b> from round 3, a country that nobody owns gets a <img class="ic" src="img/ic-chest.webp" alt=""> bonus at the end of every round (+50, up to +200). The team that wins the country takes the treasure too.</p>
       <div id="roundsBox" hidden style="margin-top:12px">
         <div class="row" id="roundsPick" role="group" aria-label="Number of rounds">
           <b style="margin-right:6px">Rounds:</b>
@@ -412,7 +435,7 @@ details.custom code { background: var(--paper); padding: 1px 5px; border-radius:
 <!-- ============ GAME ============ -->
 <section id="game" class="screen">
   <div class="topbar">
-    <h2>🌍 Land Explorers<small id="setName"></small></h2>
+    <h2><img class="ic" src="img/ic-compass.webp" alt=""> Land Explorers<small id="setName"></small></h2>
     <button class="btn small" id="teacherBtn" style="background:var(--gold);color:#5a3d00;box-shadow:0 5px 0 #c99500">🧑‍🏫 Teacher</button>
     <button class="btn ghost small" id="howBtn">❓ How to play</button>
     <button class="btn ghost small" id="guideBtn">📏 Unit Guide</button>
@@ -427,7 +450,7 @@ details.custom code { background: var(--paper); padding: 1px 5px; border-radius:
       <div class="panel"><h3>Scores</h3><div id="scores"></div></div>
       <div class="panel legend">
         <b style="color:var(--ink)">Points</b><br>
-        <span id="ptsLegend">⭐ 100 = easy · ⭐⭐ 200 = medium · ⭐⭐⭐ 300 = hard</span><br>
+        <span id="ptsLegend"></span><br>
         Keys 1–5 or A–E choose an answer.
         <div id="ruleLegend"></div>
       </div>
@@ -438,6 +461,7 @@ details.custom code { background: var(--paper); padding: 1px 5px; border-radius:
 <!-- ============ END ============ -->
 <section id="end" class="screen">
   <div class="wrap">
+    <img id="winCup" class="wincup" src="img/trophy.webp" alt="" hidden>
     <h1 id="winTitle">We have a winner!</h1>
     <div class="podium" id="podium"></div>
     <div class="start-row">
@@ -529,12 +553,6 @@ details.custom code { background: var(--paper); padding: 1px 5px; border-radius:
 /* =========================================================
    Pictures (inline SVG, viewBox 200×130)
    ========================================================= */
-const SKY = '<rect width="200" height="130" fill="#cfefff"/>';
-const SUN = '<circle cx="176" cy="20" r="11" fill="#ffd34d"/>';
-const tree = (x, y, s = 1, c = "#3e8a2e") =>
-  `<rect x="${x - 2 * s}" y="${y}" width="${4 * s}" height="${12 * s}" fill="#7a4b26"/><circle cx="${x}" cy="${y - 2 * s}" r="${10 * s}" fill="${c}"/>`;
-const palm = (x, y, s = 1) =>
-  `<path d="M${x} ${y} q${3 * s} ${-18 * s} ${-2 * s} ${-36 * s}" stroke="#8b5a2b" stroke-width="${4 * s}" fill="none"/><path d="M${x - 2 * s} ${y - 36 * s} q${-14 * s} ${-6 * s} ${-22 * s} ${4 * s} M${x - 2 * s} ${y - 36 * s} q${14 * s} ${-6 * s} ${22 * s} ${4 * s} M${x - 2 * s} ${y - 36 * s} q${-8 * s} ${-14 * s} ${-20 * s} ${-10 * s} M${x - 2 * s} ${y - 36 * s} q${8 * s} ${-14 * s} ${20 * s} ${-10 * s}" stroke="#3e8a2e" stroke-width="${4 * s}" fill="none" stroke-linecap="round"/>`;
 /* 5-point star path */
 function star(cx, cy, r, fill) {
   let d = "";
@@ -545,95 +563,13 @@ function star(cx, cy, r, fill) {
   return `<path d="${d}Z" fill="${fill}"/>`;
 }
 
-/* Landmark pictures, one per country (viewBox 200×130) */
-const PICS = {
-  vietnam: () => SKY + SUN + // One Pillar Pagoda on a lotus pond
-    '<path d="M0 70 Q50 60 100 70 T200 66 V130 H0Z" fill="#9fd36b"/>' +
-    '<rect y="88" width="200" height="42" fill="#5fb7d8"/>' +
-    [[30, 104], [52, 116], [150, 106], [172, 118], [128, 120]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="9" ry="4" fill="#3e9a48"/>`).join("") +
-    '<circle cx="54" cy="113" r="3" fill="#ff8fb1"/><circle cx="150" cy="103" r="3" fill="#ff8fb1"/>' +
-    '<rect x="95" y="64" width="10" height="36" fill="#8b5a2b"/><rect x="84" y="62" width="32" height="5" fill="#6b3a1f"/>' +
-    '<rect x="78" y="44" width="44" height="18" fill="#c0392b"/><rect x="92" y="48" width="16" height="14" fill="#7a2418"/>' +
-    '<path d="M64 46 Q100 40 136 46 L126 34 Q100 28 74 34 Z" fill="#5a3418"/><path d="M60 47 l8 -6 M140 47 l-8 -6" stroke="#5a3418" stroke-width="3"/>' +
-    '<path d="M82 34 Q100 18 118 34 Z" fill="#6b3a1f"/><circle cx="100" cy="20" r="3" fill="#e8b23a"/>' +
-    tree(22, 64, .9) + tree(180, 62, 1, "#4fa63a"),
-  japan: () => '<rect width="200" height="130" fill="#ffe9d6"/><circle cx="150" cy="36" r="18" fill="#e8402f"/>' + // Mount Fuji + torii
-    '<path d="M10 110 L80 30 Q100 22 120 30 L190 110 Z" fill="#5f7fb8"/>' +
-    '<path d="M64 48 L80 30 Q100 22 120 30 L136 48 L124 44 L112 52 L100 42 L88 52 L76 44 Z" fill="#fff"/>' +
-    '<rect y="100" width="200" height="30" fill="#8fd16a"/>' +
-    '<g fill="#d63a2a"><rect x="130" y="70" width="5" height="44"/><rect x="163" y="70" width="5" height="44"/><rect x="124" y="78" width="50" height="5"/></g><path d="M118 70 Q149 62 180 70 L178 64 Q149 56 120 64 Z" fill="#2b2b2b"/>' +
-    tree(30, 104, .8, "#f4a6c0") + tree(52, 106, .7, "#f4a6c0"),
-  korea: () => SKY + SUN + // palace gate
-    '<path d="M0 74 Q60 54 120 70 T200 62 V130 H0Z" fill="#8fbf7a"/><rect y="104" width="200" height="26" fill="#d9c9a3"/>' +
-    '<rect x="40" y="78" width="120" height="28" fill="#c9b79a"/><path d="M86 106 V92 Q100 80 114 92 V106 Z" fill="#4a3a2a"/>' +
-    '<g fill="#c0392b"><rect x="54" y="62" width="5" height="16"/><rect x="80" y="62" width="5" height="16"/><rect x="115" y="62" width="5" height="16"/><rect x="141" y="62" width="5" height="16"/></g>' +
-    '<rect x="50" y="58" width="100" height="5" fill="#2f8f7a"/>' +
-    '<path d="M30 60 Q100 50 170 60 L156 46 Q100 40 44 46 Z" fill="#3b4a4a"/><path d="M26 61 l10 -8 M174 61 l-10 -8" stroke="#3b4a4a" stroke-width="3"/>' +
-    '<rect x="62" y="38" width="76" height="8" fill="#c0392b"/><path d="M50 40 Q100 30 150 40 L138 28 Q100 22 62 28 Z" fill="#3b4a4a"/>',
-  china: () => SKY + SUN + // Great Wall on the hills
-    '<path d="M0 60 L40 34 L80 56 L120 28 L160 50 L200 36 V130 H0Z" fill="#9cc9a2"/><path d="M0 84 Q50 66 100 82 T200 74 V130 H0Z" fill="#6fb35a"/>' +
-    '<path d="M-5 112 Q30 92 60 98 T110 78 T160 70 T205 52" stroke="#b88a5a" stroke-width="12" fill="none"/>' +
-    '<path d="M-5 106 Q30 86 60 92 T110 72 T160 64 T205 46" stroke="#d9b07a" stroke-width="3" fill="none" stroke-dasharray="4 3"/>' +
-    '<g fill="#b88a5a" stroke="#8a6238" stroke-width="1.5"><rect x="50" y="80" width="18" height="18"/><rect x="104" y="60" width="18" height="18"/><rect x="156" y="52" width="16" height="16"/></g>' +
-    '<path d="M48 80 h22 M102 60 h22 M154 52 h20" stroke="#8a6238" stroke-width="3" stroke-dasharray="3 2"/>',
-  thailand: () => '<rect width="200" height="130" fill="#ffe6c4"/><circle cx="34" cy="26" r="13" fill="#ffb15c"/>' + // temple
-    '<rect y="104" width="200" height="26" fill="#e8c27a"/>' +
-    '<path d="M150 104 V60 Q158 40 158 18 Q158 40 166 60 V104 Z" fill="#f2c230" stroke="#c99500" stroke-width="2"/>' +
-    '<rect x="44" y="74" width="92" height="30" fill="#fff4e0"/><g fill="#c0392b"><rect x="54" y="76" width="8" height="28"/><rect x="118" y="76" width="8" height="28"/></g>' +
-    '<rect x="80" y="82" width="20" height="22" fill="#7a2418"/>' +
-    '<path d="M36 76 L90 46 L144 76 Z" fill="#c0392b"/><path d="M50 62 L90 30 L130 62 Z" fill="#2f6fb8"/><path d="M62 48 L90 18 L118 48 Z" fill="#c0392b"/>' +
-    '<path d="M36 76 L28 66 M144 76 L152 66 M50 62 L44 52 M130 62 L136 52 M90 18 V8" stroke="#f2c230" stroke-width="3" stroke-linecap="round"/>',
-  australia: () => SKY + SUN + // Sydney Opera House + bridge
-    '<rect y="86" width="200" height="44" fill="#3fa7d6"/><path d="M0 98 q20 -4 40 0 t40 0 t40 0 t40 0 t40 0" stroke="#bfe9f7" stroke-width="2" fill="none"/>' +
-    '<path d="M110 60 Q160 10 205 60" stroke="#7a8796" stroke-width="5" fill="none"/><path d="M110 60 H205" stroke="#7a8796" stroke-width="4"/>' +
-    [118, 132, 146, 160, 174, 188].map(x => `<path d="M${x} 60 V${60 - Math.sqrt(Math.max(0, 47 * 47 - (x - 157) * (x - 157))) * .9 + 12}" stroke="#7a8796" stroke-width="1.5"/>`).join("") +
-    '<rect x="10" y="80" width="100" height="10" fill="#e3c9a3"/>' +
-    '<path d="M20 80 Q34 44 52 40 Q46 62 52 80 Z" fill="#fff" stroke="#c7ccd6" stroke-width="1.5"/>' +
-    '<path d="M44 80 Q60 36 82 30 Q74 58 82 80 Z" fill="#fff" stroke="#c7ccd6" stroke-width="1.5"/>' +
-    '<path d="M74 80 Q88 50 104 46 Q98 66 104 80 Z" fill="#fff" stroke="#c7ccd6" stroke-width="1.5"/>',
-  india: () => '<rect width="200" height="130" fill="#ffe2cc"/><circle cx="170" cy="22" r="11" fill="#ffb15c"/>' + // Taj Mahal
-    '<rect y="96" width="200" height="34" fill="#8fd16a"/><rect x="90" y="96" width="20" height="34" fill="#7fcfe0"/>' +
-    '<rect x="50" y="62" width="100" height="36" fill="#fbf7ef" stroke="#d8cfc0" stroke-width="1.5"/>' +
-    '<path d="M90 98 V76 Q100 64 110 76 V98 Z" fill="#cdbfa8"/><path d="M60 98 V82 Q66 76 72 82 V98 Z M128 98 V82 Q134 76 140 82 V98 Z" fill="#e6dccb"/>' +
-    '<path d="M74 62 Q72 30 100 22 Q128 30 126 62 Z" fill="#fbf7ef" stroke="#d8cfc0" stroke-width="1.5"/><path d="M100 22 V10" stroke="#c99500" stroke-width="2.5"/>' +
-    '<path d="M56 62 Q56 50 64 48 Q72 50 72 62 Z M128 62 Q128 50 136 48 Q144 50 144 62 Z" fill="#fbf7ef" stroke="#d8cfc0" stroke-width="1.5"/>' +
-    '<g fill="#fbf7ef" stroke="#d8cfc0" stroke-width="1.5"><rect x="30" y="42" width="7" height="56"/><rect x="163" y="42" width="7" height="56"/></g>' +
-    '<path d="M28 42 l5.5 -8 l5.5 8 Z M161 42 l5.5 -8 l5.5 8 Z" fill="#fbf7ef" stroke="#d8cfc0" stroke-width="1.5"/>',
-  uk: () => '<rect width="200" height="130" fill="#dfe9f2"/>' + // Big Ben + red bus
-    '<rect y="104" width="200" height="26" fill="#9aa3ad"/>' +
-    '<rect x="44" y="34" width="34" height="76" fill="#c9a96a" stroke="#8a6d3a" stroke-width="2"/>' +
-    '<path d="M42 34 L61 4 L80 34 Z" fill="#5d6b5a"/><circle cx="61" cy="48" r="11" fill="#fff" stroke="#8a6d3a" stroke-width="2"/>' +
-    '<path d="M61 48 V41 M61 48 L66 51" stroke="#23324a" stroke-width="2" stroke-linecap="round"/>' +
-    '<path d="M50 66 V104 M61 66 V104 M72 66 V104" stroke="#8a6d3a" stroke-width="1.5"/>' +
-    '<rect x="100" y="70" width="86" height="38" rx="6" fill="#d62d2d"/><rect x="100" y="86" width="86" height="3" fill="#a31f1f"/>' +
-    [106, 124, 142, 160].map(x => `<rect x="${x}" y="74" width="14" height="9" rx="2" fill="#cfe8f7"/><rect x="${x}" y="92" width="14" height="9" rx="2" fill="#cfe8f7"/>`).join("") +
-    '<circle cx="118" cy="110" r="7" fill="#23324a"/><circle cx="168" cy="110" r="7" fill="#23324a"/>',
-  france: () => SKY + SUN + // Eiffel Tower
-    '<rect y="104" width="200" height="26" fill="#8fd16a"/>' + tree(30, 98, 1, "#4fa63a") + tree(170, 98, 1.1) +
-    '<g fill="none" stroke="#7a5a3a" stroke-width="3" stroke-linejoin="round">' +
-    '<path d="M66 110 Q88 74 94 20 M134 110 Q112 74 106 20 M94 20 L100 6 L106 20"/>' +
-    '<path d="M76 92 H124 M86 62 H114 M93 34 H107"/><path d="M80 110 Q100 86 120 110"/></g>' +
-    '<path d="M80 98 L120 98 M84 88 L116 88" stroke="#7a5a3a" stroke-width="1.5" stroke-dasharray="3 2"/>',
-  egypt: () => '<rect width="200" height="130" fill="#ffe9b8"/><circle cx="160" cy="26" r="14" fill="#ffb15c"/>' + // pyramids
-    '<rect y="96" width="200" height="34" fill="#e8c27a"/><path d="M0 100 Q50 92 100 100 T200 96" stroke="#d9ad5e" stroke-width="3" fill="none"/>' +
-    '<path d="M20 100 L70 36 L120 100 Z" fill="#e0b25c"/><path d="M70 36 L120 100 L92 100 Z" fill="#c4954a"/>' +
-    '<path d="M100 100 L136 56 L172 100 Z" fill="#e0b25c"/><path d="M136 56 L172 100 L152 100 Z" fill="#c4954a"/>' +
-    '<g fill="#a87436"><ellipse cx="166" cy="110" rx="12" ry="6"/><circle cx="162" cy="104" r="4"/><circle cx="170" cy="104" r="4"/><path d="M176 108 q6 -10 10 -12 l2 4 q-4 2 -8 10 Z"/><rect x="157" y="112" width="2.5" height="10"/><rect x="172" y="112" width="2.5" height="10"/></g>',
-  usa: () => SKY + SUN + // Statue of Liberty
-    '<rect y="96" width="200" height="34" fill="#3fa7d6"/><path d="M0 108 q20 -4 40 0 t40 0 t40 0 t40 0 t40 0" stroke="#bfe9f7" stroke-width="2" fill="none"/>' +
-    '<path d="M70 104 h60 l-8 -16 h-44 Z" fill="#b8a98a"/>' +
-    '<path d="M90 88 L92 50 Q100 44 108 50 L110 88 Z" fill="#6fbfa0"/>' +
-    '<circle cx="100" cy="42" r="7" fill="#6fbfa0"/><path d="M92 38 l-5 -6 M96 35 l-2 -7 M100 34 v-7 M104 35 l2 -7 M108 38 l5 -6" stroke="#6fbfa0" stroke-width="2.5" stroke-linecap="round"/>' +
-    '<path d="M106 52 L118 26" stroke="#6fbfa0" stroke-width="5" stroke-linecap="round"/><path d="M114 24 h8 l-2 4 h-4 Z" fill="#6fbfa0"/><path d="M118 22 q-4 -6 0 -12 q4 6 0 12" fill="#ffb02e"/>' +
-    '<rect x="86" y="58" width="9" height="12" rx="1" fill="#5aa88a"/>' +
-    '<g fill="#8fa3b8"><rect x="10" y="70" width="12" height="26"/><rect x="24" y="60" width="10" height="36"/><rect x="160" y="64" width="12" height="32"/><rect x="176" y="72" width="14" height="24"/></g>',
-  brazil: () => SKY + SUN + // Christ the Redeemer on a mountain, by the sea
-    '<rect y="100" width="200" height="30" fill="#3fa7d6"/>' +
-    '<path d="M20 100 Q60 30 100 40 Q140 30 170 100 Z" fill="#4f9a48"/><path d="M140 100 Q170 70 200 80 V100 Z" fill="#5fae47"/>' +
-    '<rect x="96" y="30" width="8" height="12" fill="#e8e3d6"/><path d="M80 18 H120" stroke="#e8e3d6" stroke-width="5" stroke-linecap="round"/>' +
-    '<path d="M95 18 L94 34 H106 L105 18 Z" fill="#e8e3d6"/><circle cx="100" cy="12" r="4" fill="#e8e3d6"/>' +
-    palm(30, 104, .7) + palm(178, 102, .6)
-};
+/* Landmark pictures, one per country (viewBox 200×130): storybook images in img/pl-<id>.webp */
+const PICS = Object.fromEntries(["vietnam", "japan", "korea", "china", "thailand", "australia", "india", "uk", "france", "egypt", "usa", "brazil"]
+  .map(id => [id, () => `<image href="img/pl-${id}.webp" width="200" height="130" preserveAspectRatio="xMidYMid slice"/>`]));
+/* Small picture icons (shield, swords, treasure, star, lock, compass) and team flags */
+const IC = (n, alt = "") => `<img class="ic" src="img/ic-${n}.webp" alt="${alt}">`;
+const FLAG_IMG = { "#e8402f": "red", "#2f7fd6": "blue", "#17915f": "green", "#9b4fd1": "purple" };
+const teamFlag = c => FLAG_IMG[c] ? `<img class="ic tf" src="img/flag-${FLAG_IMG[c]}.webp" alt="">` : "🚩";
 const svg = (inner, label) => `<svg viewBox="0 0 200 130" role="img" aria-label="${label}">${inner}</svg>`;
 
 /* Flags (viewBox 30×20) */
@@ -669,11 +605,7 @@ const WORLD = [
   "M822 362 L902 342 L952 372 L942 432 L882 452 L832 432 L812 402 Z" // Australia
 ];
 function worldSVG() {
-  return `<svg class="world" viewBox="0 0 1000 540" preserveAspectRatio="none" aria-hidden="true">
-    <defs><pattern id="wv" width="60" height="30" patternUnits="userSpaceOnUse"><path d="M0 15 q15 -8 30 0 t30 0" stroke="#e6f8fc" stroke-width="2" fill="none" opacity=".7"/></pattern></defs>
-    <rect width="1000" height="540" fill="url(#wv)"/>
-    ${WORLD.map(d => `<path d="${d}" fill="#bfe39a" stroke="#f6e3b4" stroke-width="8" stroke-linejoin="round"/><path d="${d}" fill="#a9d983"/>`).join("")}
-  </svg>`;
+  return `<img class="world" src="img/map.webp" alt="" draggable="false">`;
 }
 
 /* Rectangle diagram for "length × width" questions */
@@ -1029,8 +961,8 @@ function showGame() {
   const units = chosen === UNITS;
   $("setName").textContent = setTitle();
   $("guideBtn").hidden = !units;
-  $("ptsLegend").textContent = units ? "⭐ 100 = easy · ⭐⭐ 200 = medium · ⭐⭐⭐ 300 = hard"
-    : chosen === CUSTOM ? "⭐ 100 = 2 choices · 200 and 300 = 3–4 choices" : "⭐ 100 = True/False · 200 = Multiple choice · 300 = Fill in the blank";
+  $("ptsLegend").innerHTML = (units ? "⭐ 100 = easy · ⭐⭐ 200 = medium · ⭐⭐⭐ 300 = hard"
+    : chosen === CUSTOM ? "⭐ 100 = 2 choices · 200 and 300 = 3–4 choices" : "⭐ 100 = True/False · 200 = Multiple choice · 300 = Fill in the blank").replace(/⭐/g, IC("star"));
   show("game"); renderBoard();
 }
 $("startBtn").onclick = startGame;
@@ -1061,10 +993,10 @@ $("resumeBtn").onclick = async () => {
 function placeView(pl) {
   const o = S.owners[pl.id], tm = o != null ? S.teams[o] : null;
   const raidable = !!tm && canRaid(pl.id), bon = !tm && S.bonus[pl.id] || 0;
-  const badge = !tm ? `<span class="pts">${pl.pts}</span>` : S.raid && shielded(pl.id) ? `<span class="shield">🛡️ ${pl.pts}</span>` : raidable ? `<span class="sword">⚔️ ${pl.pts}</span>` : "";
+  const badge = !tm ? `<span class="pts">${pl.pts}</span>` : S.raid && shielded(pl.id) ? `<span class="shield">${IC("shield", "shield")} ${pl.pts}</span>` : raidable ? `<span class="sword">${IC("swords", "raid")} ${pl.pts}</span>` : "";
   const cls = `${tm ? " owned" : ""}${raidable ? " raidable" : ""}${bon ? " treasure" : ""}`;
   const attrs = `data-id="${pl.id}" ${tm && !raidable ? "disabled" : ""} aria-label="${pl.name}, ${pl.pts} points${bon ? ", treasure " + bon : ""}${tm ? ", owned by " + esc(tm.name) : ""}${raidable ? ", can be raided" : ""}"`;
-  const bonus = bon ? `<span class="bonus">💰 +${bon}</span>` : "";
+  const bonus = bon ? `<span class="bonus">${IC("chest", "treasure")} +${bon}</span>` : "";
   return { tm, cls, attrs, badge, bonus };
 }
 function renderBoard() {
@@ -1073,7 +1005,7 @@ function renderBoard() {
   $("chips").innerHTML = PLACES.map(pl => {
     const v = placeView(pl);
     return `<button class="chip${v.cls}" ${v.attrs} style="left:${pl.x}%;top:${pl.y}%;${v.tm ? "--tc:" + v.tm.color : ""}">
-      ${flag(pl.id)}<span class="cn">${pl.name}</span>${v.tm ? `<span class="ot">🚩 ${esc(v.tm.name)}</span>` : ""}${v.badge}${v.bonus}</button>`;
+      ${flag(pl.id)}<span class="cn">${pl.name}</span>${v.tm ? `<span class="ot">${teamFlag(v.tm.color)} ${esc(v.tm.name)}</span>` : ""}${v.badge}${v.bonus}</button>`;
   }).join("");
   // cards with pictures (phones)
   $("island").innerHTML = PLACES.map(pl => {
@@ -1081,19 +1013,19 @@ function renderBoard() {
     return `<button class="tile${v.cls}" ${v.attrs} ${v.tm ? `style="--tc:${v.tm.color}"` : ""}>
       ${svg(PICS[pl.id](), pl.name)}
       <div class="nm">${flag(pl.id)} ${pl.name}</div>
-      ${v.tm ? `<span class="flag">🚩 ${esc(v.tm.name)}</span>` : ""}${v.badge}${v.bonus}
+      ${v.tm ? `<span class="flag">${teamFlag(v.tm.color)} ${esc(v.tm.name)}</span>` : ""}${v.badge}${v.bonus}
     </button>`;
   }).join("");
   const t = S.teams[S.turn];
   $("turnBox").style.setProperty("--tc", t.color);
   const free = PLACES.some(p => S.owners[p.id] == null);
   const canPlay = PLACES.some(p => S.owners[p.id] == null || canRaid(p.id));
-  const hint = !canPlay ? `Nothing to pick this turn.<br><button class="btn small" id="skipBtn" style="margin-top:8px">Skip turn ▶</button>` : free ? (S.raid ? (ownsLand(S.turn) ? "Pick a free country, or ⚔️ raid!" : "Pick a free country! Plant your first flag to unlock ⚔️ raids.") : "Pick a country on the map!") : "No free countries left. ⚔️ Raid one!";
+  const hint = !canPlay ? `Nothing to pick this turn.<br><button class="btn small" id="skipBtn" style="margin-top:8px">Skip turn ▶</button>` : free ? (S.raid ? (ownsLand(S.turn) ? `Pick a free country, or ${IC("swords")} raid!` : `Pick a free country! Plant your first flag to unlock ${IC("swords")} raids.`) : "Pick a country on the map!") : `No free countries left. ${IC("swords")} Raid one!`;
   $("turnBox").innerHTML = (S.raid ? `<div class="rnd">Round ${Math.min(Math.floor(S.turnsTaken / S.teams.length) + 1, S.rounds)} of ${S.rounds}</div>` : "") + `Your turn:<b>${esc(t.name)}</b>${hint}`;
   if ($("skipBtn")) $("skipBtn").onclick = endTurn;
   $("ruleLegend").innerHTML = (S.steal ? "<br>🔁 Steal is ON: wrong answer → next team may steal (half points)." : "") +
-    (S.raid ? "<br>⚔️ Raid is ON: harder question. You need a country to raid. Wrong raid = lose half the points. 🛡️ = new flag, safe for one round." : "") +
-    (S.treasure ? `<br>💰 Treasure is ON: from round ${TREASURE_FROM + 1}, empty countries get +${TREASURE_STEP} every round.` : "");
+    (S.raid ? `<br>${IC("swords")} Raid is ON: harder question. You need a country to raid. Wrong raid = lose half the points. ${IC("shield")} = new flag, safe for one round.` : "") +
+    (S.treasure ? `<br>${IC("chest")} Treasure is ON: from round ${TREASURE_FROM + 1}, empty countries get +${TREASURE_STEP} every round.` : "");
   $("scores").innerHTML = S.teams.map((tm, i) =>
     `<div class="team${i === S.turn ? " turn" : ""}" style="--tc:${tm.color}"><span class="dot"></span><span class="tn">${esc(tm.name)}<br><span class="tl">${tm.land} ${tm.land === 1 ? "country" : "countries"}</span>${tm.adj ? `<span class="adj">teacher ${tm.adj > 0 ? "+" : ""}${tm.adj}</span>` : ""}${tm.noise ? `<span class="nb">NOISY ×${tm.noise}</span>` : ""}</span><span class="tp">${tm.pts}</span></div>`).join("");
 }
@@ -1143,11 +1075,11 @@ function openQuestion(id) {
   Q = { pl, ...(chosen === UNITS ? makeQuestion(pl, level) : libQuestion(level)), done: false, raid, team: S.turn, stealing: false };
   setWho(t);
   $("qPlace").innerHTML = flag(pl.id) + " " + pl.name;
-  $("qPts").textContent = "⭐ " + pl.pts;
+  $("qPts").innerHTML = IC("star") + " " + pl.pts;
   const bon = raid ? 0 : S.bonus[id] || 0;
-  $("qBonus").hidden = !bon; $("qBonus").textContent = `💰 +${bon} treasure`;
+  $("qBonus").hidden = !bon; $("qBonus").innerHTML = `${IC("chest")} +${bon} treasure`;
   $("qMode").hidden = !raid;
-  $("qMode").textContent = raid ? `⚔️ Raid on ${S.teams[S.owners[id]].name} · harder question` : "";
+  $("qMode").innerHTML = raid ? `${IC("swords")} Raid on ${esc(S.teams[S.owners[id]].name)} · harder question` : "";
   $("qPic").innerHTML = Q.pic || svg(PICS[pl.id](), pl.name);
   $("qText").textContent = Q.text;
   const CC = ["#e8402f", "#2f7fd6", "#e8a700", "#17915f", "#9b4fd1"];
@@ -1193,12 +1125,12 @@ function answer(i) {
     const victim = S.teams[S.owners[pl.id]];
     victim.pts = Math.max(0, victim.pts - pl.pts); victim.land--;
     t.pts += pl.pts; t.land++; S.owners[pl.id] = Q.team; delete S.shield[pl.id];
-    head = `⚔️ Raid success! ${esc(t.name)} takes ${esc(pl.name)} from ${esc(victim.name)} (+${pl.pts})`;
+    head = `${IC("swords")} Raid success! ${esc(t.name)} takes ${esc(pl.name)} from ${esc(victim.name)} (+${pl.pts})`;
     mini = "Keep it safe: other teams can raid it back.";
   } else if (ok) {
     const gain = Q.stealing ? half : pl.pts, bon = S.bonus[pl.id] || 0;
     t.pts += gain + bon; t.land++; S.owners[pl.id] = Q.team; delete S.bonus[pl.id]; S.shield[pl.id] = S.turnsTaken;
-    const plus = bon ? `+${gain} and 💰 +${bon} treasure` : `+${gain}`;
+    const plus = bon ? `+${gain} and ${IC("chest")} +${bon} treasure` : `+${gain}`;
     head = Q.stealing ? `🔁 Stolen! ${esc(pl.name)} belongs to ${esc(t.name)} (${plus})` : `✅ Correct! ${esc(pl.name)} belongs to ${esc(t.name)} (${plus})`;
   } else if (Q.raid) {
     t.pts = Math.max(0, t.pts - half);
@@ -1206,7 +1138,7 @@ function answer(i) {
   } else if (canSteal) {
     const nxt = (Q.team + 1) % S.teams.length;
     head = `${i == null ? "⏰ Time is up!" : "❌ Not this time."} Can ${esc(S.teams[nxt].name)} steal it?`;
-    mini = `Steal = answer the same question and win ${esc(pl.name)} for ${half} points${S.bonus[pl.id] ? ` and the 💰 +${S.bonus[pl.id]} treasure` : ""}.`;
+    mini = `Steal = answer the same question and win ${esc(pl.name)} for ${half} points${S.bonus[pl.id] ? ` and the ${IC("chest")} +${S.bonus[pl.id]} treasure` : ""}.`;
     $("qSteal").textContent = `🔁 ${S.teams[nxt].name} steals!`;
     $("qSteal").style.background = S.teams[nxt].color;
     $("qSteal").hidden = false;
@@ -1272,8 +1204,9 @@ function finish() {
   store.del(SAVE_KEY);
   const ranked = S.teams.slice().sort((a, b) => b.pts - a.pts || b.land - a.land);
   const top = ranked[0], tie = ranked.filter(t => t.pts === top.pts && t.land === top.land);
-  $("winTitle").textContent = tie.length > 1 ? "It’s a tie! Great explorers!" : `🏆 ${top.name} wins!`;
-  const medals = ["🥇", "🥈", "🥉", "🎖️"];
+  $("winTitle").innerHTML = (tie.length > 1 ? "It’s a tie! Great explorers!" : `${esc(top.name)} wins!`);
+  $("winCup").hidden = false;
+  const medals = [1, 2, 3].map(n => `<img class="mimg" src="img/medal-${n}.webp" alt="${n}">`).concat("🎖️");
   $("podium").innerHTML = ranked.map((t, i) =>
     `<div class="team" style="--tc:${t.color}"><span class="medal">${medals[i]}</span><span class="dot"></span><span class="tn">${esc(t.name)}<br><span class="tl">${t.land} ${t.land === 1 ? "country" : "countries"}</span></span><span class="tp">${t.pts}</span></div>`).join("");
   show("end"); sfx("win"); confetti(180);
@@ -1351,8 +1284,8 @@ $("tRows").onclick = e => { const b = e.target.closest("[data-a]"); if (b) teach
 function miniTile(id, o = {}) {
   const pl = PLACES.find(p => p.id === id);
   const tm = o.team != null ? { name: DEFAULT_NAMES[o.team], color: TEAM_COLORS[o.team] } : null;
-  const badge = o.shield ? `<span class="shield">🛡️ ${pl.pts}</span>` : o.lock ? `<span class="lock">🔒 ${pl.pts}</span>` : o.sword ? `<span class="sword">⚔️ ${pl.pts}</span>` : !tm ? `<span class="pts">${pl.pts}</span>` : "";
-  return `<div class="tile${tm ? " owned" : ""}${o.bonus ? " treasure" : ""}" ${tm ? `style="--tc:${tm.color}"` : ""}>${svg(PICS[id](), pl.name)}<div class="nm">${flag(id)} ${pl.name}</div>${tm ? `<span class="flag">🚩 ${esc(tm.name)}</span>` : ""}${badge}${o.bonus ? `<span class="bonus">💰 +${o.bonus}</span>` : ""}</div>`;
+  const badge = o.shield ? `<span class="shield">${IC("shield")} ${pl.pts}</span>` : o.lock ? `<span class="lock">${IC("lock")} ${pl.pts}</span>` : o.sword ? `<span class="sword">${IC("swords")} ${pl.pts}</span>` : !tm ? `<span class="pts">${pl.pts}</span>` : "";
+  return `<div class="tile${tm ? " owned" : ""}${o.bonus ? " treasure" : ""}" ${tm ? `style="--tc:${tm.color}"` : ""}>${svg(PICS[id](), pl.name)}<div class="nm">${flag(id)} ${pl.name}</div>${tm ? `<span class="flag">${teamFlag(tm.color)} ${esc(tm.name)}</span>` : ""}${badge}${o.bonus ? `<span class="bonus">${IC("chest")} +${o.bonus}</span>` : ""}</div>`;
 }
 function introSlides() {
   const units = chosen === UNITS, custom = chosen === CUSTOM;
@@ -1363,18 +1296,18 @@ function introSlides() {
     ["Right answer = your country", ["The country and its points are yours!", "Wrong answer: the country stays free."],
       miniTile("france") + `<span class="arrow">→</span>` + miniTile("france", { team: 0 })],
     ["Points", ["Bigger points, harder questions."],
-      `<div class="tierart">${[100, 200, 300].map((p, i) => `<div><b>⭐ ${p}</b>${tiers[i]}</div>`).join("")}</div>`]
+      `<div class="tierart">${[100, 200, 300].map((p, i) => `<div><b>${IC("star")} ${p}</b>${tiers[i]}</div>`).join("")}</div>`]
   ];
   if (S.steal) sl.push(["🔁 Steal", ["Wrong answer? The next team can answer the same question.", "Right: they win the country for half the points."],
     miniTile("korea") + `<span class="arrow">→</span>` + miniTile("korea", { team: 1 })]);
-  if (S.raid) sl.push(["⚔️ Raid", ["Own a country first, then attack another team's country with a harder question.", "Right: the country is yours. Wrong: lose half its points. 🛡️ New flags are safe for one round."],
+  if (S.raid) sl.push([IC("swords") + " Raid", ["Own a country first, then attack another team's country with a harder question.", `Right: the country is yours. Wrong: lose half its points. ${IC("shield")} New flags are safe for one round.`],
     miniTile("china", { team: 0, shield: true }) + `<span class="arrow">→</span>` + miniTile("china", { team: 0, sword: true }) + `<span class="arrow">→</span>` + miniTile("china", { team: 1 })]);
-  if (S.treasure) sl.push(["💰 Treasure", ["Nobody wants a country? It grows a treasure every round!", `+${TREASURE_STEP}, +${TREASURE_STEP * 2}, +${TREASURE_STEP * 3}… up to +${TREASURE_MAX}. Win the country, take the treasure!`],
+  if (S.treasure) sl.push([IC("chest") + " Treasure", ["Nobody wants a country? It grows a treasure every round!", `+${TREASURE_STEP}, +${TREASURE_STEP * 2}, +${TREASURE_STEP * 3}… up to +${TREASURE_MAX}. Win the country, take the treasure!`],
     miniTile("brazil", { bonus: TREASURE_STEP }) + `<span class="arrow">→</span>` + miniTile("brazil", { bonus: TREASURE_STEP * 3 })]);
   sl.push(["Teacher's cards", ["Too noisy? The teacher gives your team a card.", `Quiet and kind teams get +${QUIET} points!`],
     `<div class="cards-art"><div class="c1"><small>1st time</small>Warning</div><div class="c2"><small>2nd time</small>−${NOISE_STEPS[1]} points</div><div class="c3"><small>3rd time</small>−${NOISE_STEPS[2]} points</div><div class="c4"><small>Quiet &amp; kind</small>+${QUIET} points</div></div>`]);
-  sl.push(["How to win", [S.raid ? `The game ends after ${S.rounds} rounds.` : "The game ends when every country has an owner.", "The team with the most points wins! 🏆"],
-    `<div class="big">🌍<br>Most points<br>wins!</div>`]);
+  sl.push(["How to win", [S.raid ? `The game ends after ${S.rounds} rounds.` : "The game ends when every country has an owner.", `The team with the most points wins! ${IC("star")}`],
+    `<div class="big"><img class="cup" src="img/trophy.webp" alt=""><br>Most points<br>wins!</div>`]);
   return sl;
 }
 let iIdx = 0;
