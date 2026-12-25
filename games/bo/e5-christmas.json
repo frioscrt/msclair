@@ -1,0 +1,678 @@
+{
+ "id": "e5-christmas",
+ "title": "Christmas vocabulary",
+ "subject": "English",
+ "grade": "5",
+ "book": "Communication",
+ "lang": "en",
+ "status": "approved",
+ "source": "Clair nhờ soạn 25/12/2026, không theo bài nào trong sách: 16 từ chủ đề Christmas, Claude chọn từ và vẽ hình (SVG).",
+ "updated": "2026-12-25T01:10:00Z",
+ "questions": [
+  {
+   "type": "mc",
+   "q": "Look at the picture. Which word is it?",
+   "a": "Santa Claus",
+   "w": [
+    "elf",
+    "snowman",
+    "reindeer"
+   ],
+   "img": "img/e5-xmas-santa.svg",
+   "explain": "He has a white beard and a red suit."
+  },
+  {
+   "type": "mc",
+   "q": "Look at the picture. Which word is it?",
+   "a": "reindeer",
+   "w": [
+    "elf",
+    "snowman",
+    "sleigh"
+   ],
+   "img": "img/e5-xmas-reindeer.svg",
+   "explain": "It is an animal with antlers and a red nose."
+  },
+  {
+   "type": "mc",
+   "q": "Look at the picture. Which word is it?",
+   "a": "sleigh",
+   "w": [
+    "chimney",
+    "stocking",
+    "wreath"
+   ],
+   "img": "img/e5-xmas-sleigh.svg",
+   "explain": "It moves on the snow and carries presents."
+  },
+  {
+   "type": "mc",
+   "q": "Look at the picture. Which word is it?",
+   "a": "elf",
+   "w": [
+    "snowman",
+    "reindeer",
+    "gingerbread man"
+   ],
+   "img": "img/e5-xmas-elf.svg",
+   "explain": "Elves are small, with big pointed ears."
+  },
+  {
+   "type": "mc",
+   "q": "Look at the picture. Which word is it?",
+   "a": "snowman",
+   "w": [
+    "Santa Claus",
+    "elf",
+    "gingerbread man"
+   ],
+   "img": "img/e5-xmas-snowman.svg",
+   "explain": "It is made of snow and has a carrot nose."
+  },
+  {
+   "type": "mc",
+   "q": "Look at the picture. Which word is it?",
+   "a": "Christmas tree",
+   "w": [
+    "wreath",
+    "candy cane",
+    "candle"
+   ],
+   "img": "img/e5-xmas-tree.svg",
+   "explain": "It has lights, ornaments and a star on top."
+  },
+  {
+   "type": "mc",
+   "q": "Look at the picture. Which word is it?",
+   "a": "ornament",
+   "w": [
+    "bell",
+    "candle",
+    "stocking"
+   ],
+   "img": "img/e5-xmas-ornament.svg",
+   "explain": "It is a pretty ball. We hang it on the tree."
+  },
+  {
+   "type": "mc",
+   "q": "Look at the picture. Which word is it?",
+   "a": "wreath",
+   "w": [
+    "ornament",
+    "stocking",
+    "sleigh"
+   ],
+   "img": "img/e5-xmas-wreath.svg",
+   "explain": "It is a ring of leaves on the door."
+  },
+  {
+   "type": "mc",
+   "q": "Look at the picture. Which word is it?",
+   "a": "stocking",
+   "w": [
+    "present",
+    "chimney",
+    "wreath"
+   ],
+   "img": "img/e5-xmas-stocking.svg",
+   "explain": "It is a big sock for small gifts."
+  },
+  {
+   "type": "mc",
+   "q": "Look at the picture. Which word is it?",
+   "a": "present",
+   "w": [
+    "stocking",
+    "ornament",
+    "bell"
+   ],
+   "img": "img/e5-xmas-present.svg",
+   "explain": "It is a gift in a box with a ribbon."
+  },
+  {
+   "type": "mc",
+   "q": "Look at the picture. Which word is it?",
+   "a": "bell",
+   "w": [
+    "candle",
+    "ornament",
+    "carol"
+   ],
+   "img": "img/e5-xmas-bell.svg",
+   "explain": "It rings: ding-dong!"
+  },
+  {
+   "type": "mc",
+   "q": "Look at the picture. Which word is it?",
+   "a": "candle",
+   "w": [
+    "bell",
+    "chimney",
+    "candy cane"
+   ],
+   "img": "img/e5-xmas-candle.svg",
+   "explain": "It has a small flame and gives light."
+  },
+  {
+   "type": "mc",
+   "q": "Look at the picture. Which word is it?",
+   "a": "candy cane",
+   "w": [
+    "candle",
+    "stocking",
+    "gingerbread man"
+   ],
+   "img": "img/e5-xmas-candy-cane.svg",
+   "explain": "It is a red and white sweet."
+  },
+  {
+   "type": "mc",
+   "q": "Look at the picture. Which word is it?",
+   "a": "gingerbread man",
+   "w": [
+    "snowman",
+    "elf",
+    "candy cane"
+   ],
+   "img": "img/e5-xmas-gingerbread-man.svg",
+   "explain": "It is a cookie. It looks like a little man."
+  },
+  {
+   "type": "mc",
+   "q": "Look at the picture. Which word is it?",
+   "a": "chimney",
+   "w": [
+    "sleigh",
+    "candle",
+    "stocking"
+   ],
+   "img": "img/e5-xmas-chimney.svg",
+   "explain": "It is on the roof. Smoke comes out of it."
+  },
+  {
+   "type": "mc",
+   "q": "Look at the picture. Which word is it?",
+   "a": "carol",
+   "w": [
+    "present",
+    "bell",
+    "wreath"
+   ],
+   "img": "img/e5-xmas-carol.svg",
+   "explain": "The children are singing a carol."
+  },
+  {
+   "type": "mc",
+   "q": "“A song people sing at Christmas.” Which word is it?",
+   "a": "carol",
+   "w": [
+    "bell",
+    "wreath",
+    "elf"
+   ]
+  },
+  {
+   "type": "mc",
+   "q": "“A ring of leaves we hang on the door.” Which word is it?",
+   "a": "wreath",
+   "w": [
+    "stocking",
+    "candle",
+    "sleigh"
+   ]
+  },
+  {
+   "type": "mc",
+   "q": "“A big sock for small gifts.” Which word is it?",
+   "a": "stocking",
+   "w": [
+    "ornament",
+    "chimney",
+    "wreath"
+   ]
+  },
+  {
+   "type": "mc",
+   "q": "“A pretty thing we hang on the Christmas tree.” Which word is it?",
+   "a": "ornament",
+   "w": [
+    "chimney",
+    "sleigh",
+    "carol"
+   ]
+  },
+  {
+   "type": "mc",
+   "q": "“Smoke goes up and out of the house through it.” Which word is it?",
+   "a": "chimney",
+   "w": [
+    "candle",
+    "stocking",
+    "bell"
+   ]
+  },
+  {
+   "type": "mc",
+   "q": "“Santa's small helper who makes toys.” Which word is it?",
+   "a": "elf",
+   "w": [
+    "reindeer",
+    "snowman",
+    "gingerbread man"
+   ]
+  },
+  {
+   "type": "mc",
+   "q": "“Santa's car for the snow. It has no wheels.” Which word is it?",
+   "a": "sleigh",
+   "w": [
+    "chimney",
+    "present",
+    "stocking"
+   ]
+  },
+  {
+   "type": "mc",
+   "q": "“A sweet that looks like a walking stick.” Which word is it?",
+   "a": "candy cane",
+   "w": [
+    "candle",
+    "gingerbread man",
+    "ornament"
+   ]
+  },
+  {
+   "type": "mc",
+   "q": "Fill in the missing letter: w r _ a t h",
+   "a": "e",
+   "w": [
+    "a",
+    "i",
+    "o"
+   ],
+   "img": "img/e5-xmas-wreath.svg",
+   "explain": "wreath"
+  },
+  {
+   "type": "mc",
+   "q": "Fill in the missing letter: s l e _ g h",
+   "a": "i",
+   "w": [
+    "a",
+    "e",
+    "y"
+   ],
+   "img": "img/e5-xmas-sleigh.svg",
+   "explain": "sleigh"
+  },
+  {
+   "type": "mc",
+   "q": "Fill in the missing letter: c h i m n _ y",
+   "a": "e",
+   "w": [
+    "a",
+    "i",
+    "o"
+   ],
+   "img": "img/e5-xmas-chimney.svg",
+   "explain": "chimney"
+  },
+  {
+   "type": "mc",
+   "q": "Fill in the missing letter: c a n d l _",
+   "a": "e",
+   "w": [
+    "a",
+    "i",
+    "y"
+   ],
+   "img": "img/e5-xmas-candle.svg",
+   "explain": "candle"
+  },
+  {
+   "type": "mc",
+   "q": "Fill in the missing letter: r e _ n d e e r",
+   "a": "i",
+   "w": [
+    "a",
+    "e",
+    "y"
+   ],
+   "img": "img/e5-xmas-reindeer.svg",
+   "explain": "reindeer"
+  },
+  {
+   "type": "mc",
+   "q": "Fill in the missing letter: p r e s _ n t",
+   "a": "e",
+   "w": [
+    "a",
+    "i",
+    "o"
+   ],
+   "img": "img/e5-xmas-present.svg",
+   "explain": "present"
+  },
+  {
+   "type": "mc",
+   "q": "Which one can we eat?",
+   "a": "gingerbread man",
+   "w": [
+    "ornament",
+    "wreath",
+    "bell"
+   ],
+   "pics": {
+    "gingerbread man": "img/e5-xmas-gingerbread-man.svg",
+    "ornament": "img/e5-xmas-ornament.svg",
+    "wreath": "img/e5-xmas-wreath.svg",
+    "bell": "img/e5-xmas-bell.svg"
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Which one can we ring?",
+   "a": "bell",
+   "w": [
+    "candle",
+    "stocking",
+    "present"
+   ],
+   "pics": {
+    "bell": "img/e5-xmas-bell.svg",
+    "candle": "img/e5-xmas-candle.svg",
+    "stocking": "img/e5-xmas-stocking.svg",
+    "present": "img/e5-xmas-present.svg"
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Which one pulls the sleigh?",
+   "a": "reindeer",
+   "w": [
+    "snowman",
+    "elf",
+    "gingerbread man"
+   ],
+   "pics": {
+    "reindeer": "img/e5-xmas-reindeer.svg",
+    "snowman": "img/e5-xmas-snowman.svg",
+    "elf": "img/e5-xmas-elf.svg",
+    "gingerbread man": "img/e5-xmas-gingerbread-man.svg"
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Which one melts when the sun is hot?",
+   "a": "snowman",
+   "w": [
+    "bell",
+    "ornament",
+    "sleigh"
+   ],
+   "explain": "A snowman is made of snow.",
+   "pics": {
+    "snowman": "img/e5-xmas-snowman.svg",
+    "bell": "img/e5-xmas-bell.svg",
+    "ornament": "img/e5-xmas-ornament.svg",
+    "sleigh": "img/e5-xmas-sleigh.svg"
+   }
+  },
+  {
+   "type": "mc",
+   "q": "A: What do you want for Christmas? B: I want a new bike. A: Wow, that is a big ___!",
+   "a": "present",
+   "w": [
+    "carol",
+    "candle",
+    "chimney"
+   ]
+  },
+  {
+   "type": "mc",
+   "q": "A: What are you doing? B: I am hanging ___ on the Christmas tree.",
+   "a": "ornaments",
+   "w": [
+    "chimneys",
+    "sleighs",
+    "snowmen"
+   ]
+  },
+  {
+   "type": "mc",
+   "q": "A: Can you hear the children? B: Yes! They are singing Christmas ___.",
+   "a": "carols",
+   "w": [
+    "candles",
+    "wreaths",
+    "stockings"
+   ]
+  },
+  {
+   "type": "mc",
+   "q": "Which sentence is correct?",
+   "a": "The elves are making toys.",
+   "w": [
+    "The elfs are making toys.",
+    "The elves is making toys.",
+    "The elf are making toys."
+   ],
+   "explain": "One elf, two elves."
+  },
+  {
+   "type": "mc",
+   "q": "Which sentence is correct?",
+   "a": "Two reindeer are running.",
+   "w": [
+    "Two reindeers is running.",
+    "Two reindeer is running.",
+    "Two reindeer are run."
+   ],
+   "explain": "One reindeer, two reindeer. The word does not change."
+  },
+  {
+   "type": "tf",
+   "q": "This is a wreath.",
+   "a": true,
+   "img": "img/e5-xmas-wreath.svg"
+  },
+  {
+   "type": "tf",
+   "q": "This is a stocking.",
+   "a": false,
+   "img": "img/e5-xmas-candy-cane.svg",
+   "explain": "This is a candy cane."
+  },
+  {
+   "type": "tf",
+   "q": "It is made of snow.",
+   "a": false,
+   "img": "img/e5-xmas-gingerbread-man.svg",
+   "explain": "It is a gingerbread man. It is a cookie."
+  },
+  {
+   "type": "tf",
+   "q": "The children are singing.",
+   "a": true,
+   "img": "img/e5-xmas-carol.svg"
+  },
+  {
+   "type": "tf",
+   "q": "This is a candle. It gives light.",
+   "a": true,
+   "img": "img/e5-xmas-candle.svg"
+  },
+  {
+   "type": "tf",
+   "q": "This is an ornament.",
+   "a": false,
+   "img": "img/e5-xmas-bell.svg",
+   "explain": "This is a bell."
+  },
+  {
+   "type": "tf",
+   "q": "Christmas Day is on December 25th.",
+   "a": true
+  },
+  {
+   "type": "tf",
+   "q": "A reindeer has antlers on its head.",
+   "a": true,
+   "img": "img/e5-xmas-reindeer.svg"
+  },
+  {
+   "type": "tf",
+   "q": "A sleigh has four wheels.",
+   "a": false,
+   "explain": "A sleigh has no wheels. It slides on the snow."
+  },
+  {
+   "type": "fill",
+   "q": "We put a star on top of the Christmas ___.",
+   "a": "tree",
+   "w": [
+    "bell",
+    "candle",
+    "stocking"
+   ]
+  },
+  {
+   "type": "fill",
+   "q": "Santa comes down the ___ at night.",
+   "a": "chimney",
+   "w": [
+    "wreath",
+    "ornament",
+    "candle"
+   ]
+  },
+  {
+   "type": "fill",
+   "q": "Santa rides in a ___ in the sky.",
+   "a": "sleigh",
+   "w": [
+    "stocking",
+    "chimney",
+    "bell"
+   ]
+  },
+  {
+   "type": "fill",
+   "q": "The children hang their ___ by the fireplace.",
+   "a": "stockings",
+   "w": [
+    "chimneys",
+    "snowmen",
+    "carols"
+   ]
+  },
+  {
+   "type": "fill",
+   "q": "Let’s make a ___! We can use a carrot for its nose.",
+   "a": "snowman",
+   "w": [
+    "sleigh",
+    "wreath",
+    "candle"
+   ]
+  },
+  {
+   "type": "fill",
+   "q": "It is dark. Mum lights a ___.",
+   "a": "candle",
+   "w": [
+    "carol",
+    "present",
+    "wreath"
+   ]
+  },
+  {
+   "type": "fill",
+   "q": "There is a green ___ with red berries on our door.",
+   "a": "wreath",
+   "w": [
+    "sleigh",
+    "chimney",
+    "carol"
+   ]
+  },
+  {
+   "type": "fill",
+   "q": "Ding-dong! I can hear a ___.",
+   "a": "bell",
+   "w": [
+    "candle",
+    "stocking",
+    "wreath"
+   ]
+  },
+  {
+   "type": "fill",
+   "q": "I open my ___ on Christmas morning. It is a toy robot!",
+   "a": "present",
+   "w": [
+    "carol",
+    "chimney",
+    "elf"
+   ]
+  },
+  {
+   "type": "fill",
+   "q": "My sister bakes a gingerbread ___ in the oven.",
+   "a": "man",
+   "w": [
+    "cane",
+    "tree",
+    "bell"
+   ]
+  },
+  {
+   "type": "match",
+   "q": "Match the word and the meaning.",
+   "pairs": [
+    [
+     "carol",
+     "a Christmas song"
+    ],
+    [
+     "present",
+     "a gift"
+    ],
+    [
+     "stocking",
+     "a big sock for gifts"
+    ],
+    [
+     "wreath",
+     "a ring of leaves"
+    ],
+    [
+     "candle",
+     "it gives light"
+    ]
+   ]
+  },
+  {
+   "type": "match",
+   "q": "Match the two halves.",
+   "pairs": [
+    [
+     "Santa Claus",
+     "gives presents to children."
+    ],
+    [
+     "The reindeer",
+     "pull the sleigh."
+    ],
+    [
+     "The elves",
+     "make toys."
+    ],
+    [
+     "The snowman",
+     "has a carrot nose."
+    ]
+   ]
+  }
+ ]
+}
