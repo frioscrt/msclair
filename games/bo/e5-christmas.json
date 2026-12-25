@@ -6,8 +6,8 @@
  "book": "Communication",
  "lang": "en",
  "status": "approved",
- "source": "Clair nhờ soạn 25/12/2026, không theo bài nào trong sách: 16 từ chủ đề Christmas, Claude chọn từ và vẽ hình (SVG).",
- "updated": "2026-12-25T01:10:00Z",
+ "source": "Clair nhờ soạn 25/12/2026, không theo bài nào trong sách: 14 từ chủ đề Christmas, Claude chọn từ và vẽ hình (SVG).",
+ "updated": "2026-12-25T01:20:00Z",
  "questions": [
   {
    "type": "mc",
@@ -38,7 +38,7 @@
    "q": "Look at the picture. Which word is it?",
    "a": "sleigh",
    "w": [
-    "chimney",
+    "present",
     "stocking",
     "wreath"
    ],
@@ -79,26 +79,14 @@
     "candle"
    ],
    "img": "img/e5-xmas-tree.svg",
-   "explain": "It has lights, ornaments and a star on top."
-  },
-  {
-   "type": "mc",
-   "q": "Look at the picture. Which word is it?",
-   "a": "ornament",
-   "w": [
-    "bell",
-    "candle",
-    "stocking"
-   ],
-   "img": "img/e5-xmas-ornament.svg",
-   "explain": "It is a pretty ball. We hang it on the tree."
+   "explain": "It is a green tree with lights and a star on top."
   },
   {
    "type": "mc",
    "q": "Look at the picture. Which word is it?",
    "a": "wreath",
    "w": [
-    "ornament",
+    "bell",
     "stocking",
     "sleigh"
    ],
@@ -111,7 +99,7 @@
    "a": "stocking",
    "w": [
     "present",
-    "chimney",
+    "candle",
     "wreath"
    ],
    "img": "img/e5-xmas-stocking.svg",
@@ -123,7 +111,7 @@
    "a": "present",
    "w": [
     "stocking",
-    "ornament",
+    "candle",
     "bell"
    ],
    "img": "img/e5-xmas-present.svg",
@@ -135,8 +123,8 @@
    "a": "bell",
    "w": [
     "candle",
-    "ornament",
-    "carol"
+    "present",
+    "wreath"
    ],
    "img": "img/e5-xmas-bell.svg",
    "explain": "It rings: ding-dong!"
@@ -147,7 +135,7 @@
    "a": "candle",
    "w": [
     "bell",
-    "chimney",
+    "present",
     "candy cane"
    ],
    "img": "img/e5-xmas-candle.svg",
@@ -176,18 +164,6 @@
    ],
    "img": "img/e5-xmas-gingerbread-man.svg",
    "explain": "It is a cookie. It looks like a little man."
-  },
-  {
-   "type": "mc",
-   "q": "Look at the picture. Which word is it?",
-   "a": "chimney",
-   "w": [
-    "sleigh",
-    "candle",
-    "stocking"
-   ],
-   "img": "img/e5-xmas-chimney.svg",
-   "explain": "It is on the roof. Smoke comes out of it."
   },
   {
    "type": "mc",
@@ -226,29 +202,9 @@
    "q": "“A big sock for small gifts.” Which word is it?",
    "a": "stocking",
    "w": [
-    "ornament",
-    "chimney",
-    "wreath"
-   ]
-  },
-  {
-   "type": "mc",
-   "q": "“A pretty thing we hang on the Christmas tree.” Which word is it?",
-   "a": "ornament",
-   "w": [
-    "chimney",
+    "bell",
     "sleigh",
-    "carol"
-   ]
-  },
-  {
-   "type": "mc",
-   "q": "“Smoke goes up and out of the house through it.” Which word is it?",
-   "a": "chimney",
-   "w": [
-    "candle",
-    "stocking",
-    "bell"
+    "wreath"
    ]
   },
   {
@@ -266,7 +222,7 @@
    "q": "“Santa's car for the snow. It has no wheels.” Which word is it?",
    "a": "sleigh",
    "w": [
-    "chimney",
+    "bell",
     "present",
     "stocking"
    ]
@@ -278,7 +234,7 @@
    "w": [
     "candle",
     "gingerbread man",
-    "ornament"
+    "bell"
    ]
   },
   {
@@ -307,15 +263,15 @@
   },
   {
    "type": "mc",
-   "q": "Fill in the missing letter: c h i m n _ y",
-   "a": "e",
+   "q": "Fill in the missing letter: c a n d _   c a n e",
+   "a": "y",
    "w": [
-    "a",
     "i",
-    "o"
+    "e",
+    "a"
    ],
-   "img": "img/e5-xmas-chimney.svg",
-   "explain": "chimney"
+   "img": "img/e5-xmas-candy-cane.svg",
+   "explain": "candy cane"
   },
   {
    "type": "mc",
@@ -358,13 +314,13 @@
    "q": "Which one can we eat?",
    "a": "gingerbread man",
    "w": [
-    "ornament",
+    "candle",
     "wreath",
     "bell"
    ],
    "pics": {
     "gingerbread man": "img/e5-xmas-gingerbread-man.svg",
-    "ornament": "img/e5-xmas-ornament.svg",
+    "candle": "img/e5-xmas-candle.svg",
     "wreath": "img/e5-xmas-wreath.svg",
     "bell": "img/e5-xmas-bell.svg"
    }
@@ -407,14 +363,14 @@
    "a": "snowman",
    "w": [
     "bell",
-    "ornament",
+    "present",
     "sleigh"
    ],
    "explain": "A snowman is made of snow.",
    "pics": {
     "snowman": "img/e5-xmas-snowman.svg",
     "bell": "img/e5-xmas-bell.svg",
-    "ornament": "img/e5-xmas-ornament.svg",
+    "present": "img/e5-xmas-present.svg",
     "sleigh": "img/e5-xmas-sleigh.svg"
    }
   },
@@ -425,17 +381,7 @@
    "w": [
     "carol",
     "candle",
-    "chimney"
-   ]
-  },
-  {
-   "type": "mc",
-   "q": "A: What are you doing? B: I am hanging ___ on the Christmas tree.",
-   "a": "ornaments",
-   "w": [
-    "chimneys",
-    "sleighs",
-    "snowmen"
+    "wreath"
    ]
   },
   {
@@ -504,7 +450,7 @@
   },
   {
    "type": "tf",
-   "q": "This is an ornament.",
+   "q": "This is a candle.",
    "a": false,
    "img": "img/e5-xmas-bell.svg",
    "explain": "This is a bell."
@@ -538,21 +484,11 @@
   },
   {
    "type": "fill",
-   "q": "Santa comes down the ___ at night.",
-   "a": "chimney",
-   "w": [
-    "wreath",
-    "ornament",
-    "candle"
-   ]
-  },
-  {
-   "type": "fill",
    "q": "Santa rides in a ___ in the sky.",
    "a": "sleigh",
    "w": [
     "stocking",
-    "chimney",
+    "candle",
     "bell"
    ]
   },
@@ -561,7 +497,7 @@
    "q": "The children hang their ___ by the fireplace.",
    "a": "stockings",
    "w": [
-    "chimneys",
+    "sleighs",
     "snowmen",
     "carols"
    ]
@@ -592,7 +528,7 @@
    "a": "wreath",
    "w": [
     "sleigh",
-    "chimney",
+    "stocking",
     "carol"
    ]
   },
@@ -612,8 +548,18 @@
    "a": "present",
    "w": [
     "carol",
-    "chimney",
+    "wreath",
     "elf"
+   ]
+  },
+  {
+   "type": "fill",
+   "q": "My ___ is red and white. It is sweet!",
+   "a": "candy cane",
+   "w": [
+    "candle",
+    "wreath",
+    "stocking"
    ]
   },
   {
