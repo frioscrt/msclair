@@ -1,0 +1,723 @@
+{
+ "id": "e5-u5-outdoors",
+ "title": "Unit 5 · Exploring the outdoors",
+ "subject": "English",
+ "grade": "5",
+ "book": "Communication",
+ "lang": "en",
+ "status": "approved",
+ "source": "Slide E-project lớp 5, Unit 5 Exploring the outdoors (W17 G5 P1 U5), Let's learn 1, trang 8–17: hiking, camping, fishing, biking, kayaking, running, picnicking, surfing, gardening, sailing. Ảnh cắt từ ảnh chụp Clair gửi 28/12/2026. Nghĩa của hiking do Claude viết (thiếu ảnh trang 7).",
+ "updated": "2026-12-28T09:30:00Z",
+ "questions": [
+  {
+   "type": "mc",
+   "q": "Look at the picture. Which activity is it?",
+   "a": "hiking",
+   "w": [
+    "running",
+    "camping",
+    "gardening"
+   ],
+   "img": "img/e5-u5o-hiking.jpg",
+   "explain": "They are walking in the mountains with backpacks."
+  },
+  {
+   "type": "mc",
+   "q": "Look at the picture. Which activity is it?",
+   "a": "camping",
+   "w": [
+    "picnicking",
+    "hiking",
+    "gardening"
+   ],
+   "img": "img/e5-u5o-camping.jpg",
+   "explain": "There is a tent and a campfire."
+  },
+  {
+   "type": "mc",
+   "q": "Look at the picture. Which activity is it?",
+   "a": "fishing",
+   "w": [
+    "sailing",
+    "surfing",
+    "kayaking"
+   ],
+   "img": "img/e5-u5o-fishing.jpg",
+   "explain": "They have fishing rods."
+  },
+  {
+   "type": "mc",
+   "q": "Look at the picture. Which activity is it?",
+   "a": "biking",
+   "w": [
+    "running",
+    "hiking",
+    "surfing"
+   ],
+   "img": "img/e5-u5o-biking.jpg",
+   "explain": "He is riding a bike."
+  },
+  {
+   "type": "mc",
+   "q": "Look at the picture. Which activity is it?",
+   "a": "kayaking",
+   "w": [
+    "surfing",
+    "sailing",
+    "fishing"
+   ],
+   "img": "img/e5-u5o-kayaking.jpg",
+   "explain": "He is paddling a small boat."
+  },
+  {
+   "type": "mc",
+   "q": "Look at the picture. Which activity is it?",
+   "a": "running",
+   "w": [
+    "biking",
+    "hiking",
+    "gardening"
+   ],
+   "img": "img/e5-u5o-running.jpg",
+   "explain": "He is moving quickly on foot."
+  },
+  {
+   "type": "mc",
+   "q": "Look at the picture. Which activity is it?",
+   "a": "picnicking",
+   "w": [
+    "camping",
+    "gardening",
+    "fishing"
+   ],
+   "img": "img/e5-u5o-picnicking.jpg",
+   "explain": "They are eating on a blanket in the park."
+  },
+  {
+   "type": "mc",
+   "q": "Look at the picture. Which activity is it?",
+   "a": "surfing",
+   "w": [
+    "kayaking",
+    "sailing",
+    "fishing"
+   ],
+   "img": "img/e5-u5o-surfing.jpg",
+   "explain": "He is standing on a board on a big wave."
+  },
+  {
+   "type": "mc",
+   "q": "Look at the picture. Which activity is it?",
+   "a": "gardening",
+   "w": [
+    "picnicking",
+    "camping",
+    "hiking"
+   ],
+   "img": "img/e5-u5o-gardening.jpg",
+   "explain": "He is watering the flowers."
+  },
+  {
+   "type": "mc",
+   "q": "Look at the picture. Which activity is it?",
+   "a": "sailing",
+   "w": [
+    "kayaking",
+    "surfing",
+    "fishing"
+   ],
+   "img": "img/e5-u5o-sailing.jpg",
+   "explain": "The boat has big sails."
+  },
+  {
+   "type": "mc",
+   "q": "“Staying overnight in tents or campers outdoors.” Which activity is it?",
+   "a": "camping",
+   "w": [
+    "picnicking",
+    "hiking",
+    "sailing"
+   ]
+  },
+  {
+   "type": "mc",
+   "q": "“Catching fish in rivers, lakes, or oceans.” Which activity is it?",
+   "a": "fishing",
+   "w": [
+    "surfing",
+    "kayaking",
+    "sailing"
+   ]
+  },
+  {
+   "type": "mc",
+   "q": "“Riding a bicycle for fun or exercise.” Which activity is it?",
+   "a": "biking",
+   "w": [
+    "surfing",
+    "running",
+    "hiking"
+   ]
+  },
+  {
+   "type": "mc",
+   "q": "“Paddling a small boat on water.” Which activity is it?",
+   "a": "kayaking",
+   "w": [
+    "fishing",
+    "surfing",
+    "biking"
+   ]
+  },
+  {
+   "type": "mc",
+   "q": "“Moving quickly on foot for exercise or sport.” Which activity is it?",
+   "a": "running",
+   "w": [
+    "biking",
+    "hiking",
+    "surfing"
+   ]
+  },
+  {
+   "type": "mc",
+   "q": "“Eating a meal outside, often on a blanket.” Which activity is it?",
+   "a": "picnicking",
+   "w": [
+    "gardening",
+    "camping",
+    "fishing"
+   ]
+  },
+  {
+   "type": "mc",
+   "q": "“Riding waves on a board in the ocean.” Which activity is it?",
+   "a": "surfing",
+   "w": [
+    "sailing",
+    "kayaking",
+    "biking"
+   ]
+  },
+  {
+   "type": "mc",
+   "q": "“Cultivating plants and flowers in a yard.” Which activity is it?",
+   "a": "gardening",
+   "w": [
+    "camping",
+    "picnicking",
+    "hiking"
+   ]
+  },
+  {
+   "type": "mc",
+   "q": "“Navigating a boat using wind in the sails.” Which activity is it?",
+   "a": "sailing",
+   "w": [
+    "kayaking",
+    "surfing",
+    "fishing"
+   ]
+  },
+  {
+   "type": "mc",
+   "q": "You need a tent and a sleeping bag. Which activity is it?",
+   "a": "camping",
+   "w": [
+    "running",
+    "surfing",
+    "gardening"
+   ],
+   "pics": {
+    "camping": "img/e5-u5o-camping.jpg",
+    "running": "img/e5-u5o-running.jpg",
+    "surfing": "img/e5-u5o-surfing.jpg",
+    "gardening": "img/e5-u5o-gardening.jpg"
+   },
+   "explain": "You sleep in a tent when you go camping."
+  },
+  {
+   "type": "mc",
+   "q": "You need a helmet and two wheels. Which activity is it?",
+   "a": "biking",
+   "w": [
+    "fishing",
+    "picnicking",
+    "sailing"
+   ],
+   "pics": {
+    "biking": "img/e5-u5o-biking.jpg",
+    "fishing": "img/e5-u5o-fishing.jpg",
+    "picnicking": "img/e5-u5o-picnicking.jpg",
+    "sailing": "img/e5-u5o-sailing.jpg"
+   },
+   "explain": "A bike has two wheels."
+  },
+  {
+   "type": "mc",
+   "q": "You need a watering can and some seeds. Which activity is it?",
+   "a": "gardening",
+   "w": [
+    "hiking",
+    "kayaking",
+    "running"
+   ],
+   "pics": {
+    "gardening": "img/e5-u5o-gardening.jpg",
+    "hiking": "img/e5-u5o-hiking.jpg",
+    "kayaking": "img/e5-u5o-kayaking.jpg",
+    "running": "img/e5-u5o-running.jpg"
+   },
+   "explain": "You plant seeds and water them."
+  },
+  {
+   "type": "mc",
+   "q": "You need a paddle and a life jacket. Which activity is it?",
+   "a": "kayaking",
+   "w": [
+    "biking",
+    "picnicking",
+    "gardening"
+   ],
+   "pics": {
+    "kayaking": "img/e5-u5o-kayaking.jpg",
+    "biking": "img/e5-u5o-biking.jpg",
+    "picnicking": "img/e5-u5o-picnicking.jpg",
+    "gardening": "img/e5-u5o-gardening.jpg"
+   },
+   "explain": "You use a paddle to move the kayak."
+  },
+  {
+   "type": "mc",
+   "q": "You need a basket of food and a blanket. Which activity is it?",
+   "a": "picnicking",
+   "w": [
+    "surfing",
+    "running",
+    "sailing"
+   ],
+   "pics": {
+    "picnicking": "img/e5-u5o-picnicking.jpg",
+    "surfing": "img/e5-u5o-surfing.jpg",
+    "running": "img/e5-u5o-running.jpg",
+    "sailing": "img/e5-u5o-sailing.jpg"
+   },
+   "explain": "You sit on the blanket and eat."
+  },
+  {
+   "type": "mc",
+   "q": "Look at the picture. What are they doing?",
+   "a": "They are hiking in the mountains.",
+   "w": [
+    "They are surfing in the ocean.",
+    "They are fishing in a lake.",
+    "They are biking in the park."
+   ],
+   "img": "img/e5-u5o-hiking.jpg"
+  },
+  {
+   "type": "mc",
+   "q": "Look at the picture. What are they eating?",
+   "a": "watermelon",
+   "w": [
+    "pizza",
+    "ice cream",
+    "fish"
+   ],
+   "img": "img/e5-u5o-picnicking.jpg",
+   "explain": "They are eating watermelon on a blanket."
+  },
+  {
+   "type": "mc",
+   "q": "Look at the picture. What is the boy wearing on his head?",
+   "a": "a helmet",
+   "w": [
+    "a straw hat",
+    "a cap",
+    "a crown"
+   ],
+   "img": "img/e5-u5o-biking.jpg",
+   "explain": "A helmet keeps his head safe."
+  },
+  {
+   "type": "mc",
+   "q": "Look at the picture. What is the boy holding?",
+   "a": "a paddle",
+   "w": [
+    "a fishing rod",
+    "a surfboard",
+    "a watering can"
+   ],
+   "img": "img/e5-u5o-kayaking.jpg",
+   "explain": "He uses the paddle to move the kayak."
+  },
+  {
+   "type": "mc",
+   "q": "Look at the picture. What is the boy doing?",
+   "a": "He is watering the flowers.",
+   "w": [
+    "He is picking apples.",
+    "He is making a campfire.",
+    "He is catching fish."
+   ],
+   "img": "img/e5-u5o-gardening.jpg"
+  },
+  {
+   "type": "mc",
+   "q": "Look at the picture. What makes this boat move?",
+   "a": "the wind",
+   "w": [
+    "a paddle",
+    "an engine",
+    "the sun"
+   ],
+   "img": "img/e5-u5o-sailing.jpg",
+   "explain": "The wind pushes the sails."
+  },
+  {
+   "type": "mc",
+   "q": "Look at the picture. Where are the man and the boy?",
+   "a": "in a boat",
+   "w": [
+    "in a tent",
+    "on a mountain",
+    "on a bus"
+   ],
+   "img": "img/e5-u5o-fishing.jpg",
+   "explain": "They are fishing in a small boat."
+  },
+  {
+   "type": "mc",
+   "q": "Which activity is NOT on water?",
+   "a": "hiking",
+   "w": [
+    "surfing",
+    "kayaking",
+    "sailing"
+   ],
+   "explain": "We go hiking on land."
+  },
+  {
+   "type": "mc",
+   "q": "Which activity do you do in the ocean, not in a yard?",
+   "a": "surfing",
+   "w": [
+    "gardening",
+    "running",
+    "picnicking"
+   ],
+   "explain": "You need big waves to surf."
+  },
+  {
+   "type": "mc",
+   "q": "Which one is good exercise for your legs?",
+   "a": "biking",
+   "w": [
+    "fishing",
+    "picnicking",
+    "sailing"
+   ],
+   "explain": "You use your legs to ride a bike."
+  },
+  {
+   "type": "mc",
+   "q": "A: What are you doing this weekend? B: I'm going ___. My dad has a new tent.",
+   "a": "camping",
+   "w": [
+    "surfing",
+    "biking",
+    "running"
+   ]
+  },
+  {
+   "type": "mc",
+   "q": "A: Do you like ___? B: Yes, I do. I grow roses and tomatoes at home.",
+   "a": "gardening",
+   "w": [
+    "sailing",
+    "hiking",
+    "fishing"
+   ]
+  },
+  {
+   "type": "mc",
+   "q": "A: Did you catch anything? B: Yes! We went ___ and caught three big fish.",
+   "a": "fishing",
+   "w": [
+    "hiking",
+    "biking",
+    "gardening"
+   ]
+  },
+  {
+   "type": "mc",
+   "q": "A: Why do you have a surfboard? B: Because I'm going ___ at the beach.",
+   "a": "surfing",
+   "w": [
+    "camping",
+    "fishing",
+    "running"
+   ]
+  },
+  {
+   "type": "fill",
+   "q": "We go ___ in the mountains. We walk for three hours.",
+   "a": "hiking",
+   "w": [
+    "surfing",
+    "sailing",
+    "kayaking"
+   ]
+  },
+  {
+   "type": "fill",
+   "q": "Mai rides her new bicycle in the park. She loves ___.",
+   "a": "biking",
+   "w": [
+    "running",
+    "gardening",
+    "fishing"
+   ]
+  },
+  {
+   "type": "fill",
+   "q": "My family is ___ in the park. We have sandwiches and fruit on a blanket.",
+   "a": "picnicking",
+   "w": [
+    "surfing",
+    "biking",
+    "sailing"
+   ]
+  },
+  {
+   "type": "fill",
+   "q": "Nam puts on his sports shoes and goes ___ every morning. He is very fast.",
+   "a": "running",
+   "w": [
+    "fishing",
+    "sailing",
+    "camping"
+   ]
+  },
+  {
+   "type": "fill",
+   "q": "There is a lot of wind today. Let's put up the sails and go ___!",
+   "a": "sailing",
+   "w": [
+    "hiking",
+    "running",
+    "biking"
+   ]
+  },
+  {
+   "type": "fill",
+   "q": "Grandma is ___. She is planting flowers in the yard.",
+   "a": "gardening",
+   "w": [
+    "fishing",
+    "kayaking",
+    "surfing"
+   ]
+  },
+  {
+   "type": "fill",
+   "q": "They are ___ by the lake. Tonight they will sleep in a tent.",
+   "a": "camping",
+   "w": [
+    "running",
+    "biking",
+    "surfing"
+   ]
+  },
+  {
+   "type": "fill",
+   "q": "Sit in the small boat and use your paddle. ___ is fun!",
+   "a": "Kayaking",
+   "w": [
+    "Hiking",
+    "Gardening",
+    "Running"
+   ]
+  },
+  {
+   "type": "fill",
+   "q": "The waves are big today, so Leo takes his board and goes ___.",
+   "a": "surfing",
+   "w": [
+    "gardening",
+    "camping",
+    "picnicking"
+   ]
+  },
+  {
+   "type": "fill",
+   "q": "Be quiet, or the fish will swim away! We are ___.",
+   "a": "fishing",
+   "w": [
+    "running",
+    "biking",
+    "gardening"
+   ]
+  },
+  {
+   "type": "mc",
+   "q": "Which word is spelled correctly?",
+   "a": "picnicking",
+   "w": [
+    "picnicing",
+    "picniking",
+    "picnicng"
+   ],
+   "explain": "picnic + k + ing: we add a “k”."
+  },
+  {
+   "type": "mc",
+   "q": "Which word is spelled correctly?",
+   "a": "running",
+   "w": [
+    "runing",
+    "runnig",
+    "runeing"
+   ],
+   "explain": "run + n + ing: we double the “n”."
+  },
+  {
+   "type": "mc",
+   "q": "Which word is spelled correctly?",
+   "a": "kayaking",
+   "w": [
+    "kayakking",
+    "kaiaking",
+    "cayaking"
+   ],
+   "explain": "kayak + ing."
+  },
+  {
+   "type": "mc",
+   "q": "Which word is spelled correctly?",
+   "a": "hiking",
+   "w": [
+    "hikeing",
+    "hikking",
+    "hicking"
+   ],
+   "explain": "hike + ing: we drop the “e”."
+  },
+  {
+   "type": "tf",
+   "q": "They are camping.",
+   "a": true,
+   "img": "img/e5-u5o-camping.jpg",
+   "explain": "There is a tent and a campfire."
+  },
+  {
+   "type": "tf",
+   "q": "The boy is kayaking.",
+   "a": false,
+   "img": "img/e5-u5o-surfing.jpg",
+   "explain": "He is surfing. He is standing on a board."
+  },
+  {
+   "type": "tf",
+   "q": "The family is picnicking.",
+   "a": true,
+   "img": "img/e5-u5o-picnicking.jpg",
+   "explain": "They are eating on a blanket."
+  },
+  {
+   "type": "tf",
+   "q": "The boy is biking.",
+   "a": false,
+   "img": "img/e5-u5o-running.jpg",
+   "explain": "He is running."
+  },
+  {
+   "type": "tf",
+   "q": "The two children are carrying backpacks.",
+   "a": true,
+   "img": "img/e5-u5o-hiking.jpg",
+   "explain": "They are hiking with backpacks."
+  },
+  {
+   "type": "tf",
+   "q": "The boy is wearing a life jacket.",
+   "a": true,
+   "img": "img/e5-u5o-kayaking.jpg",
+   "explain": "A life jacket keeps him safe on the water."
+  },
+  {
+   "type": "tf",
+   "q": "You need big waves to go gardening.",
+   "a": false,
+   "explain": "You need big waves to go surfing."
+  },
+  {
+   "type": "tf",
+   "q": "When you go camping, you stay overnight outdoors.",
+   "a": true
+  },
+  {
+   "type": "tf",
+   "q": "You need a paddle to go hiking.",
+   "a": false,
+   "explain": "You need a paddle to go kayaking."
+  },
+  {
+   "type": "tf",
+   "q": "Sailing boats use the wind to move.",
+   "a": true
+  },
+  {
+   "type": "match",
+   "q": "Match the activity with its meaning.",
+   "pairs": [
+    [
+     "hiking",
+     "Going for a long walk in the mountains or the countryside."
+    ],
+    [
+     "kayaking",
+     "Paddling a small boat on water."
+    ],
+    [
+     "picnicking",
+     "Eating a meal outside, often on a blanket."
+    ],
+    [
+     "sailing",
+     "Navigating a boat using wind in the sails."
+    ],
+    [
+     "running",
+     "Moving quickly on foot for exercise or sport."
+    ]
+   ]
+  },
+  {
+   "type": "match",
+   "q": "Match the activity with its meaning.",
+   "pairs": [
+    [
+     "camping",
+     "Staying overnight in tents or campers outdoors."
+    ],
+    [
+     "fishing",
+     "Catching fish in rivers, lakes, or oceans."
+    ],
+    [
+     "biking",
+     "Riding a bicycle for fun or exercise."
+    ],
+    [
+     "surfing",
+     "Riding waves on a board in the ocean."
+    ],
+    [
+     "gardening",
+     "Cultivating plants and flowers in a yard."
+    ]
+   ]
+  }
+ ]
+}
