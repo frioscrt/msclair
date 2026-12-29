@@ -1,0 +1,541 @@
+{
+  "id": "t3k-hk1-p9-lv",
+  "title": "HK1 · Phần 9 · Toán hai bước",
+  "subject": "Math",
+  "grade": "3",
+  "book": "Kết nối tri thức",
+  "lang": "vi",
+  "status": "approved",
+  "source": "SGK Toán 3 Kết nối tri thức, tập 1 (Bài 1–44). Câu hỏi tự soạn, đáp án do máy tính ra; dạng câu theo đề cuối học kì 1 tham khảo trên mạng.",
+  "updated": "2026-12-29T12:00:00Z",
+  "questions": [
+    {
+      "type": "mc",
+      "q": "Một sợi dây dài 56 cm được cắt thành 8 đoạn bằng nhau. Hỏi 3 đoạn như thế dài bao nhiêu xăng-ti-mét?",
+      "a": "21 cm",
+      "w": [
+        "7 cm",
+        "53 cm",
+        "24 cm"
+      ],
+      "explain": "Mỗi đoạn dài: 56 : 8 = 7 (cm). 3 đoạn dài: 7 × 3 = 21 (cm)."
+    },
+    {
+      "type": "mc",
+      "q": "Mẹ mua 26 quả trứng vịt và số trứng gà gấp 5 lần số trứng vịt. Hỏi mẹ mua tất cả bao nhiêu quả trứng?",
+      "a": "156 quả trứng",
+      "w": [
+        "130 quả trứng",
+        "31 quả trứng",
+        "155 quả trứng"
+      ],
+      "explain": "Số trứng gà: 26 × 5 = 130 (quả trứng). Số trứng mẹ mua: 26 + 130 = 156 (quả trứng)."
+    },
+    {
+      "type": "mc",
+      "q": "Nam có 77 viên bi, cho em 27 viên. Số bi còn lại Nam xếp đều vào 5 hộp. Hỏi mỗi hộp có bao nhiêu viên bi?",
+      "a": "10 viên bi",
+      "w": [
+        "50 viên bi",
+        "45 viên bi",
+        "15 viên bi"
+      ],
+      "explain": "Số bi còn lại: 77 − 27 = 50 (viên bi). Mỗi hộp có: 50 : 5 = 10 (viên bi)."
+    },
+    {
+      "type": "mc",
+      "q": "Một trường có 195 học sinh nữ. Số học sinh nam nhiều hơn số học sinh nữ 49 bạn. Hỏi trường đó có bao nhiêu học sinh?",
+      "a": "439 học sinh",
+      "w": [
+        "244 học sinh",
+        "440 học sinh",
+        "449 học sinh"
+      ],
+      "explain": "Số học sinh nam: 195 + 49 = 244 (học sinh). Số học sinh của trường: 195 + 244 = 439 (học sinh)."
+    },
+    {
+      "type": "mc",
+      "q": "Một sợi dây dài 63 cm được cắt thành 7 đoạn bằng nhau. Hỏi 3 đoạn như thế dài bao nhiêu xăng-ti-mét?",
+      "a": "27 cm",
+      "w": [
+        "9 cm",
+        "60 cm",
+        "30 cm"
+      ],
+      "explain": "Mỗi đoạn dài: 63 : 7 = 9 (cm). 3 đoạn dài: 9 × 3 = 27 (cm)."
+    },
+    {
+      "type": "mc",
+      "q": "Năm nay mẹ 32 tuổi, tuổi của Nam bằng tuổi mẹ giảm đi 4 lần. Hỏi mẹ hơn Nam bao nhiêu tuổi?",
+      "a": "24 tuổi",
+      "w": [
+        "8 tuổi",
+        "40 tuổi",
+        "23 tuổi"
+      ],
+      "explain": "Tuổi của Nam: 32 : 4 = 8 (tuổi). Mẹ hơn Nam: 32 − 8 = 24 (tuổi)."
+    },
+    {
+      "type": "mc",
+      "q": "Xe thứ nhất chở 99 bao xi măng. Số bao xe thứ hai chở bằng số bao xe thứ nhất giảm đi 3 lần. Hỏi cả hai xe chở bao nhiêu bao xi măng?",
+      "a": "132 bao",
+      "w": [
+        "33 bao",
+        "195 bao",
+        "66 bao"
+      ],
+      "explain": "Xe thứ hai chở được: 99 : 3 = 33 (bao). Cả hai xe chở được: 99 + 33 = 132 (bao)."
+    },
+    {
+      "type": "mc",
+      "q": "Mỗi bao gạo nặng 15 kg, một bao ngô nặng 45 kg. Hỏi 2 bao gạo và 1 bao ngô nặng bao nhiêu ki-lô-gam?",
+      "a": "75 kg",
+      "w": [
+        "30 kg",
+        "60 kg",
+        "120 kg"
+      ],
+      "explain": "2 bao gạo nặng: 15 × 2 = 30 (kg). Tất cả nặng: 30 + 45 = 75 (kg)."
+    },
+    {
+      "type": "mc",
+      "q": "Có 4 xe lớn, mỗi xe chở 36 khách, và 1 xe nhỏ chở 23 khách. Hỏi các xe chở tất cả bao nhiêu khách?",
+      "a": "167 khách",
+      "w": [
+        "144 khách",
+        "59 khách",
+        "236 khách"
+      ],
+      "explain": "4 xe lớn chở được: 36 × 4 = 144 (khách). Tất cả chở được: 144 + 23 = 167 (khách)."
+    },
+    {
+      "type": "mc",
+      "q": "Có 6 thùng, mỗi thùng có 12 chai nước. Đã bán 33 chai. Hỏi còn lại bao nhiêu chai nước?",
+      "a": "39 chai",
+      "w": [
+        "72 chai",
+        "105 chai",
+        "29 chai"
+      ],
+      "explain": "Số chai nước lúc đầu: 12 × 6 = 72 (chai). Số chai còn lại: 72 − 33 = 39 (chai)."
+    },
+    {
+      "type": "mc",
+      "q": "Mẹ mua 33 quả trứng vịt và số trứng gà gấp 4 lần số trứng vịt. Hỏi mẹ mua tất cả bao nhiêu quả trứng?",
+      "a": "165 quả trứng",
+      "w": [
+        "132 quả trứng",
+        "37 quả trứng",
+        "175 quả trứng"
+      ],
+      "explain": "Số trứng gà: 33 × 4 = 132 (quả trứng). Số trứng mẹ mua: 33 + 132 = 165 (quả trứng)."
+    },
+    {
+      "type": "mc",
+      "q": "Mỗi hộp có 9 cái bánh. An mua 7 hộp rồi chia cho các bạn 39 cái. Hỏi An còn lại bao nhiêu cái bánh?",
+      "a": "24 cái bánh",
+      "w": [
+        "63 cái bánh",
+        "102 cái bánh",
+        "22 cái bánh"
+      ],
+      "explain": "Số bánh An mua: 9 × 7 = 63 (cái bánh). An còn lại: 63 − 39 = 24 (cái bánh)."
+    },
+    {
+      "type": "mc",
+      "q": "Năm nay mẹ 36 tuổi, tuổi của Hoa bằng tuổi mẹ giảm đi 6 lần. Hỏi mẹ hơn Hoa bao nhiêu tuổi?",
+      "a": "30 tuổi",
+      "w": [
+        "6 tuổi",
+        "42 tuổi",
+        "31 tuổi"
+      ],
+      "explain": "Tuổi của Hoa: 36 : 6 = 6 (tuổi). Mẹ hơn Hoa: 36 − 6 = 30 (tuổi)."
+    },
+    {
+      "type": "mc",
+      "q": "Mỗi hộp có 6 cái bánh. Minh mua 4 hộp rồi chia cho các bạn 10 cái. Hỏi Minh còn lại bao nhiêu cái bánh?",
+      "a": "14 cái bánh",
+      "w": [
+        "24 cái bánh",
+        "34 cái bánh",
+        "13 cái bánh"
+      ],
+      "explain": "Số bánh Minh mua: 6 × 4 = 24 (cái bánh). Minh còn lại: 24 − 10 = 14 (cái bánh)."
+    },
+    {
+      "type": "mc",
+      "q": "Một sợi dây dài 54 cm được cắt thành 6 đoạn bằng nhau. Hỏi 2 đoạn như thế dài bao nhiêu xăng-ti-mét?",
+      "a": "18 cm",
+      "w": [
+        "9 cm",
+        "52 cm",
+        "16 cm"
+      ],
+      "explain": "Mỗi đoạn dài: 54 : 6 = 9 (cm). 2 đoạn dài: 9 × 2 = 18 (cm)."
+    },
+    {
+      "type": "mc",
+      "q": "Xe thứ nhất chở 237 bao gạo, xe thứ hai chở ít hơn xe thứ nhất 88 bao gạo. Hỏi cả hai xe chở được bao nhiêu bao gạo?",
+      "a": "386 bao gạo",
+      "w": [
+        "149 bao gạo",
+        "325 bao gạo",
+        "388 bao gạo"
+      ],
+      "explain": "Xe thứ hai chở được: 237 − 88 = 149 (bao gạo). Cả hai xe chở được: 237 + 149 = 386 (bao gạo)."
+    },
+    {
+      "type": "mc",
+      "q": "Có 78 quyển vở, cô giữ lại 12 quyển, còn lại chia đều cho 6 tổ. Hỏi mỗi tổ được bao nhiêu quyển vở?",
+      "a": "11 quyển",
+      "w": [
+        "66 quyển",
+        "60 quyển",
+        "17 quyển"
+      ],
+      "explain": "Số vở đem chia: 78 − 12 = 66 (quyển). Mỗi tổ được: 66 : 6 = 11 (quyển)."
+    },
+    {
+      "type": "mc",
+      "q": "Có 75 quyển vở, cô giữ lại 19 quyển, còn lại chia đều cho 8 tổ. Hỏi mỗi tổ được bao nhiêu quyển vở?",
+      "a": "7 quyển",
+      "w": [
+        "56 quyển",
+        "48 quyển",
+        "15 quyển"
+      ],
+      "explain": "Số vở đem chia: 75 − 19 = 56 (quyển). Mỗi tổ được: 56 : 8 = 7 (quyển)."
+    },
+    {
+      "type": "mc",
+      "q": "Mỗi ngày Hoa đọc 7 trang sách, Hoa đã đọc 7 ngày. Quyển sách dày 74 trang. Hỏi còn bao nhiêu trang Hoa chưa đọc?",
+      "a": "25 trang",
+      "w": [
+        "49 trang",
+        "74 trang",
+        "27 trang"
+      ],
+      "explain": "Hoa đã đọc: 7 × 7 = 49 (trang). Số trang chưa đọc: 74 − 49 = 25 (trang)."
+    },
+    {
+      "type": "mc",
+      "q": "Khối 3 trồng 95 cây. Số cây khối 4 trồng bằng số cây khối 3 giảm đi 5 lần. Hỏi cả hai khối trồng được bao nhiêu cây?",
+      "a": "114 cây",
+      "w": [
+        "19 cây",
+        "185 cây",
+        "76 cây"
+      ],
+      "explain": "Khối 4 trồng được: 95 : 5 = 19 (cây). Cả hai khối trồng được: 95 + 19 = 114 (cây)."
+    },
+    {
+      "type": "mc",
+      "q": "Minh có 41 viên bi, cho em 23 viên. Số bi còn lại Minh xếp đều vào 3 hộp. Hỏi mỗi hộp có bao nhiêu viên bi?",
+      "a": "6 viên bi",
+      "w": [
+        "18 viên bi",
+        "15 viên bi",
+        "9 viên bi"
+      ],
+      "explain": "Số bi còn lại: 41 − 23 = 18 (viên bi). Mỗi hộp có: 18 : 3 = 6 (viên bi)."
+    },
+    {
+      "type": "mc",
+      "q": "Mỗi hộp có 10 cái bánh. Vy mua 7 hộp rồi chia cho các bạn 17 cái. Hỏi Vy còn lại bao nhiêu cái bánh?",
+      "a": "53 cái bánh",
+      "w": [
+        "70 cái bánh",
+        "87 cái bánh",
+        "54 cái bánh"
+      ],
+      "explain": "Số bánh Vy mua: 10 × 7 = 70 (cái bánh). Vy còn lại: 70 − 17 = 53 (cái bánh)."
+    },
+    {
+      "type": "mc",
+      "q": "Năm nay mẹ 36 tuổi, mẹ hơn Minh 27 tuổi. Hỏi tổng số tuổi của hai mẹ con là bao nhiêu?",
+      "a": "45 tuổi",
+      "w": [
+        "9 tuổi",
+        "63 tuổi",
+        "46 tuổi"
+      ],
+      "explain": "Tuổi của Minh: 36 − 27 = 9 (tuổi). Tổng số tuổi: 36 + 9 = 45 (tuổi)."
+    },
+    {
+      "type": "mc",
+      "q": "Ngày đầu cửa hàng bán 28 kg gạo, ngày thứ hai bán gấp 4 lần ngày đầu. Hỏi cả hai ngày bán được bao nhiêu ki-lô-gam gạo?",
+      "a": "140 kg",
+      "w": [
+        "112 kg",
+        "32 kg",
+        "150 kg"
+      ],
+      "explain": "Ngày thứ hai bán được: 28 × 4 = 112 (kg). Cả hai ngày bán được: 28 + 112 = 140 (kg)."
+    },
+    {
+      "type": "mc",
+      "q": "Buổi sáng cửa hàng bán 78 kg đường. Số đường bán buổi chiều giảm đi 6 lần so với buổi sáng. Hỏi cả ngày bán được bao nhiêu ki-lô-gam đường?",
+      "a": "91 kg",
+      "w": [
+        "13 kg",
+        "150 kg",
+        "65 kg"
+      ],
+      "explain": "Buổi chiều bán được: 78 : 6 = 13 (kg). Cả ngày bán được: 78 + 13 = 91 (kg)."
+    },
+    {
+      "type": "mc",
+      "q": "Xe thứ nhất chở 256 bao gạo, xe thứ hai chở nhiều hơn xe thứ nhất 68 bao gạo. Hỏi cả hai xe chở được bao nhiêu bao gạo?",
+      "a": "580 bao gạo",
+      "w": [
+        "324 bao gạo",
+        "590 bao gạo",
+        "582 bao gạo"
+      ],
+      "explain": "Xe thứ hai chở được: 256 + 68 = 324 (bao gạo). Cả hai xe chở được: 256 + 324 = 580 (bao gạo)."
+    },
+    {
+      "type": "mc",
+      "q": "Mỗi bao gạo nặng 18 kg, một bao ngô nặng 16 kg. Hỏi 5 bao gạo và 1 bao ngô nặng bao nhiêu ki-lô-gam?",
+      "a": "106 kg",
+      "w": [
+        "90 kg",
+        "34 kg",
+        "170 kg"
+      ],
+      "explain": "5 bao gạo nặng: 18 × 5 = 90 (kg). Tất cả nặng: 90 + 16 = 106 (kg)."
+    },
+    {
+      "type": "mc",
+      "q": "Năm nay mẹ 45 tuổi, mẹ hơn Mai 36 tuổi. Hỏi tổng số tuổi của hai mẹ con là bao nhiêu?",
+      "a": "54 tuổi",
+      "w": [
+        "9 tuổi",
+        "81 tuổi",
+        "53 tuổi"
+      ],
+      "explain": "Tuổi của Mai: 45 − 36 = 9 (tuổi). Tổng số tuổi: 45 + 9 = 54 (tuổi)."
+    },
+    {
+      "type": "mc",
+      "q": "Thùng thứ nhất có 198 ℓ dầu, thùng thứ hai có nhiều hơn thùng thứ nhất 55 ℓ dầu. Hỏi cả hai thùng có bao nhiêu lít dầu?",
+      "a": "451 ℓ",
+      "w": [
+        "253 ℓ",
+        "441 ℓ",
+        "450 ℓ"
+      ],
+      "explain": "Thùng thứ hai có: 198 + 55 = 253 (ℓ). Cả hai thùng có: 198 + 253 = 451 (ℓ)."
+    },
+    {
+      "type": "mc",
+      "q": "Mỗi bao gạo nặng 57 kg, một bao ngô nặng 44 kg. Hỏi 2 bao gạo và 1 bao ngô nặng bao nhiêu ki-lô-gam?",
+      "a": "158 kg",
+      "w": [
+        "114 kg",
+        "101 kg",
+        "202 kg"
+      ],
+      "explain": "2 bao gạo nặng: 57 × 2 = 114 (kg). Tất cả nặng: 114 + 44 = 158 (kg)."
+    },
+    {
+      "type": "mc",
+      "q": "Xe thứ nhất chở 145 bao xi măng. Số bao xe thứ hai chở bằng số bao xe thứ nhất giảm đi 5 lần. Hỏi cả hai xe chở bao nhiêu bao xi măng?",
+      "a": "174 bao",
+      "w": [
+        "29 bao",
+        "285 bao",
+        "116 bao"
+      ],
+      "explain": "Xe thứ hai chở được: 145 : 5 = 29 (bao). Cả hai xe chở được: 145 + 29 = 174 (bao)."
+    },
+    {
+      "type": "mc",
+      "q": "Có 144 quyển vở, cô giữ lại 40 quyển, còn lại chia đều cho 8 tổ. Hỏi mỗi tổ được bao nhiêu quyển vở?",
+      "a": "13 quyển",
+      "w": [
+        "104 quyển",
+        "96 quyển",
+        "21 quyển"
+      ],
+      "explain": "Số vở đem chia: 144 − 40 = 104 (quyển). Mỗi tổ được: 104 : 8 = 13 (quyển)."
+    },
+    {
+      "type": "mc",
+      "q": "Năm nay mẹ 42 tuổi, mẹ hơn Mai 35 tuổi. Hỏi tổng số tuổi của hai mẹ con là bao nhiêu?",
+      "a": "49 tuổi",
+      "w": [
+        "7 tuổi",
+        "77 tuổi",
+        "59 tuổi"
+      ],
+      "explain": "Tuổi của Mai: 42 − 35 = 7 (tuổi). Tổng số tuổi: 42 + 7 = 49 (tuổi)."
+    },
+    {
+      "type": "mc",
+      "q": "Có 45 kg gạo chia đều vào 9 túi. Hỏi 7 túi như thế đựng bao nhiêu ki-lô-gam gạo?",
+      "a": "35 kg",
+      "w": [
+        "5 kg",
+        "38 kg",
+        "45 kg"
+      ],
+      "explain": "Mỗi túi đựng: 45 : 9 = 5 (kg). 7 túi đựng: 5 × 7 = 35 (kg)."
+    },
+    {
+      "type": "mc",
+      "q": "Mẹ mua 46 quả trứng vịt và số trứng gà gấp 4 lần số trứng vịt. Hỏi mẹ mua tất cả bao nhiêu quả trứng?",
+      "a": "230 quả trứng",
+      "w": [
+        "184 quả trứng",
+        "50 quả trứng",
+        "231 quả trứng"
+      ],
+      "explain": "Số trứng gà: 46 × 4 = 184 (quả trứng). Số trứng mẹ mua: 46 + 184 = 230 (quả trứng)."
+    },
+    {
+      "type": "mc",
+      "q": "Thùng thứ nhất có 284 ℓ dầu, thùng thứ hai có ít hơn thùng thứ nhất 32 ℓ dầu. Hỏi cả hai thùng có bao nhiêu lít dầu?",
+      "a": "536 ℓ",
+      "w": [
+        "252 ℓ",
+        "316 ℓ",
+        "535 ℓ"
+      ],
+      "explain": "Thùng thứ hai có: 284 − 32 = 252 (ℓ). Cả hai thùng có: 284 + 252 = 536 (ℓ)."
+    },
+    {
+      "type": "mc",
+      "q": "Buổi sáng cửa hàng bán 82 kg đường. Số đường bán buổi chiều giảm đi 2 lần so với buổi sáng. Hỏi cả ngày bán được bao nhiêu ki-lô-gam đường?",
+      "a": "123 kg",
+      "w": [
+        "41 kg",
+        "162 kg",
+        "133 kg"
+      ],
+      "explain": "Buổi chiều bán được: 82 : 2 = 41 (kg). Cả ngày bán được: 82 + 41 = 123 (kg)."
+    },
+    {
+      "type": "mc",
+      "q": "Mẹ mua 5 gói hạt, mỗi gói 76 g, và 1 hộp sữa 18 g. Hỏi tất cả nặng bao nhiêu gam?",
+      "a": "398 g",
+      "w": [
+        "380 g",
+        "94 g",
+        "470 g"
+      ],
+      "explain": "5 gói hạt nặng: 76 × 5 = 380 (g). Tất cả nặng: 380 + 18 = 398 (g)."
+    },
+    {
+      "type": "mc",
+      "q": "Mẹ mua 45 quả trứng vịt và số trứng gà gấp 5 lần số trứng vịt. Hỏi mẹ mua tất cả bao nhiêu quả trứng?",
+      "a": "270 quả trứng",
+      "w": [
+        "225 quả trứng",
+        "50 quả trứng",
+        "271 quả trứng"
+      ],
+      "explain": "Số trứng gà: 45 × 5 = 225 (quả trứng). Số trứng mẹ mua: 45 + 225 = 270 (quả trứng)."
+    },
+    {
+      "type": "mc",
+      "q": "Thùng thứ nhất có 133 ℓ dầu, thùng thứ hai có ít hơn thùng thứ nhất 36 ℓ dầu. Hỏi cả hai thùng có bao nhiêu lít dầu?",
+      "a": "230 ℓ",
+      "w": [
+        "97 ℓ",
+        "169 ℓ",
+        "220 ℓ"
+      ],
+      "explain": "Thùng thứ hai có: 133 − 36 = 97 (ℓ). Cả hai thùng có: 133 + 97 = 230 (ℓ)."
+    },
+    {
+      "type": "mc",
+      "q": "Khối 3 trồng 100 cây. Số cây khối 4 trồng bằng số cây khối 3 giảm đi 5 lần. Hỏi cả hai khối trồng được bao nhiêu cây?",
+      "a": "120 cây",
+      "w": [
+        "20 cây",
+        "195 cây",
+        "80 cây"
+      ],
+      "explain": "Khối 4 trồng được: 100 : 5 = 20 (cây). Cả hai khối trồng được: 100 + 20 = 120 (cây)."
+    },
+    {
+      "type": "mc",
+      "q": "Ngày đầu cửa hàng bán 20 kg gạo, ngày thứ hai bán gấp 4 lần ngày đầu. Hỏi cả hai ngày bán được bao nhiêu ki-lô-gam gạo?",
+      "a": "100 kg",
+      "w": [
+        "80 kg",
+        "24 kg",
+        "110 kg"
+      ],
+      "explain": "Ngày thứ hai bán được: 20 × 4 = 80 (kg). Cả hai ngày bán được: 20 + 80 = 100 (kg)."
+    },
+    {
+      "type": "mc",
+      "q": "Mỗi ngày Mi đọc 7 trang sách, Mi đã đọc 6 ngày. Quyển sách dày 73 trang. Hỏi còn bao nhiêu trang Mi chưa đọc?",
+      "a": "31 trang",
+      "w": [
+        "42 trang",
+        "73 trang",
+        "33 trang"
+      ],
+      "explain": "Mi đã đọc: 7 × 6 = 42 (trang). Số trang chưa đọc: 73 − 42 = 31 (trang)."
+    },
+    {
+      "type": "mc",
+      "q": "Xếp đều 45 quả dâu tây vào 9 hộp. Hỏi 4 hộp như thế có bao nhiêu quả dâu tây?",
+      "a": "20 quả",
+      "w": [
+        "5 quả",
+        "41 quả",
+        "19 quả"
+      ],
+      "explain": "Mỗi hộp có: 45 : 9 = 5 (quả). 4 hộp có: 5 × 4 = 20 (quả)."
+    },
+    {
+      "type": "mc",
+      "q": "Có 106 quyển vở, cô giữ lại 34 quyển, còn lại chia đều cho 6 tổ. Hỏi mỗi tổ được bao nhiêu quyển vở?",
+      "a": "12 quyển",
+      "w": [
+        "72 quyển",
+        "66 quyển",
+        "18 quyển"
+      ],
+      "explain": "Số vở đem chia: 106 − 34 = 72 (quyển). Mỗi tổ được: 72 : 6 = 12 (quyển)."
+    },
+    {
+      "type": "mc",
+      "q": "Năm nay mẹ 36 tuổi, tuổi của Minh bằng tuổi mẹ giảm đi 6 lần. Hỏi mẹ hơn Minh bao nhiêu tuổi?",
+      "a": "30 tuổi",
+      "w": [
+        "6 tuổi",
+        "42 tuổi",
+        "29 tuổi"
+      ],
+      "explain": "Tuổi của Minh: 36 : 6 = 6 (tuổi). Mẹ hơn Minh: 36 − 6 = 30 (tuổi)."
+    },
+    {
+      "type": "mc",
+      "q": "Có 40 kg gạo chia đều vào 8 túi. Hỏi 7 túi như thế đựng bao nhiêu ki-lô-gam gạo?",
+      "a": "35 kg",
+      "w": [
+        "5 kg",
+        "33 kg",
+        "25 kg"
+      ],
+      "explain": "Mỗi túi đựng: 40 : 8 = 5 (kg). 7 túi đựng: 5 × 7 = 35 (kg)."
+    },
+    {
+      "type": "mc",
+      "q": "Có 3 xe lớn, mỗi xe chở 31 khách, và 1 xe nhỏ chở 22 khách. Hỏi các xe chở tất cả bao nhiêu khách?",
+      "a": "115 khách",
+      "w": [
+        "93 khách",
+        "53 khách",
+        "159 khách"
+      ],
+      "explain": "3 xe lớn chở được: 31 × 3 = 93 (khách). Tất cả chở được: 93 + 22 = 115 (khách)."
+    }
+  ]
+}

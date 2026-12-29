@@ -1,0 +1,736 @@
+{
+  "id": "t3k-hk1-p7-do",
+  "title": "HK1 · Phần 7 · Đo lường",
+  "subject": "Math",
+  "grade": "3",
+  "book": "Kết nối tri thức",
+  "lang": "vi",
+  "status": "approved",
+  "source": "SGK Toán 3 Kết nối tri thức, tập 1 (Bài 1–44). Câu hỏi tự soạn, đáp án do máy tính ra; dạng câu theo đề cuối học kì 1 tham khảo trên mạng.",
+  "updated": "2026-12-29T12:00:00Z",
+  "questions": [
+    {
+      "type": "mc",
+      "q": "Nhiệt độ nào phù hợp với ngày nắng nóng?",
+      "a": "37 °C",
+      "w": [
+        "2 °C",
+        "10 °C",
+        "100 °C"
+      ],
+      "explain": "Ngày nắng nóng khoảng 35 đến 39 °C."
+    },
+    {
+      "type": "mc",
+      "q": "800 ml : 5 = ?",
+      "a": "160 ml",
+      "w": [
+        "170 ml",
+        "795 ml",
+        "165 ml"
+      ],
+      "explain": "800 : 5 = 160 (ml)."
+    },
+    {
+      "type": "mc",
+      "q": "Nước sôi ở khoảng:",
+      "a": "100 °C",
+      "w": [
+        "0 °C",
+        "37 °C",
+        "50 °C"
+      ],
+      "explain": "Nước sôi ở 100 °C."
+    },
+    {
+      "type": "mc",
+      "q": "Trong bình có bao nhiêu mi-li-lít nước?",
+      "a": "700 ml",
+      "w": [
+        "800 ml",
+        "600 ml",
+        "750 ml"
+      ],
+      "img": "img/t3k-7fdd548b0d.svg",
+      "explain": "Mực nước ở vạch 700 ml."
+    },
+    {
+      "type": "mc",
+      "q": "Cây bút màu xanh dài bao nhiêu mi-li-mét?",
+      "a": "25 mm",
+      "w": [
+        "20 mm",
+        "35 mm",
+        "26 mm"
+      ],
+      "img": "img/t3k-0a72331778.svg",
+      "explain": "2 cm 5 mm = 25 mm."
+    },
+    {
+      "type": "mc",
+      "q": "Số? 20 mm = ? cm",
+      "a": "2 cm",
+      "w": [
+        "20 cm",
+        "200 cm",
+        "3 cm"
+      ],
+      "explain": "10 mm = 1 cm, nên 20 mm = 2 cm."
+    },
+    {
+      "type": "mc",
+      "q": "Số? 600 g + ? g = 1 kg",
+      "a": "400 g",
+      "w": [
+        "600 g",
+        "40 g",
+        "1 600 g"
+      ],
+      "explain": "1 kg = 1 000 g; 1 000 − 600 = 400 (g)."
+    },
+    {
+      "type": "mc",
+      "q": "Cân đang thăng bằng. Túi đồ nặng bao nhiêu gam?",
+      "a": "320 g",
+      "w": [
+        "420 g",
+        "300 g",
+        "370 g"
+      ],
+      "img": "img/t3k-b04490b3da.svg",
+      "explain": "200 + 100 + 20 = 320 (g)."
+    },
+    {
+      "type": "mc",
+      "q": "Cân đang thăng bằng. Túi đồ nặng bao nhiêu gam?",
+      "a": "800 g",
+      "w": [
+        "900 g",
+        "700 g",
+        "850 g"
+      ],
+      "img": "img/t3k-4648f229bc.svg",
+      "explain": "500 + 200 + 100 = 800 (g)."
+    },
+    {
+      "type": "mc",
+      "q": "Cây bút màu xanh dài bao nhiêu mi-li-mét?",
+      "a": "46 mm",
+      "w": [
+        "40 mm",
+        "56 mm",
+        "47 mm"
+      ],
+      "img": "img/t3k-445fca75ec.svg",
+      "explain": "4 cm 6 mm = 46 mm."
+    },
+    {
+      "type": "mc",
+      "q": "Số? 1 ℓ − 600 ml = ? ml",
+      "a": "400 ml",
+      "w": [
+        "600 ml",
+        "40 ml",
+        "1 600 ml"
+      ],
+      "explain": "1 ℓ = 1 000 ml; 1 000 − 600 = 400 (ml)."
+    },
+    {
+      "type": "mc",
+      "q": "Trong bình có bao nhiêu mi-li-lít nước?",
+      "a": "800 ml",
+      "w": [
+        "900 ml",
+        "700 ml",
+        "850 ml"
+      ],
+      "img": "img/t3k-775c43e37a.svg",
+      "explain": "Mực nước ở vạch 800 ml."
+    },
+    {
+      "type": "mc",
+      "q": "Cây bút màu xanh dài bao nhiêu mi-li-mét?",
+      "a": "68 mm",
+      "w": [
+        "60 mm",
+        "78 mm",
+        "69 mm"
+      ],
+      "img": "img/t3k-6f906ab79c.svg",
+      "explain": "6 cm 8 mm = 68 mm."
+    },
+    {
+      "type": "mc",
+      "q": "Số? 1 ℓ = ? ml",
+      "a": "1 000 ml",
+      "w": [
+        "100 ml",
+        "10 ml",
+        "1 ml"
+      ],
+      "explain": "1 ℓ = 1 000 ml."
+    },
+    {
+      "type": "mc",
+      "q": "Điền dấu >, <, = vào chỗ chấm: 1 kg … 900 g",
+      "a": ">",
+      "w": [
+        "<",
+        "="
+      ],
+      "explain": "1 kg = 1 000 g. 1 000 > 900."
+    },
+    {
+      "type": "mc",
+      "q": "Trong bình có bao nhiêu mi-li-lít nước?",
+      "a": "200 ml",
+      "w": [
+        "300 ml",
+        "100 ml",
+        "250 ml"
+      ],
+      "img": "img/t3k-128d30c1ab.svg",
+      "explain": "Mực nước ở vạch 200 ml."
+    },
+    {
+      "type": "mc",
+      "q": "Số? 3 dm = ? mm",
+      "a": "300 mm",
+      "w": [
+        "30 mm",
+        "3 mm",
+        "310 mm"
+      ],
+      "explain": "1 dm = 100 mm, nên 3 dm = 300 mm."
+    },
+    {
+      "type": "mc",
+      "q": "Nhiệt kế chỉ bao nhiêu độ C?",
+      "a": "30 °C",
+      "w": [
+        "32 °C",
+        "28 °C",
+        "40 °C"
+      ],
+      "img": "img/t3k-acf4f96230.svg",
+      "explain": "Mực đỏ dừng ở vạch 30 °C."
+    },
+    {
+      "type": "mc",
+      "q": "Nhiệt kế chỉ bao nhiêu độ C?",
+      "a": "42 °C",
+      "w": [
+        "44 °C",
+        "40 °C",
+        "52 °C"
+      ],
+      "img": "img/t3k-df33de7a39.svg",
+      "explain": "Mực đỏ dừng ở vạch 42 °C."
+    },
+    {
+      "type": "mc",
+      "q": "Điền dấu >, <, = vào chỗ chấm: 1 ℓ … 990 ml",
+      "a": ">",
+      "w": [
+        "<",
+        "="
+      ],
+      "explain": "1 ℓ = 1 000 ml. 1 000 > 990."
+    },
+    {
+      "type": "mc",
+      "q": "Cân đang thăng bằng. Túi đồ nặng bao nhiêu gam?",
+      "a": "270 g",
+      "w": [
+        "370 g",
+        "250 g",
+        "320 g"
+      ],
+      "img": "img/t3k-14e24d2c62.svg",
+      "explain": "200 + 50 + 20 = 270 (g)."
+    },
+    {
+      "type": "mc",
+      "q": "Chọn đơn vị phù hợp: Một con kiến dài khoảng 4 …",
+      "a": "mm",
+      "w": [
+        "m",
+        "dm",
+        "g"
+      ],
+      "explain": "Một con kiến dài khoảng 4 mm."
+    },
+    {
+      "type": "mc",
+      "q": "Trong bình có bao nhiêu mi-li-lít nước?",
+      "a": "400 ml",
+      "w": [
+        "500 ml",
+        "300 ml",
+        "450 ml"
+      ],
+      "img": "img/t3k-22d8921451.svg",
+      "explain": "Mực nước ở vạch 400 ml."
+    },
+    {
+      "type": "mc",
+      "q": "Chọn đơn vị phù hợp: Một thìa cà phê chứa khoảng 5 …",
+      "a": "ml",
+      "w": [
+        "ℓ",
+        "kg",
+        "m"
+      ],
+      "explain": "Một thìa cà phê chứa khoảng 5 ml."
+    },
+    {
+      "type": "mc",
+      "q": "Số? 1 kg − 500 g = ? g",
+      "a": "500 g",
+      "w": [
+        "50 g",
+        "1 500 g",
+        "502 g"
+      ],
+      "explain": "1 kg = 1 000 g; 1 000 − 500 = 500 (g)."
+    },
+    {
+      "type": "mc",
+      "q": "Cây bút màu xanh dài bao nhiêu mi-li-mét?",
+      "a": "67 mm",
+      "w": [
+        "60 mm",
+        "77 mm",
+        "68 mm"
+      ],
+      "img": "img/t3k-4c4338b998.svg",
+      "explain": "6 cm 7 mm = 67 mm."
+    },
+    {
+      "type": "mc",
+      "q": "Chọn đơn vị phù hợp: Cây bút chì dài khoảng 18 …",
+      "a": "cm",
+      "w": [
+        "mm",
+        "m",
+        "g"
+      ],
+      "explain": "Cây bút chì dài khoảng 18 cm."
+    },
+    {
+      "type": "mc",
+      "q": "395 mm + 25 mm = ?",
+      "a": "420 mm",
+      "w": [
+        "430 mm",
+        "410 mm",
+        "370 mm"
+      ],
+      "explain": "395 + 25 = 420 (mm)."
+    },
+    {
+      "type": "mc",
+      "q": "420 mm : 4 = ?",
+      "a": "105 mm",
+      "w": [
+        "115 mm",
+        "416 mm",
+        "110 mm"
+      ],
+      "explain": "420 : 4 = 105 (mm)."
+    },
+    {
+      "type": "mc",
+      "q": "Nhiệt kế chỉ bao nhiêu độ C?",
+      "a": "24 °C",
+      "w": [
+        "26 °C",
+        "22 °C",
+        "34 °C"
+      ],
+      "img": "img/t3k-4e9a59d435.svg",
+      "explain": "Mực đỏ dừng ở vạch 24 °C."
+    },
+    {
+      "type": "mc",
+      "q": "Nhiệt kế chỉ bao nhiêu độ C?",
+      "a": "26 °C",
+      "w": [
+        "28 °C",
+        "24 °C",
+        "36 °C"
+      ],
+      "img": "img/t3k-a0901e702b.svg",
+      "explain": "Mực đỏ dừng ở vạch 26 °C."
+    },
+    {
+      "type": "mc",
+      "q": "Số? 4 cm 1 mm = ? mm",
+      "a": "41 mm",
+      "w": [
+        "5 mm",
+        "401 mm",
+        "14 mm"
+      ],
+      "explain": "4 cm = 40 mm, nên 4 cm 1 mm = 41 mm."
+    },
+    {
+      "type": "mc",
+      "q": "Chọn đơn vị phù hợp: Quyển sách Toán dày khoảng 6 …",
+      "a": "mm",
+      "w": [
+        "m",
+        "dm",
+        "kg"
+      ],
+      "explain": "Quyển sách Toán dày khoảng 6 mm."
+    },
+    {
+      "type": "mc",
+      "q": "Nhiệt kế chỉ bao nhiêu độ C?",
+      "a": "12 °C",
+      "w": [
+        "14 °C",
+        "10 °C",
+        "22 °C"
+      ],
+      "img": "img/t3k-e86e44e704.svg",
+      "explain": "Mực đỏ dừng ở vạch 12 °C."
+    },
+    {
+      "type": "mc",
+      "q": "Số? 1 m = ? mm",
+      "a": "1 000 mm",
+      "w": [
+        "10 mm",
+        "100 mm",
+        "10 000 mm"
+      ],
+      "explain": "1 m = 1 000 mm, nên 1 m = 1 000 mm."
+    },
+    {
+      "type": "mc",
+      "q": "Số? 1 kg = ? g",
+      "a": "1 000 g",
+      "w": [
+        "100 g",
+        "10 g",
+        "1 g"
+      ],
+      "explain": "1 kg = 1 000 g."
+    },
+    {
+      "type": "mc",
+      "q": "365 g + 20 g = ?",
+      "a": "385 g",
+      "w": [
+        "395 g",
+        "375 g",
+        "345 g"
+      ],
+      "explain": "365 + 20 = 385 (g)."
+    },
+    {
+      "type": "mc",
+      "q": "Điền dấu >, <, = vào chỗ chấm: 1 ℓ … 1 100 ml",
+      "a": "<",
+      "w": [
+        ">",
+        "="
+      ],
+      "explain": "1 ℓ = 1 000 ml. 1 000 < 1 100."
+    },
+    {
+      "type": "mc",
+      "q": "Nước đóng băng ở:",
+      "a": "0 °C",
+      "w": [
+        "100 °C",
+        "37 °C",
+        "20 °C"
+      ],
+      "explain": "Nước đóng băng ở 0 °C."
+    },
+    {
+      "type": "mc",
+      "q": "Điền dấu >, <, = vào chỗ chấm: 5 cm … 51 mm",
+      "a": "<",
+      "w": [
+        ">",
+        "="
+      ],
+      "explain": "5 cm = 50 mm. 50 < 51."
+    },
+    {
+      "type": "mc",
+      "q": "Nhiệt độ cơ thể người bình thường khoảng:",
+      "a": "37 °C",
+      "w": [
+        "20 °C",
+        "45 °C",
+        "100 °C"
+      ],
+      "explain": "Cơ thể người bình thường khoảng 37 °C."
+    },
+    {
+      "type": "mc",
+      "q": "Số? 1 kg − 700 g = ? g",
+      "a": "300 g",
+      "w": [
+        "700 g",
+        "30 g",
+        "1 700 g"
+      ],
+      "explain": "1 kg = 1 000 g; 1 000 − 700 = 300 (g)."
+    },
+    {
+      "type": "mc",
+      "q": "Cân đang thăng bằng. Túi đồ nặng bao nhiêu gam?",
+      "a": "250 g",
+      "w": [
+        "350 g",
+        "200 g",
+        "300 g"
+      ],
+      "img": "img/t3k-6d135ed50d.svg",
+      "explain": "100 + 100 + 50 = 250 (g)."
+    },
+    {
+      "type": "mc",
+      "q": "Trong bình có bao nhiêu mi-li-lít nước?",
+      "a": "900 ml",
+      "w": [
+        "1 000 ml",
+        "800 ml",
+        "950 ml"
+      ],
+      "img": "img/t3k-872ebd7b93.svg",
+      "explain": "Mực nước ở vạch 900 ml."
+    },
+    {
+      "type": "mc",
+      "q": "390 mm × 2 = ?",
+      "a": "780 mm",
+      "w": [
+        "396 mm",
+        "790 mm",
+        "770 mm"
+      ],
+      "explain": "390 × 2 = 780 (mm)."
+    },
+    {
+      "type": "mc",
+      "q": "Cân đang thăng bằng. Túi đồ nặng bao nhiêu gam?",
+      "a": "400 g",
+      "w": [
+        "500 g",
+        "200 g",
+        "450 g"
+      ],
+      "img": "img/t3k-069dd3fcbd.svg",
+      "explain": "200 + 200 = 400 (g)."
+    },
+    {
+      "type": "mc",
+      "q": "Điền dấu >, <, = vào chỗ chấm: 1 ℓ … 1 000 ml",
+      "a": "=",
+      "w": [
+        ">",
+        "<"
+      ],
+      "explain": "1 ℓ = 1 000 ml. 1 000 = 1 000."
+    },
+    {
+      "type": "mc",
+      "q": "Cây bút màu xanh dài bao nhiêu mi-li-mét?",
+      "a": "39 mm",
+      "w": [
+        "30 mm",
+        "49 mm",
+        "40 mm"
+      ],
+      "img": "img/t3k-761e8bcf6a.svg",
+      "explain": "3 cm 9 mm = 39 mm."
+    },
+    {
+      "type": "mc",
+      "q": "Cây bút màu xanh dài bao nhiêu mi-li-mét?",
+      "a": "61 mm",
+      "w": [
+        "60 mm",
+        "71 mm",
+        "62 mm"
+      ],
+      "img": "img/t3k-1859aebae5.svg",
+      "explain": "6 cm 1 mm = 61 mm."
+    },
+    {
+      "type": "mc",
+      "q": "80 ml × 2 = ?",
+      "a": "160 ml",
+      "w": [
+        "86 ml",
+        "170 ml",
+        "150 ml"
+      ],
+      "explain": "80 × 2 = 160 (ml)."
+    },
+    {
+      "type": "mc",
+      "q": "Trong bình có bao nhiêu mi-li-lít nước?",
+      "a": "300 ml",
+      "w": [
+        "400 ml",
+        "200 ml",
+        "350 ml"
+      ],
+      "img": "img/t3k-12167eea01.svg",
+      "explain": "Mực nước ở vạch 300 ml."
+    },
+    {
+      "type": "mc",
+      "q": "Dụng cụ nào dùng để đo nhiệt độ?",
+      "a": "Nhiệt kế",
+      "w": [
+        "Ê-ke",
+        "Com-pa",
+        "Cân đồng hồ"
+      ],
+      "explain": "Nhiệt kế dùng để đo nhiệt độ."
+    },
+    {
+      "type": "mc",
+      "q": "Chọn đơn vị phù hợp: Một quả chuối nặng khoảng 120 …",
+      "a": "g",
+      "w": [
+        "kg",
+        "ℓ",
+        "mm"
+      ],
+      "explain": "Một quả chuối nặng khoảng 120 g."
+    },
+    {
+      "type": "mc",
+      "q": "Số? 9 cm = ? mm",
+      "a": "90 mm",
+      "w": [
+        "9 mm",
+        "900 mm",
+        "19 mm"
+      ],
+      "explain": "1 cm = 10 mm, nên 9 cm = 90 mm."
+    },
+    {
+      "type": "mc",
+      "q": "Nhiệt kế chỉ bao nhiêu độ C?",
+      "a": "34 °C",
+      "w": [
+        "36 °C",
+        "32 °C",
+        "44 °C"
+      ],
+      "img": "img/t3k-c6ee90d386.svg",
+      "explain": "Mực đỏ dừng ở vạch 34 °C."
+    },
+    {
+      "type": "mc",
+      "q": "Cây bút màu xanh dài bao nhiêu mi-li-mét?",
+      "a": "27 mm",
+      "w": [
+        "20 mm",
+        "37 mm",
+        "28 mm"
+      ],
+      "img": "img/t3k-07856c7a96.svg",
+      "explain": "2 cm 7 mm = 27 mm."
+    },
+    {
+      "type": "mc",
+      "q": "Chọn đơn vị phù hợp: Một bạn lớp 3 nặng khoảng 28 …",
+      "a": "kg",
+      "w": [
+        "g",
+        "ℓ",
+        "mm"
+      ],
+      "explain": "Một bạn lớp 3 nặng khoảng 28 kg."
+    },
+    {
+      "type": "mc",
+      "q": "Số? 5 dm 9 cm = ? cm",
+      "a": "59 cm",
+      "w": [
+        "14 cm",
+        "509 cm",
+        "95 cm"
+      ],
+      "explain": "5 dm = 50 cm, nên 5 dm 9 cm = 59 cm."
+    },
+    {
+      "type": "mc",
+      "q": "Cân đang thăng bằng. Túi đồ nặng bao nhiêu gam?",
+      "a": "350 g",
+      "w": [
+        "450 g",
+        "300 g",
+        "400 g"
+      ],
+      "img": "img/t3k-7e3c7a64d4.svg",
+      "explain": "200 + 100 + 50 = 350 (g)."
+    },
+    {
+      "type": "mc",
+      "q": "Điền dấu >, <, = vào chỗ chấm: 6 cm … 60 mm",
+      "a": "=",
+      "w": [
+        ">",
+        "<"
+      ],
+      "explain": "6 cm = 60 mm. 60 = 60."
+    },
+    {
+      "type": "match",
+      "q": "Ghép hai số đo bằng nhau.",
+      "pairs": [
+        [
+          "1 kg",
+          "1 000 g"
+        ],
+        [
+          "1 cm",
+          "10 mm"
+        ],
+        [
+          "1 ℓ",
+          "1 000 ml"
+        ],
+        [
+          "1 dm",
+          "10 cm"
+        ]
+      ]
+    },
+    {
+      "type": "match",
+      "q": "Ghép dụng cụ với việc nó làm.",
+      "pairs": [
+        [
+          "Nhiệt kế",
+          "Đo nhiệt độ"
+        ],
+        [
+          "Cân",
+          "Đo cân nặng"
+        ],
+        [
+          "Thước kẻ",
+          "Đo độ dài"
+        ],
+        [
+          "Ca chia vạch",
+          "Đo lượng nước"
+        ]
+      ]
+    }
+  ]
+}

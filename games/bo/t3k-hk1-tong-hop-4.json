@@ -1,0 +1,591 @@
+{
+  "id": "t3k-hk1-tong-hop-4",
+  "title": "HK1 · Tổng hợp · Đề ôn 4",
+  "subject": "Math",
+  "grade": "3",
+  "book": "Kết nối tri thức",
+  "lang": "vi",
+  "status": "approved",
+  "source": "SGK Toán 3 Kết nối tri thức, tập 1 (Bài 1–44). Câu hỏi tự soạn, đáp án do máy tính ra; dạng câu theo đề cuối học kì 1 tham khảo trên mạng.",
+  "updated": "2026-12-29T12:00:00Z",
+  "questions": [
+    {
+      "type": "mc",
+      "q": "Chữ số 2 trong số 542 có giá trị là:",
+      "a": "2",
+      "w": [
+        "20",
+        "200",
+        "42"
+      ],
+      "explain": "Chữ số 2 ở hàng đơn vị nên có giá trị 2."
+    },
+    {
+      "type": "mc",
+      "q": "40 : 8 = ?",
+      "a": "5",
+      "w": [
+        "6",
+        "4",
+        "8"
+      ],
+      "explain": "Vì 8 × 5 = 40 nên 40 : 8 = 5."
+    },
+    {
+      "type": "mc",
+      "q": "Đã tô màu một phần mấy của hình?",
+      "a": "1/3",
+      "w": [
+        "1/4",
+        "1/8",
+        "1/5"
+      ],
+      "img": "img/t3k-086614c791.svg",
+      "explain": "Hình chia thành 3 phần bằng nhau, tô màu 1 phần, nên đã tô 1/3 hình."
+    },
+    {
+      "type": "mc",
+      "q": "Gấp 7 m lên 5 lần được:",
+      "a": "35 m",
+      "w": [
+        "12 m",
+        "28 m",
+        "45 m"
+      ],
+      "explain": "7 × 5 = 35 (m)."
+    },
+    {
+      "type": "mc",
+      "q": "Hình tròn có bán kính 15 cm. Đường kính của hình tròn đó là:",
+      "a": "30 cm",
+      "w": [
+        "15 cm",
+        "17 cm",
+        "45 cm"
+      ],
+      "explain": "15 × 2 = 30 (cm)."
+    },
+    {
+      "type": "tf",
+      "q": "Tất cả các mặt của khối lập phương đều là hình vuông.",
+      "a": true,
+      "img": "img/t3k-6e69955d30.svg",
+      "explain": "Khối lập phương có 6 mặt đều là hình vuông."
+    },
+    {
+      "type": "mc",
+      "q": "Nhiệt kế chỉ bao nhiêu độ C?",
+      "a": "22 °C",
+      "w": [
+        "24 °C",
+        "20 °C",
+        "32 °C"
+      ],
+      "img": "img/t3k-61de55288d.svg",
+      "explain": "Mực đỏ dừng ở vạch 22 °C."
+    },
+    {
+      "type": "mc",
+      "q": "Đặt tính rồi tính: 247 + 67 = ?",
+      "a": "314",
+      "w": [
+        "304",
+        "214",
+        "324"
+      ],
+      "explain": "247 + 67 = 314. Thử lại: 314 − 67 = 247."
+    },
+    {
+      "type": "mc",
+      "q": "Đặt tính rồi tính: 674 − 191 = ?",
+      "a": "483",
+      "w": [
+        "493",
+        "583",
+        "473"
+      ],
+      "explain": "674 − 191 = 483. Thử lại: 483 + 191 = 674."
+    },
+    {
+      "type": "mc",
+      "q": "Đặt tính rồi tính: 57 × 2 = ?",
+      "a": "114",
+      "w": [
+        "104",
+        "124",
+        "14"
+      ],
+      "explain": "50 × 2 = 100; 7 × 2 = 14. Vậy 57 × 2 = 114."
+    },
+    {
+      "type": "mc",
+      "q": "Đặt tính rồi tính: 294 : 6 = ?",
+      "a": "49",
+      "w": [
+        "50",
+        "59",
+        "48"
+      ],
+      "explain": "294 : 6 = 49. Thử lại: 49 × 6 = 294."
+    },
+    {
+      "type": "mc",
+      "q": "Tính giá trị của biểu thức: 3 × 9 + 55",
+      "a": "82",
+      "w": [
+        "192",
+        "67",
+        "83"
+      ],
+      "explain": "3 × 9 + 55 = 27 + 55 = 82."
+    },
+    {
+      "type": "mc",
+      "q": "Tính giá trị của biểu thức: 4 × (19 − 16)",
+      "a": "12",
+      "w": [
+        "60",
+        "16",
+        "15"
+      ],
+      "explain": "4 × (19 − 16) = 4 × 3 = 12."
+    },
+    {
+      "type": "mc",
+      "q": "Số? 688 − ? = 534",
+      "a": "154",
+      "w": [
+        "1 222",
+        "153",
+        "144"
+      ],
+      "explain": "Muốn tìm số trừ, lấy số bị trừ trừ đi hiệu. 688 − 534 = 154."
+    },
+    {
+      "type": "mc",
+      "q": "Số? ? × 5 = 25",
+      "a": "5",
+      "w": [
+        "20",
+        "7",
+        "3"
+      ],
+      "explain": "Muốn tìm thừa số, lấy tích chia cho thừa số kia. 25 : 5 = 5."
+    },
+    {
+      "type": "mc",
+      "q": "Điền dấu >, <, = vào chỗ chấm: 5 × (3 + 5) … 45",
+      "a": "<",
+      "w": [
+        ">",
+        "="
+      ],
+      "explain": "5 × (3 + 5) = 5 × 8 = 40. Vì 40 < 45 nên điền dấu <."
+    },
+    {
+      "type": "mc",
+      "q": "Điền dấu >, <, = vào chỗ chấm: 6 cm … 59 mm",
+      "a": ">",
+      "w": [
+        "<",
+        "="
+      ],
+      "explain": "6 cm = 60 mm. 60 > 59."
+    },
+    {
+      "type": "mc",
+      "q": "Xếp đều 24 quả dâu tây vào 6 hộp. Hỏi 5 hộp như thế có bao nhiêu quả dâu tây?",
+      "a": "20 quả",
+      "w": [
+        "4 quả",
+        "19 quả",
+        "18 quả"
+      ],
+      "explain": "Mỗi hộp có: 24 : 6 = 4 (quả). 5 hộp có: 4 × 5 = 20 (quả)."
+    },
+    {
+      "type": "mc",
+      "q": "Số gồm 9 trăm, 3 chục và 9 đơn vị là:",
+      "a": "939",
+      "w": [
+        "993",
+        "399",
+        "938"
+      ],
+      "explain": "9 trăm 3 chục 9 đơn vị: 900 + 30 + 9 = 939."
+    },
+    {
+      "type": "mc",
+      "q": "Số tiếp theo của dãy số 45; 54; 63; 72; … là:",
+      "a": "81",
+      "w": [
+        "90",
+        "82",
+        "80"
+      ],
+      "explain": "Mỗi số thêm 9: 72 + 9 = 81."
+    },
+    {
+      "type": "mc",
+      "q": "Đã tô màu một phần mấy của hình?",
+      "a": "1/8",
+      "w": [
+        "1/3",
+        "1/2",
+        "1/6"
+      ],
+      "img": "img/t3k-803e4d0836.svg",
+      "explain": "Hình chia thành 8 phần bằng nhau, tô màu 1 phần, nên đã tô 1/8 hình."
+    },
+    {
+      "type": "mc",
+      "q": "Giảm 78 đi 6 lần được:",
+      "a": "13",
+      "w": [
+        "72",
+        "14",
+        "19"
+      ],
+      "explain": "78 : 6 = 13."
+    },
+    {
+      "type": "mc",
+      "q": "O là trung điểm của đoạn thẳng PQ. Biết PQ = 38 cm. Độ dài đoạn thẳng PO là:",
+      "a": "19 cm",
+      "w": [
+        "38 cm",
+        "76 cm",
+        "21 cm"
+      ],
+      "img": "img/t3k-3677e026ce.svg",
+      "explain": "PO = OQ = 38 : 2 = 19 (cm)."
+    },
+    {
+      "type": "mc",
+      "q": "Góc đỉnh Q, cạnh QP, QR là góc gì?",
+      "a": "Góc vuông",
+      "w": [
+        "Góc không vuông"
+      ],
+      "img": "img/t3k-a78806ec50.svg",
+      "explain": "Đặt ê-ke vào thấy vừa khít nên là góc vuông."
+    },
+    {
+      "type": "mc",
+      "q": "Nhiệt kế chỉ bao nhiêu độ C?",
+      "a": "28 °C",
+      "w": [
+        "30 °C",
+        "26 °C",
+        "38 °C"
+      ],
+      "img": "img/t3k-1066d21adf.svg",
+      "explain": "Mực đỏ dừng ở vạch 28 °C."
+    },
+    {
+      "type": "mc",
+      "q": "Đặt tính rồi tính: 241 + 39 = ?",
+      "a": "280",
+      "w": [
+        "270",
+        "180",
+        "290"
+      ],
+      "explain": "241 + 39 = 280. Thử lại: 280 − 39 = 241."
+    },
+    {
+      "type": "mc",
+      "q": "Đặt tính rồi tính: 843 − 570 = ?",
+      "a": "273",
+      "w": [
+        "283",
+        "373",
+        "263"
+      ],
+      "explain": "843 − 570 = 273. Thử lại: 273 + 570 = 843."
+    },
+    {
+      "type": "mc",
+      "q": "Đặt tính rồi tính: 95 × 6 = ?",
+      "a": "570",
+      "w": [
+        "560",
+        "580",
+        "470"
+      ],
+      "explain": "90 × 6 = 540; 5 × 6 = 30. Vậy 95 × 6 = 570."
+    },
+    {
+      "type": "mc",
+      "q": "Đặt tính rồi tính: 455 : 7 = ?",
+      "a": "65",
+      "w": [
+        "66",
+        "75",
+        "64"
+      ],
+      "explain": "455 : 7 = 65. Thử lại: 65 × 7 = 455."
+    },
+    {
+      "type": "mc",
+      "q": "Tính giá trị của biểu thức: 31 + 48 : 8",
+      "a": "37",
+      "w": [
+        "71",
+        "39",
+        "47"
+      ],
+      "explain": "31 + 48 : 8 = 31 + 6 = 37."
+    },
+    {
+      "type": "mc",
+      "q": "Tính giá trị của biểu thức: 28 : (7 − 3)",
+      "a": "7",
+      "w": [
+        "8",
+        "9",
+        "6"
+      ],
+      "explain": "28 : (7 − 3) = 28 : 4 = 7."
+    },
+    {
+      "type": "mc",
+      "q": "Số? 168 + ? = 532",
+      "a": "364",
+      "w": [
+        "700",
+        "366",
+        "354"
+      ],
+      "explain": "Muốn tìm số hạng, lấy tổng trừ số hạng kia. 532 − 168 = 364."
+    },
+    {
+      "type": "mc",
+      "q": "Số? ? × 7 = 42",
+      "a": "6",
+      "w": [
+        "35",
+        "5",
+        "4"
+      ],
+      "explain": "Muốn tìm thừa số, lấy tích chia cho thừa số kia. 42 : 7 = 6."
+    },
+    {
+      "type": "mc",
+      "q": "Điền dấu >, <, = vào chỗ chấm: 7 × (4 + 9) … 91",
+      "a": "=",
+      "w": [
+        ">",
+        "<"
+      ],
+      "explain": "7 × (4 + 9) = 7 × 13 = 91. Vì 91 = 91 nên điền dấu =."
+    },
+    {
+      "type": "mc",
+      "q": "Điền dấu >, <, = vào chỗ chấm: 9 cm … 90 mm",
+      "a": "=",
+      "w": [
+        ">",
+        "<"
+      ],
+      "explain": "9 cm = 90 mm. 90 = 90."
+    },
+    {
+      "type": "mc",
+      "q": "Việt có 69 viên bi, cho em 39 viên. Số bi còn lại Việt xếp đều vào 5 hộp. Hỏi mỗi hộp có bao nhiêu viên bi?",
+      "a": "6 viên bi",
+      "w": [
+        "30 viên bi",
+        "25 viên bi",
+        "11 viên bi"
+      ],
+      "explain": "Số bi còn lại: 69 − 39 = 30 (viên bi). Mỗi hộp có: 30 : 5 = 6 (viên bi)."
+    },
+    {
+      "type": "mc",
+      "q": "Số “sáu trăm mười” viết là:",
+      "a": "610",
+      "w": [
+        "601",
+        "160",
+        "612"
+      ],
+      "explain": "6 trăm, 1 chục, 0 đơn vị viết là 610."
+    },
+    {
+      "type": "mc",
+      "q": "Số tiếp theo của dãy số 12; 15; 18; 21; … là:",
+      "a": "24",
+      "w": [
+        "27",
+        "25",
+        "23"
+      ],
+      "explain": "Mỗi số thêm 3: 21 + 3 = 24."
+    },
+    {
+      "type": "mc",
+      "q": "Đã tô màu một phần mấy của hình?",
+      "a": "1/2",
+      "w": [
+        "1/3",
+        "1/7",
+        "1/6"
+      ],
+      "img": "img/t3k-1b37b6d9de.svg",
+      "explain": "Hình chia thành 2 phần bằng nhau, tô màu 1 phần, nên đã tô 1/2 hình."
+    },
+    {
+      "type": "mc",
+      "q": "Số 40 gấp mấy lần số 5?",
+      "a": "8 lần",
+      "w": [
+        "35 lần",
+        "9 lần",
+        "45 lần"
+      ],
+      "explain": "40 : 5 = 8 (lần)."
+    },
+    {
+      "type": "mc",
+      "q": "O là trung điểm của đoạn thẳng PQ. Biết PQ = 44 cm. Độ dài đoạn thẳng PO là:",
+      "a": "22 cm",
+      "w": [
+        "44 cm",
+        "88 cm",
+        "24 cm"
+      ],
+      "img": "img/t3k-0ea4c93175.svg",
+      "explain": "PO = OQ = 44 : 2 = 22 (cm)."
+    },
+    {
+      "type": "mc",
+      "q": "Góc đỉnh O, cạnh OA, OB là góc gì?",
+      "a": "Góc không vuông",
+      "w": [
+        "Góc vuông"
+      ],
+      "img": "img/t3k-9008fa8222.svg",
+      "explain": "Góc này bé hơn góc vuông của ê-ke nên là góc không vuông."
+    },
+    {
+      "type": "mc",
+      "q": "Đặt tính rồi tính: 193 + 589 = ?",
+      "a": "782",
+      "w": [
+        "772",
+        "682",
+        "792"
+      ],
+      "explain": "193 + 589 = 782. Thử lại: 782 − 589 = 193."
+    },
+    {
+      "type": "mc",
+      "q": "Đặt tính rồi tính: 915 − 298 = ?",
+      "a": "617",
+      "w": [
+        "627",
+        "717",
+        "607"
+      ],
+      "explain": "915 − 298 = 617. Thử lại: 617 + 298 = 915."
+    },
+    {
+      "type": "mc",
+      "q": "Đặt tính rồi tính: 402 × 2 = ?",
+      "a": "804",
+      "w": [
+        "794",
+        "814",
+        "704"
+      ],
+      "explain": "400 × 2 = 800; 2 × 2 = 4. Vậy 402 × 2 = 804."
+    },
+    {
+      "type": "mc",
+      "q": "Đặt tính rồi tính: 120 : 6 = ?",
+      "a": "20",
+      "w": [
+        "21",
+        "30",
+        "19"
+      ],
+      "explain": "120 : 6 = 20. Thử lại: 20 × 6 = 120."
+    },
+    {
+      "type": "mc",
+      "q": "Tính giá trị của biểu thức: 5 × 5 + 24",
+      "a": "49",
+      "w": [
+        "145",
+        "34",
+        "39"
+      ],
+      "explain": "5 × 5 + 24 = 25 + 24 = 49."
+    },
+    {
+      "type": "mc",
+      "q": "Tính giá trị của biểu thức: 106 − (29 + 12)",
+      "a": "65",
+      "w": [
+        "89",
+        "75",
+        "67"
+      ],
+      "explain": "106 − (29 + 12) = 106 − 41 = 65."
+    },
+    {
+      "type": "mc",
+      "q": "Số? ? + 311 = 651",
+      "a": "340",
+      "w": [
+        "962",
+        "350",
+        "341"
+      ],
+      "explain": "Muốn tìm số hạng, lấy tổng trừ số hạng kia. 651 − 311 = 340."
+    },
+    {
+      "type": "mc",
+      "q": "Số? 81 : ? = 9",
+      "a": "9",
+      "w": [
+        "72",
+        "11",
+        "8"
+      ],
+      "explain": "Muốn tìm số chia, lấy số bị chia chia cho thương. 81 : 9 = 9."
+    },
+    {
+      "type": "mc",
+      "q": "Điền dấu >, <, = vào chỗ chấm: 4 × (5 + 3) … 36",
+      "a": "<",
+      "w": [
+        ">",
+        "="
+      ],
+      "explain": "4 × (5 + 3) = 4 × 8 = 32. Vì 32 < 36 nên điền dấu <."
+    },
+    {
+      "type": "mc",
+      "q": "Điền dấu >, <, = vào chỗ chấm: 3 cm … 30 mm",
+      "a": "=",
+      "w": [
+        ">",
+        "<"
+      ],
+      "explain": "3 cm = 30 mm. 30 = 30."
+    },
+    {
+      "type": "mc",
+      "q": "Mỗi ngày Mi đọc 10 trang sách, Mi đã đọc 5 ngày. Quyển sách dày 79 trang. Hỏi còn bao nhiêu trang Mi chưa đọc?",
+      "a": "29 trang",
+      "w": [
+        "50 trang",
+        "79 trang",
+        "28 trang"
+      ],
+      "explain": "Mi đã đọc: 10 × 5 = 50 (trang). Số trang chưa đọc: 79 − 50 = 29 (trang)."
+    }
+  ]
+}

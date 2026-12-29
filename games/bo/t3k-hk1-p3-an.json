@@ -1,0 +1,613 @@
+{
+  "id": "t3k-hk1-p3-an",
+  "title": "HK1 · Phần 3 · Số bí ẩn",
+  "subject": "Math",
+  "grade": "3",
+  "book": "Kết nối tri thức",
+  "lang": "vi",
+  "status": "approved",
+  "source": "SGK Toán 3 Kết nối tri thức, tập 1 (Bài 1–44). Câu hỏi tự soạn, đáp án do máy tính ra; dạng câu theo đề cuối học kì 1 tham khảo trên mạng.",
+  "updated": "2026-12-29T12:00:00Z",
+  "questions": [
+    {
+      "type": "mc",
+      "q": "Số? ? × 6 = 18",
+      "a": "3",
+      "w": [
+        "12",
+        "2",
+        "5"
+      ],
+      "explain": "Muốn tìm thừa số, lấy tích chia cho thừa số kia. 18 : 6 = 3."
+    },
+    {
+      "type": "mc",
+      "q": "Số? ? : 4 = 30",
+      "a": "120",
+      "w": [
+        "34",
+        "119",
+        "130"
+      ],
+      "explain": "Muốn tìm số bị chia, lấy thương nhân với số chia. 30 × 4 = 120."
+    },
+    {
+      "type": "mc",
+      "q": "Số? ? − 70 = 551",
+      "a": "621",
+      "w": [
+        "481",
+        "623",
+        "631"
+      ],
+      "explain": "Muốn tìm số bị trừ, lấy hiệu cộng số trừ. 551 + 70 = 621."
+    },
+    {
+      "type": "mc",
+      "q": "Có 8 bông hoa, 1/2 số hoa đó là hoa hồng. Hỏi có mấy bông hoa hồng?",
+      "a": "4 bông",
+      "w": [
+        "6 bông",
+        "5 bông",
+        "16 bông"
+      ],
+      "explain": "8 : 2 = 4 (bông)."
+    },
+    {
+      "type": "mc",
+      "q": "Có 9 bông hoa, 1/3 số hoa đó là hoa hồng. Hỏi có mấy bông hoa hồng?",
+      "a": "3 bông",
+      "w": [
+        "6 bông",
+        "4 bông",
+        "27 bông"
+      ],
+      "explain": "9 : 3 = 3 (bông)."
+    },
+    {
+      "type": "mc",
+      "q": "Số? 920 − ? = 538",
+      "a": "382",
+      "w": [
+        "1 458",
+        "381",
+        "372"
+      ],
+      "explain": "Muốn tìm số trừ, lấy số bị trừ trừ đi hiệu. 920 − 538 = 382."
+    },
+    {
+      "type": "mc",
+      "q": "Số? 15 : ? = 5",
+      "a": "3",
+      "w": [
+        "10",
+        "6",
+        "1"
+      ],
+      "explain": "Muốn tìm số chia, lấy số bị chia chia cho thương. 15 : 5 = 3."
+    },
+    {
+      "type": "mc",
+      "q": "Số? 56 : ? = 7",
+      "a": "8",
+      "w": [
+        "49",
+        "10",
+        "11"
+      ],
+      "explain": "Muốn tìm số chia, lấy số bị chia chia cho thương. 56 : 7 = 8."
+    },
+    {
+      "type": "mc",
+      "q": "Số? 522 − ? = 327",
+      "a": "195",
+      "w": [
+        "849",
+        "197",
+        "205"
+      ],
+      "explain": "Muốn tìm số trừ, lấy số bị trừ trừ đi hiệu. 522 − 327 = 195."
+    },
+    {
+      "type": "mc",
+      "q": "Đã tô màu một phần mấy của hình?",
+      "a": "1/3",
+      "w": [
+        "1/2",
+        "1/6",
+        "1/9"
+      ],
+      "img": "img/t3k-086614c791.svg",
+      "explain": "Hình chia thành 3 phần bằng nhau, tô màu 1 phần, nên đã tô 1/3 hình."
+    },
+    {
+      "type": "mc",
+      "q": "Số? ? + 97 = 691",
+      "a": "594",
+      "w": [
+        "788",
+        "595",
+        "604"
+      ],
+      "explain": "Muốn tìm số hạng, lấy tổng trừ số hạng kia. 691 − 97 = 594."
+    },
+    {
+      "type": "mc",
+      "q": "Số? 240 + ? = 366",
+      "a": "126",
+      "w": [
+        "606",
+        "116",
+        "136"
+      ],
+      "explain": "Muốn tìm số hạng, lấy tổng trừ số hạng kia. 366 − 240 = 126."
+    },
+    {
+      "type": "mc",
+      "q": "Số? 24 : ? = 6",
+      "a": "4",
+      "w": [
+        "18",
+        "2",
+        "6"
+      ],
+      "explain": "Muốn tìm số chia, lấy số bị chia chia cho thương. 24 : 6 = 4."
+    },
+    {
+      "type": "mc",
+      "q": "Muốn tìm số bị chia, ta làm thế nào?",
+      "a": "Lấy thương nhân với số chia",
+      "w": [
+        "Lấy thương chia cho số chia",
+        "Lấy số chia chia cho thương",
+        "Lấy thương cộng với số chia"
+      ],
+      "explain": "Muốn tìm số bị chia: lấy thương nhân với số chia."
+    },
+    {
+      "type": "mc",
+      "q": "Số? 66 + ? = 295",
+      "a": "229",
+      "w": [
+        "361",
+        "231",
+        "230"
+      ],
+      "explain": "Muốn tìm số hạng, lấy tổng trừ số hạng kia. 295 − 66 = 229."
+    },
+    {
+      "type": "mc",
+      "q": "Muốn tìm số chia, ta làm thế nào?",
+      "a": "Lấy số bị chia chia cho thương",
+      "w": [
+        "Lấy số bị chia nhân với thương",
+        "Lấy thương nhân với số bị chia",
+        "Lấy số bị chia trừ đi thương"
+      ],
+      "explain": "Muốn tìm số chia: lấy số bị chia chia cho thương."
+    },
+    {
+      "type": "mc",
+      "q": "Số? ? − 355 = 332",
+      "a": "687",
+      "w": [
+        "23",
+        "697",
+        "688"
+      ],
+      "explain": "Muốn tìm số bị trừ, lấy hiệu cộng số trừ. 332 + 355 = 687."
+    },
+    {
+      "type": "mc",
+      "q": "Số? ? × 4 = 32",
+      "a": "8",
+      "w": [
+        "28",
+        "10",
+        "9"
+      ],
+      "explain": "Muốn tìm thừa số, lấy tích chia cho thừa số kia. 32 : 4 = 8."
+    },
+    {
+      "type": "mc",
+      "q": "Số? 4 × ? = 24",
+      "a": "6",
+      "w": [
+        "20",
+        "8",
+        "4"
+      ],
+      "explain": "Muốn tìm thừa số, lấy tích chia cho thừa số kia. 24 : 4 = 6."
+    },
+    {
+      "type": "mc",
+      "q": "Số? ? − 390 = 121",
+      "a": "511",
+      "w": [
+        "269",
+        "513",
+        "521"
+      ],
+      "explain": "Muốn tìm số bị trừ, lấy hiệu cộng số trừ. 121 + 390 = 511."
+    },
+    {
+      "type": "mc",
+      "q": "Muốn tìm số hạng chưa biết, ta làm thế nào?",
+      "a": "Lấy tổng trừ đi số hạng kia",
+      "w": [
+        "Lấy tổng cộng với số hạng kia",
+        "Lấy số hạng kia trừ đi tổng",
+        "Lấy tổng chia cho số hạng kia"
+      ],
+      "explain": "Muốn tìm số hạng chưa biết: lấy tổng trừ đi số hạng kia."
+    },
+    {
+      "type": "mc",
+      "q": "Số? 9 × ? = 54",
+      "a": "6",
+      "w": [
+        "45",
+        "5",
+        "8"
+      ],
+      "explain": "Muốn tìm thừa số, lấy tích chia cho thừa số kia. 54 : 9 = 6."
+    },
+    {
+      "type": "mc",
+      "q": "Số? ? : 6 = 3",
+      "a": "18",
+      "w": [
+        "9",
+        "17",
+        "16"
+      ],
+      "explain": "Muốn tìm số bị chia, lấy thương nhân với số chia. 3 × 6 = 18."
+    },
+    {
+      "type": "mc",
+      "q": "Số? ? : 3 = 9",
+      "a": "27",
+      "w": [
+        "12",
+        "29",
+        "26"
+      ],
+      "explain": "Muốn tìm số bị chia, lấy thương nhân với số chia. 9 × 3 = 27."
+    },
+    {
+      "type": "mc",
+      "q": "Số? 530 − ? = 281",
+      "a": "249",
+      "w": [
+        "811",
+        "259",
+        "239"
+      ],
+      "explain": "Muốn tìm số trừ, lấy số bị trừ trừ đi hiệu. 530 − 281 = 249."
+    },
+    {
+      "type": "mc",
+      "q": "Số? 676 − ? = 506",
+      "a": "170",
+      "w": [
+        "1 182",
+        "171",
+        "180"
+      ],
+      "explain": "Muốn tìm số trừ, lấy số bị trừ trừ đi hiệu. 676 − 506 = 170."
+    },
+    {
+      "type": "mc",
+      "q": "Có 24 bông hoa, 1/8 số hoa đó là hoa hồng. Hỏi có mấy bông hoa hồng?",
+      "a": "3 bông",
+      "w": [
+        "16 bông",
+        "4 bông",
+        "11 bông"
+      ],
+      "explain": "24 : 8 = 3 (bông)."
+    },
+    {
+      "type": "mc",
+      "q": "Số? ? × 3 = 15",
+      "a": "5",
+      "w": [
+        "12",
+        "7",
+        "4"
+      ],
+      "explain": "Muốn tìm thừa số, lấy tích chia cho thừa số kia. 15 : 3 = 5."
+    },
+    {
+      "type": "mc",
+      "q": "Số? ? + 318 = 465",
+      "a": "147",
+      "w": [
+        "783",
+        "149",
+        "137"
+      ],
+      "explain": "Muốn tìm số hạng, lấy tổng trừ số hạng kia. 465 − 318 = 147."
+    },
+    {
+      "type": "mc",
+      "q": "Đã tô màu một phần mấy của hình?",
+      "a": "1/7",
+      "w": [
+        "1/9",
+        "1/6",
+        "1/2"
+      ],
+      "img": "img/t3k-b5859a01a2.svg",
+      "explain": "Hình chia thành 7 phần bằng nhau, tô màu 1 phần, nên đã tô 1/7 hình."
+    },
+    {
+      "type": "mc",
+      "q": "Số? 42 : ? = 6",
+      "a": "7",
+      "w": [
+        "36",
+        "9",
+        "6"
+      ],
+      "explain": "Muốn tìm số chia, lấy số bị chia chia cho thương. 42 : 6 = 7."
+    },
+    {
+      "type": "mc",
+      "q": "Có 45 bông hoa, 1/5 số hoa đó là hoa hồng. Hỏi có mấy bông hoa hồng?",
+      "a": "9 bông",
+      "w": [
+        "40 bông",
+        "10 bông",
+        "14 bông"
+      ],
+      "explain": "45 : 5 = 9 (bông)."
+    },
+    {
+      "type": "mc",
+      "q": "Số? ? − 268 = 249",
+      "a": "517",
+      "w": [
+        "19",
+        "519",
+        "516"
+      ],
+      "explain": "Muốn tìm số bị trừ, lấy hiệu cộng số trừ. 249 + 268 = 517."
+    },
+    {
+      "type": "mc",
+      "q": "Số? ? + 143 = 446",
+      "a": "303",
+      "w": [
+        "589",
+        "302",
+        "304"
+      ],
+      "explain": "Muốn tìm số hạng, lấy tổng trừ số hạng kia. 446 − 143 = 303."
+    },
+    {
+      "type": "mc",
+      "q": "Số? ? − 234 = 217",
+      "a": "451",
+      "w": [
+        "17",
+        "450",
+        "452"
+      ],
+      "explain": "Muốn tìm số bị trừ, lấy hiệu cộng số trừ. 217 + 234 = 451."
+    },
+    {
+      "type": "mc",
+      "q": "Đã tô màu một phần mấy của hình?",
+      "a": "1/2",
+      "w": [
+        "1/7",
+        "1/9",
+        "1/8"
+      ],
+      "img": "img/t3k-1b37b6d9de.svg",
+      "explain": "Hình chia thành 2 phần bằng nhau, tô màu 1 phần, nên đã tô 1/2 hình."
+    },
+    {
+      "type": "mc",
+      "q": "Số? 225 − ? = 148",
+      "a": "77",
+      "w": [
+        "373",
+        "79",
+        "87"
+      ],
+      "explain": "Muốn tìm số trừ, lấy số bị trừ trừ đi hiệu. 225 − 148 = 77."
+    },
+    {
+      "type": "mc",
+      "q": "Số? ? : 4 = 39",
+      "a": "156",
+      "w": [
+        "43",
+        "146",
+        "155"
+      ],
+      "explain": "Muốn tìm số bị chia, lấy thương nhân với số chia. 39 × 4 = 156."
+    },
+    {
+      "type": "mc",
+      "q": "Số? ? : 7 = 5",
+      "a": "35",
+      "w": [
+        "12",
+        "34",
+        "37"
+      ],
+      "explain": "Muốn tìm số bị chia, lấy thương nhân với số chia. 5 × 7 = 35."
+    },
+    {
+      "type": "mc",
+      "q": "Số? ? + 107 = 265",
+      "a": "158",
+      "w": [
+        "372",
+        "159",
+        "160"
+      ],
+      "explain": "Muốn tìm số hạng, lấy tổng trừ số hạng kia. 265 − 107 = 158."
+    },
+    {
+      "type": "mc",
+      "q": "Số? 337 + ? = 514",
+      "a": "177",
+      "w": [
+        "851",
+        "187",
+        "179"
+      ],
+      "explain": "Muốn tìm số hạng, lấy tổng trừ số hạng kia. 514 − 337 = 177."
+    },
+    {
+      "type": "mc",
+      "q": "Số? 663 − ? = 542",
+      "a": "121",
+      "w": [
+        "1 205",
+        "131",
+        "111"
+      ],
+      "explain": "Muốn tìm số trừ, lấy số bị trừ trừ đi hiệu. 663 − 542 = 121."
+    },
+    {
+      "type": "mc",
+      "q": "1/5 của 35 m là bao nhiêu mét?",
+      "a": "7 m",
+      "w": [
+        "30 m",
+        "8 m",
+        "12 m"
+      ],
+      "explain": "35 : 5 = 7 (m)."
+    },
+    {
+      "type": "mc",
+      "q": "Số? ? × 3 = 9",
+      "a": "3",
+      "w": [
+        "6",
+        "5",
+        "4"
+      ],
+      "explain": "Muốn tìm thừa số, lấy tích chia cho thừa số kia. 9 : 3 = 3."
+    },
+    {
+      "type": "mc",
+      "q": "Đã tô màu một phần mấy của hình?",
+      "a": "1/4",
+      "w": [
+        "1/9",
+        "1/2",
+        "1/6"
+      ],
+      "img": "img/t3k-5cc579ae88.svg",
+      "explain": "Hình chia thành 4 phần bằng nhau, tô màu 1 phần, nên đã tô 1/4 hình."
+    },
+    {
+      "type": "mc",
+      "q": "Số? 48 : ? = 6",
+      "a": "8",
+      "w": [
+        "42",
+        "6",
+        "7"
+      ],
+      "explain": "Muốn tìm số chia, lấy số bị chia chia cho thương. 48 : 6 = 8."
+    },
+    {
+      "type": "mc",
+      "q": "Số? 8 × ? = 48",
+      "a": "6",
+      "w": [
+        "40",
+        "8",
+        "4"
+      ],
+      "explain": "Muốn tìm thừa số, lấy tích chia cho thừa số kia. 48 : 8 = 6."
+    },
+    {
+      "type": "mc",
+      "q": "Số? ? − 104 = 528",
+      "a": "632",
+      "w": [
+        "424",
+        "634",
+        "622"
+      ],
+      "explain": "Muốn tìm số bị trừ, lấy hiệu cộng số trừ. 528 + 104 = 632."
+    },
+    {
+      "type": "mc",
+      "q": "Muốn tìm số trừ, ta làm thế nào?",
+      "a": "Lấy số bị trừ trừ đi hiệu",
+      "w": [
+        "Lấy số bị trừ cộng với hiệu",
+        "Lấy hiệu trừ đi số bị trừ",
+        "Lấy hiệu cộng với số bị trừ"
+      ],
+      "explain": "Muốn tìm số trừ: lấy số bị trừ trừ đi hiệu."
+    },
+    {
+      "type": "mc",
+      "q": "Đã tô màu một phần mấy của hình?",
+      "a": "1/5",
+      "w": [
+        "1/6",
+        "1/7",
+        "1/2"
+      ],
+      "img": "img/t3k-43fe6c7715.svg",
+      "explain": "Hình chia thành 5 phần bằng nhau, tô màu 1 phần, nên đã tô 1/5 hình."
+    },
+    {
+      "type": "mc",
+      "q": "Đã tô màu một phần mấy của hình?",
+      "a": "1/8",
+      "w": [
+        "1/7",
+        "1/6",
+        "1/5"
+      ],
+      "img": "img/t3k-8d16d3fc2b.svg",
+      "explain": "Hình chia thành 8 phần bằng nhau, tô màu 1 phần, nên đã tô 1/8 hình."
+    },
+    {
+      "type": "mc",
+      "q": "Số? ? : 6 = 7",
+      "a": "42",
+      "w": [
+        "13",
+        "43",
+        "44"
+      ],
+      "explain": "Muốn tìm số bị chia, lấy thương nhân với số chia. 7 × 6 = 42."
+    },
+    {
+      "type": "mc",
+      "q": "1/7 của 35 kg là bao nhiêu ki-lô-gam?",
+      "a": "5 kg",
+      "w": [
+        "28 kg",
+        "6 kg",
+        "12 kg"
+      ],
+      "explain": "35 : 7 = 5 (kg)."
+    },
+    {
+      "type": "mc",
+      "q": "Số? 24 : ? = 8",
+      "a": "3",
+      "w": [
+        "16",
+        "5",
+        "1"
+      ],
+      "explain": "Muốn tìm số chia, lấy số bị chia chia cho thương. 24 : 8 = 3."
+    }
+  ]
+}

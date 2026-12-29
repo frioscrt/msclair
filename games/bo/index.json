@@ -1,6 +1,136 @@
 {
   "sets": [
     {
+      "id": "t3k-hk1-p1-so",
+      "title": "HK1 · Phần 1 · Số đến 1000",
+      "subject": "Math",
+      "grade": "3",
+      "book": "Kết nối tri thức",
+      "status": "approved",
+      "n": 54,
+      "updated": "2026-12-29T12:00:00Z"
+    },
+    {
+      "id": "t3k-hk1-p2-bang",
+      "title": "HK1 · Phần 2 · Bảng nhân chia",
+      "subject": "Math",
+      "grade": "3",
+      "book": "Kết nối tri thức",
+      "status": "approved",
+      "n": 50,
+      "updated": "2026-12-29T12:00:00Z"
+    },
+    {
+      "id": "t3k-hk1-p3-an",
+      "title": "HK1 · Phần 3 · Số bí ẩn",
+      "subject": "Math",
+      "grade": "3",
+      "book": "Kết nối tri thức",
+      "status": "approved",
+      "n": 54,
+      "updated": "2026-12-29T12:00:00Z"
+    },
+    {
+      "id": "t3k-hk1-p4-hinh",
+      "title": "HK1 · Phần 4 · Hình học",
+      "subject": "Math",
+      "grade": "3",
+      "book": "Kết nối tri thức",
+      "status": "approved",
+      "n": 60,
+      "updated": "2026-12-29T12:00:00Z"
+    },
+    {
+      "id": "t3k-hk1-p5-gap",
+      "title": "HK1 · Phần 5 · Gấp và giảm",
+      "subject": "Math",
+      "grade": "3",
+      "book": "Kết nối tri thức",
+      "status": "approved",
+      "n": 48,
+      "updated": "2026-12-29T12:00:00Z"
+    },
+    {
+      "id": "t3k-hk1-p6-nc",
+      "title": "HK1 · Phần 6 · Nhân chia số lớn",
+      "subject": "Math",
+      "grade": "3",
+      "book": "Kết nối tri thức",
+      "status": "approved",
+      "n": 48,
+      "updated": "2026-12-29T12:00:00Z"
+    },
+    {
+      "id": "t3k-hk1-p7-do",
+      "title": "HK1 · Phần 7 · Đo lường",
+      "subject": "Math",
+      "grade": "3",
+      "book": "Kết nối tri thức",
+      "status": "approved",
+      "n": 62,
+      "updated": "2026-12-29T12:00:00Z"
+    },
+    {
+      "id": "t3k-hk1-p8-bt",
+      "title": "HK1 · Phần 8 · Biểu thức",
+      "subject": "Math",
+      "grade": "3",
+      "book": "Kết nối tri thức",
+      "status": "approved",
+      "n": 48,
+      "updated": "2026-12-29T12:00:00Z"
+    },
+    {
+      "id": "t3k-hk1-p9-lv",
+      "title": "HK1 · Phần 9 · Toán hai bước",
+      "subject": "Math",
+      "grade": "3",
+      "book": "Kết nối tri thức",
+      "status": "approved",
+      "n": 48,
+      "updated": "2026-12-29T12:00:00Z"
+    },
+    {
+      "id": "t3k-hk1-tong-hop-1",
+      "title": "HK1 · Tổng hợp · Đề ôn 1",
+      "subject": "Math",
+      "grade": "3",
+      "book": "Kết nối tri thức",
+      "status": "approved",
+      "n": 54,
+      "updated": "2026-12-29T12:00:00Z"
+    },
+    {
+      "id": "t3k-hk1-tong-hop-2",
+      "title": "HK1 · Tổng hợp · Đề ôn 2",
+      "subject": "Math",
+      "grade": "3",
+      "book": "Kết nối tri thức",
+      "status": "approved",
+      "n": 53,
+      "updated": "2026-12-29T12:00:00Z"
+    },
+    {
+      "id": "t3k-hk1-tong-hop-3",
+      "title": "HK1 · Tổng hợp · Đề ôn 3",
+      "subject": "Math",
+      "grade": "3",
+      "book": "Kết nối tri thức",
+      "status": "approved",
+      "n": 54,
+      "updated": "2026-12-29T12:00:00Z"
+    },
+    {
+      "id": "t3k-hk1-tong-hop-4",
+      "title": "HK1 · Tổng hợp · Đề ôn 4",
+      "subject": "Math",
+      "grade": "3",
+      "book": "Kết nối tri thức",
+      "status": "approved",
+      "n": 53,
+      "updated": "2026-12-29T12:00:00Z"
+    },
+    {
       "id": "e5-u5-outdoors",
       "title": "Unit 5 · Exploring the outdoors",
       "subject": "English",

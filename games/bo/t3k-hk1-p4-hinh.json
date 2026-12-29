@@ -1,0 +1,655 @@
+{
+  "id": "t3k-hk1-p4-hinh",
+  "title": "HK1 · Phần 4 · Hình học",
+  "subject": "Math",
+  "grade": "3",
+  "book": "Kết nối tri thức",
+  "lang": "vi",
+  "status": "approved",
+  "source": "SGK Toán 3 Kết nối tri thức, tập 1 (Bài 1–44). Câu hỏi tự soạn, đáp án do máy tính ra; dạng câu theo đề cuối học kì 1 tham khảo trên mạng.",
+  "updated": "2026-12-29T12:00:00Z",
+  "questions": [
+    {
+      "type": "tf",
+      "q": "M là trung điểm của đoạn thẳng AB.",
+      "a": true,
+      "img": "img/t3k-fb5b6d9b3b.svg",
+      "explain": "M ở giữa hai điểm A, B và AM = MB = 4 cm."
+    },
+    {
+      "type": "mc",
+      "q": "Hình tròn có bán kính 16 cm. Đường kính của hình tròn đó là:",
+      "a": "32 cm",
+      "w": [
+        "16 cm",
+        "18 cm",
+        "48 cm"
+      ],
+      "explain": "16 × 2 = 32 (cm)."
+    },
+    {
+      "type": "mc",
+      "q": "Hình ABCD có mấy góc vuông?",
+      "a": "2 góc vuông",
+      "w": [
+        "3 góc vuông",
+        "4 góc vuông",
+        "1 góc vuông"
+      ],
+      "img": "img/t3k-2f5662936f.svg",
+      "explain": "Kiểm tra bằng ê-ke, hình có 2 góc vuông."
+    },
+    {
+      "type": "mc",
+      "q": "Độ dài đường gấp khúc ABCD là:",
+      "a": "69 cm",
+      "w": [
+        "43 cm",
+        "59 cm",
+        "79 cm"
+      ],
+      "img": "img/t3k-a9831c4356.svg",
+      "explain": "20 + 23 + 26 = 69 (cm)."
+    },
+    {
+      "type": "mc",
+      "q": "Hình bên có tất cả bao nhiêu hình tam giác?",
+      "a": "6 hình",
+      "w": [
+        "3 hình",
+        "5 hình",
+        "7 hình"
+      ],
+      "img": "img/t3k-1474146778.svg",
+      "explain": "Có 3 hình nhỏ, thêm 3 hình ghép lại, tất cả 6 hình."
+    },
+    {
+      "type": "mc",
+      "q": "Góc đỉnh Q, cạnh QP, QR là góc gì?",
+      "a": "Góc vuông",
+      "w": [
+        "Góc không vuông"
+      ],
+      "img": "img/t3k-a78806ec50.svg",
+      "explain": "Đặt ê-ke vào thấy vừa khít nên là góc vuông."
+    },
+    {
+      "type": "tf",
+      "q": "Tất cả các mặt của khối lập phương đều là hình vuông.",
+      "a": true,
+      "img": "img/t3k-6e69955d30.svg",
+      "explain": "Khối lập phương có 6 mặt đều là hình vuông."
+    },
+    {
+      "type": "mc",
+      "q": "Độ dài đường gấp khúc ABCD là:",
+      "a": "92 cm",
+      "w": [
+        "60 cm",
+        "82 cm",
+        "102 cm"
+      ],
+      "img": "img/t3k-f4f6b02145.svg",
+      "explain": "35 + 25 + 32 = 92 (cm)."
+    },
+    {
+      "type": "tf",
+      "q": "O là trung điểm của đoạn thẳng GH.",
+      "a": true,
+      "img": "img/t3k-cfdb9d5a55.svg",
+      "explain": "OG và OH đều là bán kính nên bằng nhau, vậy O là trung điểm của GH."
+    },
+    {
+      "type": "mc",
+      "q": "Góc đỉnh I, cạnh IM, IN là góc gì?",
+      "a": "Góc không vuông",
+      "w": [
+        "Góc vuông"
+      ],
+      "img": "img/t3k-029f9f2356.svg",
+      "explain": "Góc này bé hơn góc vuông của ê-ke nên là góc không vuông."
+    },
+    {
+      "type": "mc",
+      "q": "Đồ vật nào có dạng khối lập phương?",
+      "a": "Con xúc xắc",
+      "w": [
+        "Quả bóng đá",
+        "Lon nước ngọt",
+        "Tờ giấy"
+      ],
+      "explain": "Con xúc xắc có 6 mặt là hình vuông bằng nhau."
+    },
+    {
+      "type": "mc",
+      "q": "K là trung điểm của đoạn thẳng EG. Biết EG = 38 cm. Độ dài đoạn thẳng EK là:",
+      "a": "19 cm",
+      "w": [
+        "38 cm",
+        "76 cm",
+        "21 cm"
+      ],
+      "img": "img/t3k-7572f51fca.svg",
+      "explain": "EK = KG = 38 : 2 = 19 (cm)."
+    },
+    {
+      "type": "mc",
+      "q": "Hình ABCDE có mấy góc vuông?",
+      "a": "3 góc vuông",
+      "w": [
+        "4 góc vuông",
+        "5 góc vuông",
+        "2 góc vuông"
+      ],
+      "img": "img/t3k-02700d35c7.svg",
+      "explain": "Kiểm tra bằng ê-ke, hình có 3 góc vuông."
+    },
+    {
+      "type": "tf",
+      "q": "K là trung điểm của đoạn thẳng EG.",
+      "a": false,
+      "img": "img/t3k-2f594cd8c0.svg",
+      "explain": "K ở giữa E và G nhưng EK = 3 cm, KG = 4 cm, không bằng nhau."
+    },
+    {
+      "type": "mc",
+      "q": "Độ dài đường gấp khúc ABCD là:",
+      "a": "78 cm",
+      "w": [
+        "39 cm",
+        "68 cm",
+        "88 cm"
+      ],
+      "img": "img/t3k-4b00a06bb0.svg",
+      "explain": "17 + 22 + 39 = 78 (cm)."
+    },
+    {
+      "type": "mc",
+      "q": "Khối hộp chữ nhật có bao nhiêu đỉnh?",
+      "a": "8 đỉnh",
+      "w": [
+        "6 đỉnh",
+        "12 đỉnh",
+        "4 đỉnh"
+      ],
+      "img": "img/t3k-c7ebc52dcd.svg",
+      "explain": "Khối hộp chữ nhật có 8 đỉnh, 12 cạnh và 6 mặt."
+    },
+    {
+      "type": "mc",
+      "q": "Hình nào có 4 góc vuông và 4 cạnh bằng nhau?",
+      "a": "Hình vuông",
+      "w": [
+        "Hình tam giác",
+        "Hình tròn",
+        "Hình chữ nhật có chiều dài khác chiều rộng"
+      ],
+      "explain": "Hình vuông có 4 góc vuông và 4 cạnh bằng nhau."
+    },
+    {
+      "type": "mc",
+      "q": "Hình chữ nhật EGHK có EG = 14 cm, EK = 11 cm. Độ dài cạnh KH là:",
+      "a": "14 cm",
+      "w": [
+        "11 cm",
+        "25 cm",
+        "3 cm"
+      ],
+      "img": "img/t3k-e04e33aaf1.svg",
+      "explain": "KH và EG là hai chiều dài nên cùng bằng 14 cm."
+    },
+    {
+      "type": "mc",
+      "q": "Độ dài đường gấp khúc ABCD là:",
+      "a": "57 cm",
+      "w": [
+        "29 cm",
+        "47 cm",
+        "67 cm"
+      ],
+      "img": "img/t3k-0cfc208cf5.svg",
+      "explain": "15 + 14 + 28 = 57 (cm)."
+    },
+    {
+      "type": "mc",
+      "q": "I là trung điểm của đoạn thẳng CD. Biết CI = 4 cm. Độ dài đoạn thẳng CD là:",
+      "a": "8 cm",
+      "w": [
+        "4 cm",
+        "6 cm",
+        "12 cm"
+      ],
+      "img": "img/t3k-15adb7ac31.svg",
+      "explain": "CD = 4 × 2 = 8 (cm)."
+    },
+    {
+      "type": "mc",
+      "q": "I là trung điểm của đoạn thẳng CD. Biết CD = 16 cm. Độ dài đoạn thẳng CI là:",
+      "a": "8 cm",
+      "w": [
+        "16 cm",
+        "32 cm",
+        "10 cm"
+      ],
+      "img": "img/t3k-ae4778bda5.svg",
+      "explain": "CI = ID = 16 : 2 = 8 (cm)."
+    },
+    {
+      "type": "mc",
+      "q": "Hình chữ nhật MNPQ có MN = 13 cm, MQ = 9 cm. Độ dài cạnh QP là:",
+      "a": "13 cm",
+      "w": [
+        "9 cm",
+        "22 cm",
+        "4 cm"
+      ],
+      "img": "img/t3k-2bc2f27387.svg",
+      "explain": "QP và MN là hai chiều dài nên cùng bằng 13 cm."
+    },
+    {
+      "type": "mc",
+      "q": "K là trung điểm của đoạn thẳng EG. Biết EG = 28 cm. Độ dài đoạn thẳng EK là:",
+      "a": "14 cm",
+      "w": [
+        "28 cm",
+        "56 cm",
+        "16 cm"
+      ],
+      "img": "img/t3k-0a00f91ad3.svg",
+      "explain": "EK = KG = 28 : 2 = 14 (cm)."
+    },
+    {
+      "type": "mc",
+      "q": "Đoạn thẳng nào là bán kính của hình tròn tâm O?",
+      "a": "OK",
+      "w": [
+        "GH",
+        "NM",
+        "KG"
+      ],
+      "img": "img/t3k-cfdb9d5a55.svg",
+      "explain": "OK nối tâm O với điểm K trên hình tròn nên là bán kính."
+    },
+    {
+      "type": "mc",
+      "q": "Hình vuông EGHK có cạnh EG = 6 cm. Độ dài cạnh GH là:",
+      "a": "6 cm",
+      "w": [
+        "12 cm",
+        "24 cm",
+        "10 cm"
+      ],
+      "img": "img/t3k-37a1e59e88.svg",
+      "explain": "Hình vuông có 4 cạnh bằng nhau nên GH = 6 cm."
+    },
+    {
+      "type": "mc",
+      "q": "Hình bên có tất cả bao nhiêu hình tam giác?",
+      "a": "3 hình",
+      "w": [
+        "2 hình",
+        "4 hình",
+        "1 hình"
+      ],
+      "img": "img/t3k-4ee93e05d3.svg",
+      "explain": "Có 2 hình nhỏ, thêm 1 hình ghép lại, tất cả 3 hình."
+    },
+    {
+      "type": "mc",
+      "q": "Góc đỉnh O, cạnh OA, OB là góc gì?",
+      "a": "Góc vuông",
+      "w": [
+        "Góc không vuông"
+      ],
+      "img": "img/t3k-48cd8383a6.svg",
+      "explain": "Đặt ê-ke vào thấy vừa khít nên là góc vuông."
+    },
+    {
+      "type": "mc",
+      "q": "Bánh xe hình tròn có đường kính 22 cm. Bán kính của bánh xe hình tròn đó là:",
+      "a": "11 cm",
+      "w": [
+        "22 cm",
+        "44 cm",
+        "20 cm"
+      ],
+      "explain": "22 : 2 = 11 (cm)."
+    },
+    {
+      "type": "mc",
+      "q": "Hình tròn có đường kính 22 cm. Bán kính của hình tròn đó là:",
+      "a": "11 cm",
+      "w": [
+        "22 cm",
+        "44 cm",
+        "20 cm"
+      ],
+      "explain": "22 : 2 = 11 (cm)."
+    },
+    {
+      "type": "tf",
+      "q": "O là trung điểm của đoạn thẳng PQ.",
+      "a": false,
+      "img": "img/t3k-583daa8b57.svg",
+      "explain": "O ở giữa P và Q nhưng PO = 6 cm, OQ = 5 cm, không bằng nhau."
+    },
+    {
+      "type": "mc",
+      "q": "Hình MNPQ có mấy góc vuông?",
+      "a": "0 góc vuông",
+      "w": [
+        "1 góc vuông",
+        "2 góc vuông",
+        "3 góc vuông"
+      ],
+      "img": "img/t3k-ba396d2f73.svg",
+      "explain": "Kiểm tra bằng ê-ke, không góc nào vuông."
+    },
+    {
+      "type": "mc",
+      "q": "I là trung điểm của đoạn thẳng CD. Biết CD = 8 cm. Độ dài đoạn thẳng CI là:",
+      "a": "4 cm",
+      "w": [
+        "8 cm",
+        "16 cm",
+        "6 cm"
+      ],
+      "img": "img/t3k-55a6db55dc.svg",
+      "explain": "CI = ID = 8 : 2 = 4 (cm)."
+    },
+    {
+      "type": "mc",
+      "q": "Góc đỉnh O, cạnh OA, OB là góc gì?",
+      "a": "Góc không vuông",
+      "w": [
+        "Góc vuông"
+      ],
+      "img": "img/t3k-0ea8e47b3c.svg",
+      "explain": "Góc này lớn hơn góc vuông của ê-ke nên là góc không vuông."
+    },
+    {
+      "type": "tf",
+      "q": "O là trung điểm của đoạn thẳng PQ.",
+      "a": false,
+      "img": "img/t3k-9b9772857c.svg",
+      "explain": "O ở giữa P và Q nhưng PO = 6 cm, OQ = 8 cm, không bằng nhau."
+    },
+    {
+      "type": "mc",
+      "q": "Góc đỉnh O, cạnh OA, OB là góc gì?",
+      "a": "Góc không vuông",
+      "w": [
+        "Góc vuông"
+      ],
+      "img": "img/t3k-b7f843173c.svg",
+      "explain": "Góc này bé hơn góc vuông của ê-ke nên là góc không vuông."
+    },
+    {
+      "type": "mc",
+      "q": "Độ dài đường gấp khúc ABCD là:",
+      "a": "74 cm",
+      "w": [
+        "59 cm",
+        "64 cm",
+        "84 cm"
+      ],
+      "img": "img/t3k-d012d7f5bb.svg",
+      "explain": "21 + 38 + 15 = 74 (cm)."
+    },
+    {
+      "type": "mc",
+      "q": "Đoạn thẳng nào là đường kính của hình tròn tâm O?",
+      "a": "GH",
+      "w": [
+        "OK",
+        "NM",
+        "OG"
+      ],
+      "img": "img/t3k-cfdb9d5a55.svg",
+      "explain": "GH đi qua tâm O, hai đầu nằm trên hình tròn nên là đường kính."
+    },
+    {
+      "type": "mc",
+      "q": "Đoạn thẳng nào là bán kính của hình tròn tâm I?",
+      "a": "IP",
+      "w": [
+        "MN",
+        "KQ",
+        "PM"
+      ],
+      "img": "img/t3k-61963c42be.svg",
+      "explain": "IP nối tâm I với điểm P trên hình tròn nên là bán kính."
+    },
+    {
+      "type": "tf",
+      "q": "ED là đường kính của hình tròn tâm O.",
+      "a": false,
+      "img": "img/t3k-a96378874a.svg",
+      "explain": "ED không đi qua tâm O nên không phải đường kính."
+    },
+    {
+      "type": "mc",
+      "q": "Hình chữ nhật MNPQ có MN = 14 cm, MQ = 6 cm. Độ dài cạnh QP là:",
+      "a": "14 cm",
+      "w": [
+        "6 cm",
+        "20 cm",
+        "8 cm"
+      ],
+      "img": "img/t3k-28228f46e4.svg",
+      "explain": "QP và MN là hai chiều dài nên cùng bằng 14 cm."
+    },
+    {
+      "type": "mc",
+      "q": "Dụng cụ nào dùng để kiểm tra góc vuông?",
+      "a": "Ê-ke",
+      "w": [
+        "Com-pa",
+        "Nhiệt kế",
+        "Cân đồng hồ"
+      ],
+      "explain": "Ê-ke có một góc vuông, dùng để kiểm tra góc vuông."
+    },
+    {
+      "type": "mc",
+      "q": "Khối lập phương có bao nhiêu mặt?",
+      "a": "6 mặt",
+      "w": [
+        "8 mặt",
+        "12 mặt",
+        "4 mặt"
+      ],
+      "img": "img/t3k-6e69955d30.svg",
+      "explain": "Khối lập phương có 8 đỉnh, 12 cạnh và 6 mặt."
+    },
+    {
+      "type": "mc",
+      "q": "Hình bên là khối gì?",
+      "a": "Khối lập phương",
+      "w": [
+        "Khối hộp chữ nhật",
+        "Khối cầu",
+        "Khối trụ"
+      ],
+      "img": "img/t3k-6e69955d30.svg",
+      "explain": "Các mặt đều là hình vuông nên đây là khối lập phương."
+    },
+    {
+      "type": "mc",
+      "q": "Độ dài đường gấp khúc ABCD là:",
+      "a": "86 cm",
+      "w": [
+        "57 cm",
+        "76 cm",
+        "96 cm"
+      ],
+      "img": "img/t3k-4ce667cdad.svg",
+      "explain": "28 + 29 + 29 = 86 (cm)."
+    },
+    {
+      "type": "tf",
+      "q": "H là trung điểm của đoạn thẳng MN.",
+      "a": true,
+      "img": "img/t3k-cbc84ed5e5.svg",
+      "explain": "H ở giữa hai điểm M, N và MH = HN = 3 cm."
+    },
+    {
+      "type": "tf",
+      "q": "I là trung điểm của đoạn thẳng CD.",
+      "a": false,
+      "img": "img/t3k-345b2add09.svg",
+      "explain": "I ở giữa C và D nhưng CI = 4 cm, ID = 9 cm, không bằng nhau."
+    },
+    {
+      "type": "mc",
+      "q": "K là trung điểm của đoạn thẳng EG. Biết EG = 18 cm. Độ dài đoạn thẳng EK là:",
+      "a": "9 cm",
+      "w": [
+        "18 cm",
+        "36 cm",
+        "11 cm"
+      ],
+      "img": "img/t3k-a229116c50.svg",
+      "explain": "EK = KG = 18 : 2 = 9 (cm)."
+    },
+    {
+      "type": "mc",
+      "q": "Góc đỉnh Q, cạnh QP, QR là góc gì?",
+      "a": "Góc không vuông",
+      "w": [
+        "Góc vuông"
+      ],
+      "img": "img/t3k-e11b4a4fa5.svg",
+      "explain": "Góc này bé hơn góc vuông của ê-ke nên là góc không vuông."
+    },
+    {
+      "type": "mc",
+      "q": "Góc đỉnh I, cạnh IM, IN là góc gì?",
+      "a": "Góc vuông",
+      "w": [
+        "Góc không vuông"
+      ],
+      "img": "img/t3k-71a303d5fc.svg",
+      "explain": "Đặt ê-ke vào thấy vừa khít nên là góc vuông."
+    },
+    {
+      "type": "tf",
+      "q": "KQ là đường kính của hình tròn tâm I.",
+      "a": false,
+      "img": "img/t3k-61963c42be.svg",
+      "explain": "KQ không đi qua tâm I nên không phải đường kính."
+    },
+    {
+      "type": "mc",
+      "q": "Hình vuông MNPQ có cạnh MN = 4 cm. Độ dài cạnh NP là:",
+      "a": "4 cm",
+      "w": [
+        "8 cm",
+        "16 cm",
+        "7 cm"
+      ],
+      "img": "img/t3k-e3cf9211fd.svg",
+      "explain": "Hình vuông có 4 cạnh bằng nhau nên NP = 4 cm."
+    },
+    {
+      "type": "mc",
+      "q": "Bánh xe hình tròn có bán kính 14 cm. Đường kính của bánh xe hình tròn đó là:",
+      "a": "28 cm",
+      "w": [
+        "14 cm",
+        "16 cm",
+        "42 cm"
+      ],
+      "explain": "14 × 2 = 28 (cm)."
+    },
+    {
+      "type": "mc",
+      "q": "Mặt đồng hồ hình tròn có đường kính 50 cm. Bán kính của mặt đồng hồ hình tròn đó là:",
+      "a": "25 cm",
+      "w": [
+        "50 cm",
+        "100 cm",
+        "48 cm"
+      ],
+      "explain": "50 : 2 = 25 (cm)."
+    },
+    {
+      "type": "mc",
+      "q": "Độ dài đường gấp khúc ABCD là:",
+      "a": "86 cm",
+      "w": [
+        "49 cm",
+        "76 cm",
+        "96 cm"
+      ],
+      "img": "img/t3k-6e0c4810ea.svg",
+      "explain": "34 + 15 + 37 = 86 (cm)."
+    },
+    {
+      "type": "mc",
+      "q": "Hình ABC có mấy góc vuông?",
+      "a": "1 góc vuông",
+      "w": [
+        "2 góc vuông",
+        "3 góc vuông",
+        "0 góc vuông"
+      ],
+      "img": "img/t3k-f33e49a53d.svg",
+      "explain": "Kiểm tra bằng ê-ke, hình có 1 góc vuông."
+    },
+    {
+      "type": "mc",
+      "q": "Hình bên có tất cả bao nhiêu hình tam giác?",
+      "a": "10 hình",
+      "w": [
+        "4 hình",
+        "9 hình",
+        "11 hình"
+      ],
+      "img": "img/t3k-4096c44933.svg",
+      "explain": "Có 4 hình nhỏ, thêm 6 hình ghép lại, tất cả 10 hình."
+    },
+    {
+      "type": "tf",
+      "q": "M là trung điểm của đoạn thẳng AB.",
+      "a": false,
+      "img": "img/t3k-e1e45a8d4e.svg",
+      "explain": "M ở giữa A và B nhưng AM = 4 cm, MB = 9 cm, không bằng nhau."
+    },
+    {
+      "type": "mc",
+      "q": "H là trung điểm của đoạn thẳng MN. Biết MN = 36 cm. Độ dài đoạn thẳng MH là:",
+      "a": "18 cm",
+      "w": [
+        "36 cm",
+        "72 cm",
+        "20 cm"
+      ],
+      "img": "img/t3k-733d5cb06c.svg",
+      "explain": "MH = HN = 36 : 2 = 18 (cm)."
+    },
+    {
+      "type": "mc",
+      "q": "Hình ABCD có mấy góc vuông?",
+      "a": "4 góc vuông",
+      "w": [
+        "5 góc vuông",
+        "6 góc vuông",
+        "3 góc vuông"
+      ],
+      "img": "img/t3k-efe25eaecb.svg",
+      "explain": "Kiểm tra bằng ê-ke, hình có 4 góc vuông."
+    },
+    {
+      "type": "mc",
+      "q": "Bánh xe hình tròn có đường kính 30 cm. Bán kính của bánh xe hình tròn đó là:",
+      "a": "15 cm",
+      "w": [
+        "30 cm",
+        "60 cm",
+        "28 cm"
+      ],
+      "explain": "30 : 2 = 15 (cm)."
+    }
+  ]
+}

@@ -1,0 +1,601 @@
+{
+  "id": "t3k-hk1-p1-so",
+  "title": "HK1 · Phần 1 · Số đến 1000",
+  "subject": "Math",
+  "grade": "3",
+  "book": "Kết nối tri thức",
+  "lang": "vi",
+  "status": "approved",
+  "source": "SGK Toán 3 Kết nối tri thức, tập 1 (Bài 1–44). Câu hỏi tự soạn, đáp án do máy tính ra; dạng câu theo đề cuối học kì 1 tham khảo trên mạng.",
+  "updated": "2026-12-29T12:00:00Z",
+  "questions": [
+    {
+      "type": "mc",
+      "q": "Số liền sau của số 700 là:",
+      "a": "701",
+      "w": [
+        "699",
+        "710",
+        "702"
+      ],
+      "explain": "700 + 1 = 701."
+    },
+    {
+      "type": "mc",
+      "q": "Đặt tính rồi tính: 670 − 308 = ?",
+      "a": "362",
+      "w": [
+        "372",
+        "462",
+        "352"
+      ],
+      "explain": "670 − 308 = 362. Thử lại: 362 + 308 = 670."
+    },
+    {
+      "type": "mc",
+      "q": "Đặt tính rồi tính: 597 + 162 = ?",
+      "a": "759",
+      "w": [
+        "749",
+        "659",
+        "769"
+      ],
+      "explain": "597 + 162 = 759. Thử lại: 759 − 162 = 597."
+    },
+    {
+      "type": "mc",
+      "q": "Số gồm 1 trăm, 9 chục và 6 đơn vị là:",
+      "a": "196",
+      "w": [
+        "169",
+        "916",
+        "691"
+      ],
+      "explain": "1 trăm 9 chục 6 đơn vị: 100 + 90 + 6 = 196."
+    },
+    {
+      "type": "mc",
+      "q": "Chữ số 7 trong số 247 có giá trị là:",
+      "a": "7",
+      "w": [
+        "70",
+        "700",
+        "47"
+      ],
+      "explain": "Chữ số 7 ở hàng đơn vị nên có giá trị 7."
+    },
+    {
+      "type": "mc",
+      "q": "Đặt tính rồi tính: 169 + 378 = ?",
+      "a": "547",
+      "w": [
+        "537",
+        "447",
+        "557"
+      ],
+      "explain": "169 + 378 = 547. Thử lại: 547 − 378 = 169."
+    },
+    {
+      "type": "mc",
+      "q": "Khối 3 quyên góp được 473 quyển sách. Khối 4 quyên góp được nhiều hơn 52 quyển sách. Hỏi khối 4 quyên góp được bao nhiêu quyển sách?",
+      "a": "525 quyển sách",
+      "w": [
+        "421 quyển sách",
+        "535 quyển sách",
+        "515 quyển sách"
+      ],
+      "explain": "473 + 52 = 525 (quyển sách)."
+    },
+    {
+      "type": "mc",
+      "q": "Số lớn nhất trong các số 751, 157, 571, 715 là:",
+      "a": "751",
+      "w": [
+        "157",
+        "571",
+        "715"
+      ],
+      "explain": "So hàng trăm trước, rồi tới hàng chục và hàng đơn vị: số lớn nhất là 751."
+    },
+    {
+      "type": "mc",
+      "q": "Số liền sau của số 870 là:",
+      "a": "871",
+      "w": [
+        "869",
+        "880",
+        "872"
+      ],
+      "explain": "870 + 1 = 871."
+    },
+    {
+      "type": "mc",
+      "q": "Số “sáu trăm hai mươi bảy” viết là:",
+      "a": "627",
+      "w": [
+        "672",
+        "267",
+        "726"
+      ],
+      "explain": "6 trăm, 2 chục, 7 đơn vị viết là 627."
+    },
+    {
+      "type": "mc",
+      "q": "Số gồm 1 trăm, 5 chục và 3 đơn vị là:",
+      "a": "153",
+      "w": [
+        "135",
+        "513",
+        "351"
+      ],
+      "explain": "1 trăm 5 chục 3 đơn vị: 100 + 50 + 3 = 153."
+    },
+    {
+      "type": "mc",
+      "q": "Đặt tính rồi tính: 364 + 288 = ?",
+      "a": "652",
+      "w": [
+        "642",
+        "552",
+        "662"
+      ],
+      "explain": "364 + 288 = 652. Thử lại: 652 − 288 = 364."
+    },
+    {
+      "type": "mc",
+      "q": "Đặt tính rồi tính: 634 − 74 = ?",
+      "a": "560",
+      "w": [
+        "570",
+        "660",
+        "550"
+      ],
+      "explain": "634 − 74 = 560. Thử lại: 560 + 74 = 634."
+    },
+    {
+      "type": "mc",
+      "q": "Số liền trước của số 909 là:",
+      "a": "908",
+      "w": [
+        "910",
+        "899",
+        "907"
+      ],
+      "explain": "909 − 1 = 908."
+    },
+    {
+      "type": "mc",
+      "q": "Điền dấu >, <, = vào chỗ chấm: 570 − 330 … 230",
+      "a": ">",
+      "w": [
+        "<",
+        "="
+      ],
+      "explain": "570 − 330 = 240. Vì 240 > 230 nên điền dấu >."
+    },
+    {
+      "type": "mc",
+      "q": "Điền dấu >, <, = vào chỗ chấm: 320 − 70 … 250",
+      "a": "=",
+      "w": [
+        ">",
+        "<"
+      ],
+      "explain": "320 − 70 = 250. Vì 250 = 250 nên điền dấu =."
+    },
+    {
+      "type": "mc",
+      "q": "Đặt tính rồi tính: 176 + 280 = ?",
+      "a": "456",
+      "w": [
+        "446",
+        "356",
+        "466"
+      ],
+      "explain": "176 + 280 = 456. Thử lại: 456 − 280 = 176."
+    },
+    {
+      "type": "mc",
+      "q": "Số liền trước của số 452 là:",
+      "a": "451",
+      "w": [
+        "453",
+        "442",
+        "450"
+      ],
+      "explain": "452 − 1 = 451."
+    },
+    {
+      "type": "mc",
+      "q": "Đặt tính rồi tính: 953 − 97 = ?",
+      "a": "856",
+      "w": [
+        "866",
+        "956",
+        "846"
+      ],
+      "explain": "953 − 97 = 856. Thử lại: 856 + 97 = 953."
+    },
+    {
+      "type": "mc",
+      "q": "Chữ số 1 trong số 618 có giá trị là:",
+      "a": "10",
+      "w": [
+        "1",
+        "100",
+        "18"
+      ],
+      "explain": "Chữ số 1 ở hàng chục nên có giá trị 10."
+    },
+    {
+      "type": "mc",
+      "q": "Số liền sau của số 540 là:",
+      "a": "541",
+      "w": [
+        "539",
+        "550",
+        "542"
+      ],
+      "explain": "540 + 1 = 541."
+    },
+    {
+      "type": "mc",
+      "q": "Số “năm trăm bốn mươi lăm” viết là:",
+      "a": "545",
+      "w": [
+        "554",
+        "455",
+        "555"
+      ],
+      "explain": "5 trăm, 4 chục, 5 đơn vị viết là 545."
+    },
+    {
+      "type": "mc",
+      "q": "Khối 3 quyên góp được 314 quyển sách. Khối 4 quyên góp được ít hơn 70 quyển sách. Hỏi khối 4 quyên góp được bao nhiêu quyển sách?",
+      "a": "244 quyển sách",
+      "w": [
+        "384 quyển sách",
+        "254 quyển sách",
+        "234 quyển sách"
+      ],
+      "explain": "314 − 70 = 244 (quyển sách)."
+    },
+    {
+      "type": "mc",
+      "q": "Điền dấu >, <, = vào chỗ chấm: 680 − 200 … 480",
+      "a": "=",
+      "w": [
+        ">",
+        "<"
+      ],
+      "explain": "680 − 200 = 480. Vì 480 = 480 nên điền dấu =."
+    },
+    {
+      "type": "mc",
+      "q": "Số lớn nhất trong các số 927, 729, 792, 279 là:",
+      "a": "927",
+      "w": [
+        "729",
+        "792",
+        "279"
+      ],
+      "explain": "So hàng trăm trước, rồi tới hàng chục và hàng đơn vị: số lớn nhất là 927."
+    },
+    {
+      "type": "mc",
+      "q": "Điền dấu >, <, = vào chỗ chấm: 600 − 70 … 531",
+      "a": "<",
+      "w": [
+        ">",
+        "="
+      ],
+      "explain": "600 − 70 = 530. Vì 530 < 531 nên điền dấu <."
+    },
+    {
+      "type": "mc",
+      "q": "Đặt tính rồi tính: 303 + 37 = ?",
+      "a": "340",
+      "w": [
+        "330",
+        "240",
+        "350"
+      ],
+      "explain": "303 + 37 = 340. Thử lại: 340 − 37 = 303."
+    },
+    {
+      "type": "mc",
+      "q": "Đặt tính rồi tính: 571 − 454 = ?",
+      "a": "117",
+      "w": [
+        "127",
+        "217",
+        "107"
+      ],
+      "explain": "571 − 454 = 117. Thử lại: 117 + 454 = 571."
+    },
+    {
+      "type": "mc",
+      "q": "Số “một trăm bảy mươi chín” viết là:",
+      "a": "179",
+      "w": [
+        "197",
+        "719",
+        "971"
+      ],
+      "explain": "1 trăm, 7 chục, 9 đơn vị viết là 179."
+    },
+    {
+      "type": "mc",
+      "q": "Khối 3 quyên góp được 404 quyển sách. Khối 4 quyên góp được nhiều hơn 47 quyển sách. Hỏi khối 4 quyên góp được bao nhiêu quyển sách?",
+      "a": "451 quyển sách",
+      "w": [
+        "357 quyển sách",
+        "461 quyển sách",
+        "441 quyển sách"
+      ],
+      "explain": "404 + 47 = 451 (quyển sách)."
+    },
+    {
+      "type": "mc",
+      "q": "Số gồm 7 trăm, 8 chục và 4 đơn vị là:",
+      "a": "784",
+      "w": [
+        "748",
+        "874",
+        "487"
+      ],
+      "explain": "7 trăm 8 chục 4 đơn vị: 700 + 80 + 4 = 784."
+    },
+    {
+      "type": "mc",
+      "q": "Điền dấu >, <, = vào chỗ chấm: 300 − 110 … 190",
+      "a": "=",
+      "w": [
+        ">",
+        "<"
+      ],
+      "explain": "300 − 110 = 190. Vì 190 = 190 nên điền dấu =."
+    },
+    {
+      "type": "mc",
+      "q": "Đặt tính rồi tính: 553 − 204 = ?",
+      "a": "349",
+      "w": [
+        "359",
+        "449",
+        "339"
+      ],
+      "explain": "553 − 204 = 349. Thử lại: 349 + 204 = 553."
+    },
+    {
+      "type": "mc",
+      "q": "Số “sáu trăm tám mươi” viết là:",
+      "a": "680",
+      "w": [
+        "608",
+        "860",
+        "682"
+      ],
+      "explain": "6 trăm, 8 chục, 0 đơn vị viết là 680."
+    },
+    {
+      "type": "mc",
+      "q": "Số bé nhất trong các số 438, 384, 843, 348 là:",
+      "a": "348",
+      "w": [
+        "438",
+        "384",
+        "843"
+      ],
+      "explain": "So hàng trăm trước, rồi tới hàng chục và hàng đơn vị: số bé nhất là 348."
+    },
+    {
+      "type": "mc",
+      "q": "Đặt tính rồi tính: 239 + 448 = ?",
+      "a": "687",
+      "w": [
+        "677",
+        "587",
+        "697"
+      ],
+      "explain": "239 + 448 = 687. Thử lại: 687 − 448 = 239."
+    },
+    {
+      "type": "mc",
+      "q": "Chữ số 7 trong số 731 có giá trị là:",
+      "a": "700",
+      "w": [
+        "7",
+        "70",
+        "31"
+      ],
+      "explain": "Chữ số 7 ở hàng trăm nên có giá trị 700."
+    },
+    {
+      "type": "mc",
+      "q": "Số lớn nhất trong các số 153, 315, 135, 531 là:",
+      "a": "531",
+      "w": [
+        "153",
+        "315",
+        "135"
+      ],
+      "explain": "So hàng trăm trước, rồi tới hàng chục và hàng đơn vị: số lớn nhất là 531."
+    },
+    {
+      "type": "mc",
+      "q": "Khối 3 quyên góp được 440 quyển sách. Khối 4 quyên góp được nhiều hơn 91 quyển sách. Hỏi khối 4 quyên góp được bao nhiêu quyển sách?",
+      "a": "531 quyển sách",
+      "w": [
+        "349 quyển sách",
+        "541 quyển sách",
+        "521 quyển sách"
+      ],
+      "explain": "440 + 91 = 531 (quyển sách)."
+    },
+    {
+      "type": "mc",
+      "q": "Số lớn nhất trong các số 758, 578, 587, 875 là:",
+      "a": "875",
+      "w": [
+        "758",
+        "578",
+        "587"
+      ],
+      "explain": "So hàng trăm trước, rồi tới hàng chục và hàng đơn vị: số lớn nhất là 875."
+    },
+    {
+      "type": "mc",
+      "q": "Số gồm 7 trăm, 8 chục và 3 đơn vị là:",
+      "a": "783",
+      "w": [
+        "738",
+        "873",
+        "387"
+      ],
+      "explain": "7 trăm 8 chục 3 đơn vị: 700 + 80 + 3 = 783."
+    },
+    {
+      "type": "mc",
+      "q": "Số gồm 2 trăm, 6 chục và 8 đơn vị là:",
+      "a": "268",
+      "w": [
+        "286",
+        "628",
+        "862"
+      ],
+      "explain": "2 trăm 6 chục 8 đơn vị: 200 + 60 + 8 = 268."
+    },
+    {
+      "type": "mc",
+      "q": "Chữ số 2 trong số 642 có giá trị là:",
+      "a": "2",
+      "w": [
+        "20",
+        "200",
+        "42"
+      ],
+      "explain": "Chữ số 2 ở hàng đơn vị nên có giá trị 2."
+    },
+    {
+      "type": "mc",
+      "q": "Số “chín trăm ba mươi lăm” viết là:",
+      "a": "935",
+      "w": [
+        "953",
+        "395",
+        "539"
+      ],
+      "explain": "9 trăm, 3 chục, 5 đơn vị viết là 935."
+    },
+    {
+      "type": "mc",
+      "q": "Chữ số 3 trong số 347 có giá trị là:",
+      "a": "300",
+      "w": [
+        "3",
+        "30",
+        "47"
+      ],
+      "explain": "Chữ số 3 ở hàng trăm nên có giá trị 300."
+    },
+    {
+      "type": "mc",
+      "q": "Đặt tính rồi tính: 427 − 88 = ?",
+      "a": "339",
+      "w": [
+        "349",
+        "439",
+        "329"
+      ],
+      "explain": "427 − 88 = 339. Thử lại: 339 + 88 = 427."
+    },
+    {
+      "type": "mc",
+      "q": "Số liền trước của số 480 là:",
+      "a": "479",
+      "w": [
+        "481",
+        "470",
+        "478"
+      ],
+      "explain": "480 − 1 = 479."
+    },
+    {
+      "type": "mc",
+      "q": "Buổi sáng cửa hàng bán được 429 kg gạo. Buổi chiều bán được ít hơn 73 kg gạo. Hỏi buổi chiều bán được bao nhiêu kg gạo?",
+      "a": "356 kg gạo",
+      "w": [
+        "502 kg gạo",
+        "366 kg gạo",
+        "346 kg gạo"
+      ],
+      "explain": "429 − 73 = 356 (kg gạo)."
+    },
+    {
+      "type": "mc",
+      "q": "Số “bảy trăm bảy mươi lăm” viết là:",
+      "a": "775",
+      "w": [
+        "757",
+        "577",
+        "785"
+      ],
+      "explain": "7 trăm, 7 chục, 5 đơn vị viết là 775."
+    },
+    {
+      "type": "mc",
+      "q": "Điền dấu >, <, = vào chỗ chấm: 380 + 70 … 440",
+      "a": ">",
+      "w": [
+        "<",
+        "="
+      ],
+      "explain": "380 + 70 = 450. Vì 450 > 440 nên điền dấu >."
+    },
+    {
+      "type": "mc",
+      "q": "Buổi sáng cửa hàng bán được 402 kg gạo. Buổi chiều bán được nhiều hơn 52 kg gạo. Hỏi buổi chiều bán được bao nhiêu kg gạo?",
+      "a": "454 kg gạo",
+      "w": [
+        "350 kg gạo",
+        "464 kg gạo",
+        "444 kg gạo"
+      ],
+      "explain": "402 + 52 = 454 (kg gạo)."
+    },
+    {
+      "type": "mc",
+      "q": "Chữ số 4 trong số 452 có giá trị là:",
+      "a": "400",
+      "w": [
+        "4",
+        "40",
+        "52"
+      ],
+      "explain": "Chữ số 4 ở hàng trăm nên có giá trị 400."
+    },
+    {
+      "type": "mc",
+      "q": "Số gồm 8 trăm, 7 chục và 1 đơn vị là:",
+      "a": "871",
+      "w": [
+        "817",
+        "781",
+        "178"
+      ],
+      "explain": "8 trăm 7 chục 1 đơn vị: 800 + 70 + 1 = 871."
+    },
+    {
+      "type": "mc",
+      "q": "Số bé nhất trong các số 237, 723, 372, 732 là:",
+      "a": "237",
+      "w": [
+        "723",
+        "372",
+        "732"
+      ],
+      "explain": "So hàng trăm trước, rồi tới hàng chục và hàng đơn vị: số bé nhất là 237."
+    }
+  ]
+}

@@ -1,0 +1,541 @@
+{
+  "id": "t3k-hk1-p5-gap",
+  "title": "HK1 · Phần 5 · Gấp và giảm",
+  "subject": "Math",
+  "grade": "3",
+  "book": "Kết nối tri thức",
+  "lang": "vi",
+  "status": "approved",
+  "source": "SGK Toán 3 Kết nối tri thức, tập 1 (Bài 1–44). Câu hỏi tự soạn, đáp án do máy tính ra; dạng câu theo đề cuối học kì 1 tham khảo trên mạng.",
+  "updated": "2026-12-29T12:00:00Z",
+  "questions": [
+    {
+      "type": "mc",
+      "q": "Minh sưu tầm được 15 con tem. Số con tem của Lan gấp 6 lần của Minh. Hỏi Lan sưu tầm được bao nhiêu con tem?",
+      "a": "90 con tem",
+      "w": [
+        "21 con tem",
+        "105 con tem",
+        "80 con tem"
+      ],
+      "explain": "15 × 6 = 90 (con tem)."
+    },
+    {
+      "type": "mc",
+      "q": "25 giảm đi 5 lần thì được số nào?",
+      "a": "5",
+      "w": [
+        "20",
+        "6",
+        "4"
+      ],
+      "explain": "Giảm 5 lần thì chia: 25 : 5 = 5."
+    },
+    {
+      "type": "mc",
+      "q": "Giảm 63 đi 7 lần được:",
+      "a": "9",
+      "w": [
+        "56",
+        "10",
+        "16"
+      ],
+      "explain": "63 : 7 = 9."
+    },
+    {
+      "type": "mc",
+      "q": "Giảm 48 m đi 6 lần được:",
+      "a": "8 m",
+      "w": [
+        "42 m",
+        "9 m",
+        "14 m"
+      ],
+      "explain": "48 : 6 = 8 (m)."
+    },
+    {
+      "type": "mc",
+      "q": "Lan sưu tầm được 24 con tem. Số con tem của Mai gấp 5 lần của Lan. Hỏi Mai sưu tầm được bao nhiêu con tem?",
+      "a": "120 con tem",
+      "w": [
+        "29 con tem",
+        "144 con tem",
+        "110 con tem"
+      ],
+      "explain": "24 × 5 = 120 (con tem)."
+    },
+    {
+      "type": "mc",
+      "q": "Mai sưu tầm được 6 con tem. Số con tem của Việt gấp 5 lần của Mai. Hỏi Việt sưu tầm được bao nhiêu con tem?",
+      "a": "30 con tem",
+      "w": [
+        "11 con tem",
+        "36 con tem",
+        "20 con tem"
+      ],
+      "explain": "6 × 5 = 30 (con tem)."
+    },
+    {
+      "type": "mc",
+      "q": "Sợi dây đỏ dài 36 m, sợi dây xanh dài 9 m. Sợi dây đỏ dài gấp mấy lần sợi dây xanh?",
+      "a": "4 lần",
+      "w": [
+        "27 lần",
+        "5 lần",
+        "45 lần"
+      ],
+      "explain": "36 : 9 = 4 (lần)."
+    },
+    {
+      "type": "mc",
+      "q": "Gấp 4 ℓ lên 8 lần được:",
+      "a": "32 ℓ",
+      "w": [
+        "12 ℓ",
+        "28 ℓ",
+        "42 ℓ"
+      ],
+      "explain": "4 × 8 = 32 (ℓ)."
+    },
+    {
+      "type": "mc",
+      "q": "Gấp 26 m lên 9 lần được:",
+      "a": "234 m",
+      "w": [
+        "35 m",
+        "208 m",
+        "244 m"
+      ],
+      "explain": "26 × 9 = 234 (m)."
+    },
+    {
+      "type": "mc",
+      "q": "Mi có 10 nhãn vở. Số nhãn vở của Khoa gấp 3 lần của Mi. Hỏi Khoa có bao nhiêu nhãn vở?",
+      "a": "30 nhãn vở",
+      "w": [
+        "13 nhãn vở",
+        "40 nhãn vở",
+        "20 nhãn vở"
+      ],
+      "explain": "10 × 3 = 30 (nhãn vở)."
+    },
+    {
+      "type": "mc",
+      "q": "Làm bằng tay hết 21 phút, làm bằng máy thì thời gian giảm đi 3 lần. Hỏi làm bằng máy hết bao nhiêu phút?",
+      "a": "7 phút",
+      "w": [
+        "18 phút",
+        "14 phút",
+        "9 phút"
+      ],
+      "explain": "21 : 3 = 7 (phút)."
+    },
+    {
+      "type": "mc",
+      "q": "Gấp 6 lên 5 lần được:",
+      "a": "30",
+      "w": [
+        "11",
+        "24",
+        "40"
+      ],
+      "explain": "6 × 5 = 30."
+    },
+    {
+      "type": "mc",
+      "q": "Giảm 54 m đi 6 lần được:",
+      "a": "9 m",
+      "w": [
+        "48 m",
+        "10 m",
+        "15 m"
+      ],
+      "explain": "54 : 6 = 9 (m)."
+    },
+    {
+      "type": "mc",
+      "q": "Số bé hơn 36 là 4 đơn vị là số nào?",
+      "a": "32",
+      "w": [
+        "9",
+        "31",
+        "22"
+      ],
+      "explain": "Bé hơn 4 đơn vị thì trừ: 36 − 4 = 32."
+    },
+    {
+      "type": "mc",
+      "q": "Số 15 gấp mấy lần số 3?",
+      "a": "5 lần",
+      "w": [
+        "12 lần",
+        "6 lần",
+        "18 lần"
+      ],
+      "explain": "15 : 3 = 5 (lần)."
+    },
+    {
+      "type": "mc",
+      "q": "Buổi sáng bà bán được 24 quả trứng. Số trứng bán buổi chiều giảm đi 4 lần so với buổi sáng. Hỏi buổi chiều bà bán được bao nhiêu quả trứng?",
+      "a": "6 quả trứng",
+      "w": [
+        "20 quả trứng",
+        "18 quả trứng",
+        "8 quả trứng"
+      ],
+      "explain": "24 : 4 = 6 (quả trứng)."
+    },
+    {
+      "type": "mc",
+      "q": "Làm bằng tay hết 84 phút, làm bằng máy thì thời gian giảm đi 6 lần. Hỏi làm bằng máy hết bao nhiêu phút?",
+      "a": "14 phút",
+      "w": [
+        "78 phút",
+        "70 phút",
+        "16 phút"
+      ],
+      "explain": "84 : 6 = 14 (phút)."
+    },
+    {
+      "type": "mc",
+      "q": "Buổi sáng bà bán được 84 quả trứng. Số trứng bán buổi chiều giảm đi 6 lần so với buổi sáng. Hỏi buổi chiều bà bán được bao nhiêu quả trứng?",
+      "a": "14 quả trứng",
+      "w": [
+        "78 quả trứng",
+        "70 quả trứng",
+        "16 quả trứng"
+      ],
+      "explain": "84 : 6 = 14 (quả trứng)."
+    },
+    {
+      "type": "mc",
+      "q": "Khoa gấp được 7 ngôi sao giấy. Số ngôi sao giấy của Vy gấp 5 lần của Khoa. Hỏi Vy gấp được bao nhiêu ngôi sao giấy?",
+      "a": "35 ngôi sao giấy",
+      "w": [
+        "12 ngôi sao giấy",
+        "42 ngôi sao giấy",
+        "25 ngôi sao giấy"
+      ],
+      "explain": "7 × 5 = 35 (ngôi sao giấy)."
+    },
+    {
+      "type": "mc",
+      "q": "Hoa sưu tầm được 19 con tem. Số con tem của Mai gấp 4 lần của Hoa. Hỏi Mai sưu tầm được bao nhiêu con tem?",
+      "a": "76 con tem",
+      "w": [
+        "23 con tem",
+        "95 con tem",
+        "66 con tem"
+      ],
+      "explain": "19 × 4 = 76 (con tem)."
+    },
+    {
+      "type": "mc",
+      "q": "Số 28 gấp mấy lần số 4?",
+      "a": "7 lần",
+      "w": [
+        "24 lần",
+        "8 lần",
+        "32 lần"
+      ],
+      "explain": "28 : 4 = 7 (lần)."
+    },
+    {
+      "type": "mc",
+      "q": "36 giảm đi 6 lần thì được số nào?",
+      "a": "6",
+      "w": [
+        "30",
+        "4",
+        "8"
+      ],
+      "explain": "Giảm 6 lần thì chia: 36 : 6 = 6."
+    },
+    {
+      "type": "mc",
+      "q": "Vy có 24 nhãn vở. Số nhãn vở của Hoa gấp 6 lần của Vy. Hỏi Hoa có bao nhiêu nhãn vở?",
+      "a": "144 nhãn vở",
+      "w": [
+        "30 nhãn vở",
+        "168 nhãn vở",
+        "134 nhãn vở"
+      ],
+      "explain": "24 × 6 = 144 (nhãn vở)."
+    },
+    {
+      "type": "mc",
+      "q": "Buổi sáng bà bán được 36 quả trứng. Số trứng bán buổi chiều giảm đi 3 lần so với buổi sáng. Hỏi buổi chiều bà bán được bao nhiêu quả trứng?",
+      "a": "12 quả trứng",
+      "w": [
+        "33 quả trứng",
+        "24 quả trứng",
+        "14 quả trứng"
+      ],
+      "explain": "36 : 3 = 12 (quả trứng)."
+    },
+    {
+      "type": "mc",
+      "q": "Gấp 4 lên 9 lần được:",
+      "a": "36",
+      "w": [
+        "13",
+        "32",
+        "46"
+      ],
+      "explain": "4 × 9 = 36."
+    },
+    {
+      "type": "mc",
+      "q": "Gấp 29 kg lên 9 lần được:",
+      "a": "261 kg",
+      "w": [
+        "38 kg",
+        "232 kg",
+        "271 kg"
+      ],
+      "explain": "29 × 9 = 261 (kg)."
+    },
+    {
+      "type": "mc",
+      "q": "Sợi dây đỏ dài 40 m, sợi dây xanh dài 5 m. Sợi dây đỏ dài gấp mấy lần sợi dây xanh?",
+      "a": "8 lần",
+      "w": [
+        "35 lần",
+        "9 lần",
+        "45 lần"
+      ],
+      "explain": "40 : 5 = 8 (lần)."
+    },
+    {
+      "type": "mc",
+      "q": "Số bé hơn 24 là 4 đơn vị là số nào?",
+      "a": "20",
+      "w": [
+        "6",
+        "19",
+        "23"
+      ],
+      "explain": "Bé hơn 4 đơn vị thì trừ: 24 − 4 = 20."
+    },
+    {
+      "type": "mc",
+      "q": "Giảm 32 m đi 4 lần được:",
+      "a": "8 m",
+      "w": [
+        "28 m",
+        "9 m",
+        "12 m"
+      ],
+      "explain": "32 : 4 = 8 (m)."
+    },
+    {
+      "type": "mc",
+      "q": "Giảm 25 kg đi 5 lần được:",
+      "a": "5 kg",
+      "w": [
+        "20 kg",
+        "6 kg",
+        "10 kg"
+      ],
+      "explain": "25 : 5 = 5 (kg)."
+    },
+    {
+      "type": "mc",
+      "q": "Số gấp 3 lần số 21 là số nào?",
+      "a": "63",
+      "w": [
+        "24",
+        "73",
+        "62"
+      ],
+      "explain": "Gấp 3 lần thì nhân: 21 × 3 = 63."
+    },
+    {
+      "type": "mc",
+      "q": "Một cửa hàng có 28 quả dưa hấu. Sau khi bán, số dưa hấu giảm đi 4 lần. Hỏi cửa hàng còn lại bao nhiêu quả dưa hấu?",
+      "a": "7 quả",
+      "w": [
+        "24 quả",
+        "21 quả",
+        "9 quả"
+      ],
+      "explain": "28 : 4 = 7 (quả)."
+    },
+    {
+      "type": "mc",
+      "q": "Vy hái được 15 quả bưởi. Số quả bưởi của Nam gấp 6 lần của Vy. Hỏi Nam hái được bao nhiêu quả bưởi?",
+      "a": "90 quả bưởi",
+      "w": [
+        "21 quả bưởi",
+        "105 quả bưởi",
+        "80 quả bưởi"
+      ],
+      "explain": "15 × 6 = 90 (quả bưởi)."
+    },
+    {
+      "type": "mc",
+      "q": "Số bé hơn 48 là 6 đơn vị là số nào?",
+      "a": "42",
+      "w": [
+        "8",
+        "44",
+        "52"
+      ],
+      "explain": "Bé hơn 6 đơn vị thì trừ: 48 − 6 = 42."
+    },
+    {
+      "type": "mc",
+      "q": "Một cửa hàng có 36 quả dưa hấu. Sau khi bán, số dưa hấu giảm đi 3 lần. Hỏi cửa hàng còn lại bao nhiêu quả dưa hấu?",
+      "a": "12 quả",
+      "w": [
+        "33 quả",
+        "24 quả",
+        "14 quả"
+      ],
+      "explain": "36 : 3 = 12 (quả)."
+    },
+    {
+      "type": "mc",
+      "q": "Gấp 28 kg lên 8 lần được:",
+      "a": "224 kg",
+      "w": [
+        "36 kg",
+        "196 kg",
+        "234 kg"
+      ],
+      "explain": "28 × 8 = 224 (kg)."
+    },
+    {
+      "type": "mc",
+      "q": "Gấp 4 kg lên 9 lần được:",
+      "a": "36 kg",
+      "w": [
+        "13 kg",
+        "32 kg",
+        "46 kg"
+      ],
+      "explain": "4 × 9 = 36 (kg)."
+    },
+    {
+      "type": "mc",
+      "q": "Sợi dây đỏ dài 10 m, sợi dây xanh dài 5 m. Sợi dây đỏ dài gấp mấy lần sợi dây xanh?",
+      "a": "2 lần",
+      "w": [
+        "5 lần",
+        "3 lần",
+        "15 lần"
+      ],
+      "explain": "10 : 5 = 2 (lần)."
+    },
+    {
+      "type": "mc",
+      "q": "Gấp 5 kg lên 9 lần được:",
+      "a": "45 kg",
+      "w": [
+        "14 kg",
+        "40 kg",
+        "55 kg"
+      ],
+      "explain": "5 × 9 = 45 (kg)."
+    },
+    {
+      "type": "mc",
+      "q": "Làm bằng tay hết 51 phút, làm bằng máy thì thời gian giảm đi 3 lần. Hỏi làm bằng máy hết bao nhiêu phút?",
+      "a": "17 phút",
+      "w": [
+        "48 phút",
+        "34 phút",
+        "19 phút"
+      ],
+      "explain": "51 : 3 = 17 (phút)."
+    },
+    {
+      "type": "mc",
+      "q": "Giảm 48 ℓ đi 6 lần được:",
+      "a": "8 ℓ",
+      "w": [
+        "42 ℓ",
+        "9 ℓ",
+        "14 ℓ"
+      ],
+      "explain": "48 : 6 = 8 (ℓ)."
+    },
+    {
+      "type": "mc",
+      "q": "20 giảm đi 4 lần thì được số nào?",
+      "a": "5",
+      "w": [
+        "16",
+        "3",
+        "4"
+      ],
+      "explain": "Giảm 4 lần thì chia: 20 : 4 = 5."
+    },
+    {
+      "type": "mc",
+      "q": "Giảm 28 kg đi 4 lần được:",
+      "a": "7 kg",
+      "w": [
+        "24 kg",
+        "8 kg",
+        "11 kg"
+      ],
+      "explain": "28 : 4 = 7 (kg)."
+    },
+    {
+      "type": "mc",
+      "q": "Sợi dây đỏ dài 21 m, sợi dây xanh dài 3 m. Sợi dây đỏ dài gấp mấy lần sợi dây xanh?",
+      "a": "7 lần",
+      "w": [
+        "18 lần",
+        "8 lần",
+        "24 lần"
+      ],
+      "explain": "21 : 3 = 7 (lần)."
+    },
+    {
+      "type": "mc",
+      "q": "Giảm 70 đi 5 lần được:",
+      "a": "14",
+      "w": [
+        "65",
+        "15",
+        "19"
+      ],
+      "explain": "70 : 5 = 14."
+    },
+    {
+      "type": "mc",
+      "q": "Số lớn hơn 21 là 3 đơn vị là số nào?",
+      "a": "24",
+      "w": [
+        "63",
+        "27",
+        "22"
+      ],
+      "explain": "Hơn 3 đơn vị thì cộng: 21 + 3 = 24."
+    },
+    {
+      "type": "mc",
+      "q": "Sợi dây đỏ dài 81 m, sợi dây xanh dài 9 m. Sợi dây đỏ dài gấp mấy lần sợi dây xanh?",
+      "a": "9 lần",
+      "w": [
+        "72 lần",
+        "10 lần",
+        "90 lần"
+      ],
+      "explain": "81 : 9 = 9 (lần)."
+    },
+    {
+      "type": "mc",
+      "q": "Sợi dây đỏ dài 72 m, sợi dây xanh dài 8 m. Sợi dây đỏ dài gấp mấy lần sợi dây xanh?",
+      "a": "9 lần",
+      "w": [
+        "64 lần",
+        "10 lần",
+        "80 lần"
+      ],
+      "explain": "72 : 8 = 9 (lần)."
+    }
+  ]
+}

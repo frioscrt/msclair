@@ -1,0 +1,607 @@
+{
+  "id": "t3k-hk1-tong-hop-1",
+  "title": "HK1 · Tổng hợp · Đề ôn 1",
+  "subject": "Math",
+  "grade": "3",
+  "book": "Kết nối tri thức",
+  "lang": "vi",
+  "status": "approved",
+  "source": "SGK Toán 3 Kết nối tri thức, tập 1 (Bài 1–44). Câu hỏi tự soạn, đáp án do máy tính ra; dạng câu theo đề cuối học kì 1 tham khảo trên mạng.",
+  "updated": "2026-12-29T12:00:00Z",
+  "questions": [
+    {
+      "type": "mc",
+      "q": "Số “hai trăm sáu mươi sáu” viết là:",
+      "a": "266",
+      "w": [
+        "626",
+        "662",
+        "276"
+      ],
+      "explain": "2 trăm, 6 chục, 6 đơn vị viết là 266."
+    },
+    {
+      "type": "mc",
+      "q": "18 : 6 = ?",
+      "a": "3",
+      "w": [
+        "4",
+        "2",
+        "6"
+      ],
+      "explain": "Vì 6 × 3 = 18 nên 18 : 6 = 3."
+    },
+    {
+      "type": "mc",
+      "q": "1/7 của 63 kg là bao nhiêu ki-lô-gam?",
+      "a": "9 kg",
+      "w": [
+        "56 kg",
+        "10 kg",
+        "16 kg"
+      ],
+      "explain": "63 : 7 = 9 (kg)."
+    },
+    {
+      "type": "mc",
+      "q": "Giảm 126 m đi 9 lần được:",
+      "a": "14 m",
+      "w": [
+        "117 m",
+        "15 m",
+        "23 m"
+      ],
+      "explain": "126 : 9 = 14 (m)."
+    },
+    {
+      "type": "mc",
+      "q": "Mặt đồng hồ hình tròn có đường kính 40 cm. Bán kính của mặt đồng hồ hình tròn đó là:",
+      "a": "20 cm",
+      "w": [
+        "40 cm",
+        "80 cm",
+        "38 cm"
+      ],
+      "explain": "40 : 2 = 20 (cm)."
+    },
+    {
+      "type": "mc",
+      "q": "Hình MNPQ có mấy góc vuông?",
+      "a": "0 góc vuông",
+      "w": [
+        "1 góc vuông",
+        "2 góc vuông",
+        "3 góc vuông"
+      ],
+      "img": "img/t3k-ba396d2f73.svg",
+      "explain": "Kiểm tra bằng ê-ke, không góc nào vuông."
+    },
+    {
+      "type": "mc",
+      "q": "Nhiệt kế chỉ bao nhiêu độ C?",
+      "a": "30 °C",
+      "w": [
+        "32 °C",
+        "28 °C",
+        "40 °C"
+      ],
+      "img": "img/t3k-acf4f96230.svg",
+      "explain": "Mực đỏ dừng ở vạch 30 °C."
+    },
+    {
+      "type": "mc",
+      "q": "Đặt tính rồi tính: 426 + 504 = ?",
+      "a": "930",
+      "w": [
+        "920",
+        "830",
+        "940"
+      ],
+      "explain": "426 + 504 = 930. Thử lại: 930 − 504 = 426."
+    },
+    {
+      "type": "mc",
+      "q": "Đặt tính rồi tính: 321 − 188 = ?",
+      "a": "133",
+      "w": [
+        "143",
+        "233",
+        "123"
+      ],
+      "explain": "321 − 188 = 133. Thử lại: 133 + 188 = 321."
+    },
+    {
+      "type": "mc",
+      "q": "Đặt tính rồi tính: 89 × 3 = ?",
+      "a": "267",
+      "w": [
+        "257",
+        "277",
+        "167"
+      ],
+      "explain": "80 × 3 = 240; 9 × 3 = 27. Vậy 89 × 3 = 267."
+    },
+    {
+      "type": "mc",
+      "q": "Đặt tính rồi tính: 88 : 6 = ? (có dư)",
+      "a": "14 (dư 4)",
+      "w": [
+        "14 (dư 10)",
+        "14 (dư 5)",
+        "13 (dư 10)"
+      ],
+      "explain": "88 : 6 = 14 (dư 4). Thử lại: 14 × 6 + 4 = 88."
+    },
+    {
+      "type": "mc",
+      "q": "Tính giá trị của biểu thức: 38 + 6 × 4",
+      "a": "62",
+      "w": [
+        "176",
+        "48",
+        "63"
+      ],
+      "explain": "38 + 6 × 4 = 38 + 24 = 62."
+    },
+    {
+      "type": "mc",
+      "q": "Tính giá trị của biểu thức: 24 : (11 − 7)",
+      "a": "6",
+      "w": [
+        "7",
+        "8",
+        "9"
+      ],
+      "explain": "24 : (11 − 7) = 24 : 4 = 6."
+    },
+    {
+      "type": "mc",
+      "q": "Số? 168 + ? = 504",
+      "a": "336",
+      "w": [
+        "672",
+        "337",
+        "326"
+      ],
+      "explain": "Muốn tìm số hạng, lấy tổng trừ số hạng kia. 504 − 168 = 336."
+    },
+    {
+      "type": "mc",
+      "q": "Số? 7 × ? = 21",
+      "a": "3",
+      "w": [
+        "14",
+        "4",
+        "1"
+      ],
+      "explain": "Muốn tìm thừa số, lấy tích chia cho thừa số kia. 21 : 7 = 3."
+    },
+    {
+      "type": "mc",
+      "q": "Điền dấu >, <, = vào chỗ chấm: 8 × (3 + 3) … 48",
+      "a": "=",
+      "w": [
+        ">",
+        "<"
+      ],
+      "explain": "8 × (3 + 3) = 8 × 6 = 48. Vì 48 = 48 nên điền dấu =."
+    },
+    {
+      "type": "mc",
+      "q": "Điền dấu >, <, = vào chỗ chấm: 1 ℓ … 1 100 ml",
+      "a": "<",
+      "w": [
+        ">",
+        "="
+      ],
+      "explain": "1 ℓ = 1 000 ml. 1 000 < 1 100."
+    },
+    {
+      "type": "mc",
+      "q": "Cửa hàng có 74 ℓ nước mắm, đã bán 25 ℓ. Số còn lại rót đều vào 7 can. Hỏi mỗi can có bao nhiêu lít nước mắm?",
+      "a": "7 ℓ",
+      "w": [
+        "49 ℓ",
+        "42 ℓ",
+        "14 ℓ"
+      ],
+      "explain": "Số nước mắm còn lại: 74 − 25 = 49 (ℓ). Mỗi can có: 49 : 7 = 7 (ℓ)."
+    },
+    {
+      "type": "mc",
+      "q": "Chữ số 9 trong số 659 có giá trị là:",
+      "a": "9",
+      "w": [
+        "90",
+        "900",
+        "59"
+      ],
+      "explain": "Chữ số 9 ở hàng đơn vị nên có giá trị 9."
+    },
+    {
+      "type": "mc",
+      "q": "16 : 4 = ?",
+      "a": "4",
+      "w": [
+        "5",
+        "3",
+        "6"
+      ],
+      "explain": "Vì 4 × 4 = 16 nên 16 : 4 = 4."
+    },
+    {
+      "type": "mc",
+      "q": "Có 16 bông hoa, 1/2 số hoa đó là hoa hồng. Hỏi có mấy bông hoa hồng?",
+      "a": "8 bông",
+      "w": [
+        "14 bông",
+        "9 bông",
+        "32 bông"
+      ],
+      "explain": "16 : 2 = 8 (bông)."
+    },
+    {
+      "type": "mc",
+      "q": "Số 40 gấp mấy lần số 8?",
+      "a": "5 lần",
+      "w": [
+        "32 lần",
+        "6 lần",
+        "48 lần"
+      ],
+      "explain": "40 : 8 = 5 (lần)."
+    },
+    {
+      "type": "mc",
+      "q": "Hình tròn có bán kính 19 cm. Đường kính của hình tròn đó là:",
+      "a": "38 cm",
+      "w": [
+        "19 cm",
+        "21 cm",
+        "57 cm"
+      ],
+      "explain": "19 × 2 = 38 (cm)."
+    },
+    {
+      "type": "mc",
+      "q": "Khối lập phương có bao nhiêu đỉnh?",
+      "a": "8 đỉnh",
+      "w": [
+        "6 đỉnh",
+        "12 đỉnh",
+        "4 đỉnh"
+      ],
+      "img": "img/t3k-6e69955d30.svg",
+      "explain": "Khối lập phương có 8 đỉnh, 12 cạnh và 6 mặt."
+    },
+    {
+      "type": "mc",
+      "q": "Cân đang thăng bằng. Túi đồ nặng bao nhiêu gam?",
+      "a": "320 g",
+      "w": [
+        "420 g",
+        "300 g",
+        "370 g"
+      ],
+      "img": "img/t3k-b04490b3da.svg",
+      "explain": "200 + 100 + 20 = 320 (g)."
+    },
+    {
+      "type": "mc",
+      "q": "Đặt tính rồi tính: 260 + 271 = ?",
+      "a": "531",
+      "w": [
+        "521",
+        "431",
+        "541"
+      ],
+      "explain": "260 + 271 = 531. Thử lại: 531 − 271 = 260."
+    },
+    {
+      "type": "mc",
+      "q": "Đặt tính rồi tính: 708 − 178 = ?",
+      "a": "530",
+      "w": [
+        "540",
+        "630",
+        "520"
+      ],
+      "explain": "708 − 178 = 530. Thử lại: 530 + 178 = 708."
+    },
+    {
+      "type": "mc",
+      "q": "Đặt tính rồi tính: 176 × 5 = ?",
+      "a": "880",
+      "w": [
+        "870",
+        "890",
+        "780"
+      ],
+      "explain": "100 × 5 = 500; 70 × 5 = 350; 6 × 5 = 30. Vậy 176 × 5 = 880."
+    },
+    {
+      "type": "mc",
+      "q": "Đặt tính rồi tính: 816 : 3 = ?",
+      "a": "272",
+      "w": [
+        "273",
+        "282",
+        "271"
+      ],
+      "explain": "816 : 3 = 272. Thử lại: 272 × 3 = 816."
+    },
+    {
+      "type": "mc",
+      "q": "Tính giá trị của biểu thức: 32 + 9 × 6",
+      "a": "86",
+      "w": [
+        "246",
+        "47",
+        "85"
+      ],
+      "explain": "32 + 9 × 6 = 32 + 54 = 86."
+    },
+    {
+      "type": "mc",
+      "q": "Tính giá trị của biểu thức: 89 − (16 + 24)",
+      "a": "49",
+      "w": [
+        "97",
+        "59",
+        "48"
+      ],
+      "explain": "89 − (16 + 24) = 89 − 40 = 49."
+    },
+    {
+      "type": "mc",
+      "q": "Số? ? + 351 = 614",
+      "a": "263",
+      "w": [
+        "965",
+        "253",
+        "264"
+      ],
+      "explain": "Muốn tìm số hạng, lấy tổng trừ số hạng kia. 614 − 351 = 263."
+    },
+    {
+      "type": "mc",
+      "q": "Số? ? × 6 = 30",
+      "a": "5",
+      "w": [
+        "24",
+        "8",
+        "4"
+      ],
+      "explain": "Muốn tìm thừa số, lấy tích chia cho thừa số kia. 30 : 6 = 5."
+    },
+    {
+      "type": "mc",
+      "q": "Điền dấu >, <, = vào chỗ chấm: 5 × (4 + 3) … 40",
+      "a": "<",
+      "w": [
+        ">",
+        "="
+      ],
+      "explain": "5 × (4 + 3) = 5 × 7 = 35. Vì 35 < 40 nên điền dấu <."
+    },
+    {
+      "type": "mc",
+      "q": "Điền dấu >, <, = vào chỗ chấm: 5 cm … 51 mm",
+      "a": "<",
+      "w": [
+        ">",
+        "="
+      ],
+      "explain": "5 cm = 50 mm. 50 < 51."
+    },
+    {
+      "type": "mc",
+      "q": "Có 4 thùng, mỗi thùng có 12 chai nước. Đã bán 19 chai. Hỏi còn lại bao nhiêu chai nước?",
+      "a": "29 chai",
+      "w": [
+        "48 chai",
+        "67 chai",
+        "32 chai"
+      ],
+      "explain": "Số chai nước lúc đầu: 12 × 4 = 48 (chai). Số chai còn lại: 48 − 19 = 29 (chai)."
+    },
+    {
+      "type": "mc",
+      "q": "Chữ số 9 trong số 196 có giá trị là:",
+      "a": "90",
+      "w": [
+        "9",
+        "900",
+        "96"
+      ],
+      "explain": "Chữ số 9 ở hàng chục nên có giá trị 90."
+    },
+    {
+      "type": "mc",
+      "q": "32 : 8 = ?",
+      "a": "4",
+      "w": [
+        "5",
+        "3",
+        "8"
+      ],
+      "explain": "Vì 8 × 4 = 32 nên 32 : 8 = 4."
+    },
+    {
+      "type": "mc",
+      "q": "Có 36 bông hoa, 1/6 số hoa đó là hoa hồng. Hỏi có mấy bông hoa hồng?",
+      "a": "6 bông",
+      "w": [
+        "30 bông",
+        "7 bông",
+        "12 bông"
+      ],
+      "explain": "36 : 6 = 6 (bông)."
+    },
+    {
+      "type": "mc",
+      "q": "Gấp 17 ℓ lên 4 lần được:",
+      "a": "68 ℓ",
+      "w": [
+        "21 ℓ",
+        "51 ℓ",
+        "78 ℓ"
+      ],
+      "explain": "17 × 4 = 68 (ℓ)."
+    },
+    {
+      "type": "mc",
+      "q": "Miệng bát hình tròn có bán kính 22 cm. Đường kính của miệng bát hình tròn đó là:",
+      "a": "44 cm",
+      "w": [
+        "22 cm",
+        "24 cm",
+        "66 cm"
+      ],
+      "explain": "22 × 2 = 44 (cm)."
+    },
+    {
+      "type": "mc",
+      "q": "Hình bên là khối gì?",
+      "a": "Khối hộp chữ nhật",
+      "w": [
+        "Khối lập phương",
+        "Khối cầu",
+        "Khối trụ"
+      ],
+      "img": "img/t3k-c7ebc52dcd.svg",
+      "explain": "Có mặt là hình chữ nhật nên đây là khối hộp chữ nhật."
+    },
+    {
+      "type": "mc",
+      "q": "Cân đang thăng bằng. Túi đồ nặng bao nhiêu gam?",
+      "a": "800 g",
+      "w": [
+        "900 g",
+        "700 g",
+        "850 g"
+      ],
+      "img": "img/t3k-4648f229bc.svg",
+      "explain": "500 + 200 + 100 = 800 (g)."
+    },
+    {
+      "type": "mc",
+      "q": "Đặt tính rồi tính: 206 + 86 = ?",
+      "a": "292",
+      "w": [
+        "282",
+        "192",
+        "302"
+      ],
+      "explain": "206 + 86 = 292. Thử lại: 292 − 86 = 206."
+    },
+    {
+      "type": "mc",
+      "q": "Đặt tính rồi tính: 224 − 76 = ?",
+      "a": "148",
+      "w": [
+        "158",
+        "248",
+        "138"
+      ],
+      "explain": "224 − 76 = 148. Thử lại: 148 + 76 = 224."
+    },
+    {
+      "type": "mc",
+      "q": "Đặt tính rồi tính: 158 × 3 = ?",
+      "a": "474",
+      "w": [
+        "464",
+        "484",
+        "374"
+      ],
+      "explain": "100 × 3 = 300; 50 × 3 = 150; 8 × 3 = 24. Vậy 158 × 3 = 474."
+    },
+    {
+      "type": "mc",
+      "q": "Đặt tính rồi tính: 883 : 5 = ? (có dư)",
+      "a": "176 (dư 3)",
+      "w": [
+        "175 (dư 8)",
+        "176 (dư 8)",
+        "177 (dư 3)"
+      ],
+      "explain": "883 : 5 = 176 (dư 3). Thử lại: 176 × 5 + 3 = 883."
+    },
+    {
+      "type": "mc",
+      "q": "Tính giá trị của biểu thức: 55 + 6 × 5",
+      "a": "85",
+      "w": [
+        "305",
+        "66",
+        "84"
+      ],
+      "explain": "55 + 6 × 5 = 55 + 30 = 85."
+    },
+    {
+      "type": "mc",
+      "q": "Tính giá trị của biểu thức: (6 + 98) : 8",
+      "a": "13",
+      "w": [
+        "14",
+        "12",
+        "15"
+      ],
+      "explain": "(6 + 98) : 8 = 104 : 8 = 13."
+    },
+    {
+      "type": "mc",
+      "q": "Số? 65 + ? = 489",
+      "a": "424",
+      "w": [
+        "554",
+        "425",
+        "426"
+      ],
+      "explain": "Muốn tìm số hạng, lấy tổng trừ số hạng kia. 489 − 65 = 424."
+    },
+    {
+      "type": "mc",
+      "q": "Số? 8 × ? = 48",
+      "a": "6",
+      "w": [
+        "40",
+        "7",
+        "5"
+      ],
+      "explain": "Muốn tìm thừa số, lấy tích chia cho thừa số kia. 48 : 8 = 6."
+    },
+    {
+      "type": "mc",
+      "q": "Điền dấu >, <, = vào chỗ chấm: 4 × (2 + 5) … 23",
+      "a": ">",
+      "w": [
+        "<",
+        "="
+      ],
+      "explain": "4 × (2 + 5) = 4 × 7 = 28. Vì 28 > 23 nên điền dấu >."
+    },
+    {
+      "type": "mc",
+      "q": "Điền dấu >, <, = vào chỗ chấm: 1 ℓ … 900 ml",
+      "a": ">",
+      "w": [
+        "<",
+        "="
+      ],
+      "explain": "1 ℓ = 1 000 ml. 1 000 > 900."
+    },
+    {
+      "type": "mc",
+      "q": "Buổi sáng cửa hàng bán 258 kg đường. Số đường bán buổi chiều giảm đi 6 lần so với buổi sáng. Hỏi cả ngày bán được bao nhiêu ki-lô-gam đường?",
+      "a": "301 kg",
+      "w": [
+        "43 kg",
+        "510 kg",
+        "215 kg"
+      ],
+      "explain": "Buổi chiều bán được: 258 : 6 = 43 (kg). Cả ngày bán được: 258 + 43 = 301 (kg)."
+    }
+  ]
+}

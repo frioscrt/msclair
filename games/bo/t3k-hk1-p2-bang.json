@@ -1,0 +1,543 @@
+{
+  "id": "t3k-hk1-p2-bang",
+  "title": "HK1 · Phần 2 · Bảng nhân chia",
+  "subject": "Math",
+  "grade": "3",
+  "book": "Kết nối tri thức",
+  "lang": "vi",
+  "status": "approved",
+  "source": "SGK Toán 3 Kết nối tri thức, tập 1 (Bài 1–44). Câu hỏi tự soạn, đáp án do máy tính ra; dạng câu theo đề cuối học kì 1 tham khảo trên mạng.",
+  "updated": "2026-12-29T12:00:00Z",
+  "questions": [
+    {
+      "type": "mc",
+      "q": "Điền dấu >, <, = vào chỗ chấm: 7 × 4 … 4 × 7",
+      "a": "=",
+      "w": [
+        ">",
+        "<"
+      ],
+      "explain": "7 × 4 = 28; 4 × 7 = 28. Vì 28 = 28 nên điền dấu =."
+    },
+    {
+      "type": "mc",
+      "q": "Có 72 học sinh xếp đều thành 8 hàng. Hỏi mỗi hàng có mấy học sinh?",
+      "a": "9 học sinh",
+      "w": [
+        "10 học sinh",
+        "8 học sinh",
+        "64 học sinh"
+      ],
+      "explain": "72 : 8 = 9 (học sinh)."
+    },
+    {
+      "type": "mc",
+      "q": "Điền dấu >, <, = vào chỗ chấm: 9 × 8 … 8 × 9",
+      "a": "=",
+      "w": [
+        ">",
+        "<"
+      ],
+      "explain": "9 × 8 = 72; 8 × 9 = 72. Vì 72 = 72 nên điền dấu =."
+    },
+    {
+      "type": "mc",
+      "q": "Điền dấu >, <, = vào chỗ chấm: 8 × 4 … 9 × 3",
+      "a": ">",
+      "w": [
+        "<",
+        "="
+      ],
+      "explain": "8 × 4 = 32; 9 × 3 = 27. Vì 32 > 27 nên điền dấu >."
+    },
+    {
+      "type": "tf",
+      "q": "6 × 5 = 32",
+      "a": false,
+      "explain": "6 × 5 = 30."
+    },
+    {
+      "type": "mc",
+      "q": "16 : 8 = ?",
+      "a": "2",
+      "w": [
+        "3",
+        "1",
+        "8"
+      ],
+      "explain": "Vì 8 × 2 = 16 nên 16 : 8 = 2."
+    },
+    {
+      "type": "mc",
+      "q": "14 : 7 = ?",
+      "a": "2",
+      "w": [
+        "3",
+        "1",
+        "7"
+      ],
+      "explain": "Vì 7 × 2 = 14 nên 14 : 7 = 2."
+    },
+    {
+      "type": "mc",
+      "q": "49 : 7 = ?",
+      "a": "7",
+      "w": [
+        "8",
+        "6",
+        "9"
+      ],
+      "explain": "Vì 7 × 7 = 49 nên 49 : 7 = 7."
+    },
+    {
+      "type": "mc",
+      "q": "Mỗi hộp có 7 cái bánh. Hỏi 7 hộp như thế có bao nhiêu cái bánh?",
+      "a": "49 cái bánh",
+      "w": [
+        "14 cái bánh",
+        "42 cái bánh",
+        "56 cái bánh"
+      ],
+      "explain": "7 × 7 = 49 (cái bánh)."
+    },
+    {
+      "type": "mc",
+      "q": "Có 32 quyển vở, mỗi bạn được 4 quyển. Hỏi có mấy bạn được nhận vở?",
+      "a": "8 bạn",
+      "w": [
+        "9 bạn",
+        "7 bạn",
+        "28 bạn"
+      ],
+      "explain": "32 : 4 = 8 (bạn)."
+    },
+    {
+      "type": "mc",
+      "q": "6 : 6 = ?",
+      "a": "1",
+      "w": [
+        "0",
+        "6",
+        "36"
+      ],
+      "explain": "Vì 6 × 1 = 6 nên 6 : 6 = 1."
+    },
+    {
+      "type": "mc",
+      "q": "4 × 7 = ?",
+      "a": "28",
+      "w": [
+        "32",
+        "24",
+        "35"
+      ],
+      "explain": "4 × 7 = 28."
+    },
+    {
+      "type": "mc",
+      "q": "4 : 4 = ?",
+      "a": "1",
+      "w": [
+        "0",
+        "4",
+        "16"
+      ],
+      "explain": "Vì 4 × 1 = 4 nên 4 : 4 = 1."
+    },
+    {
+      "type": "mc",
+      "q": "8 × 5 = ?",
+      "a": "40",
+      "w": [
+        "48",
+        "32",
+        "45"
+      ],
+      "explain": "8 × 5 = 40."
+    },
+    {
+      "type": "mc",
+      "q": "Chia đều 36 ℓ nước mắm vào 9 can. Hỏi mỗi can có mấy lít nước mắm?",
+      "a": "4 ℓ",
+      "w": [
+        "5 ℓ",
+        "3 ℓ",
+        "27 ℓ"
+      ],
+      "explain": "36 : 9 = 4 (ℓ)."
+    },
+    {
+      "type": "tf",
+      "q": "4 × 6 = 24",
+      "a": true,
+      "explain": "4 × 6 = 24."
+    },
+    {
+      "type": "tf",
+      "q": "24 : 6 = 3",
+      "a": false,
+      "explain": "24 : 6 = 4."
+    },
+    {
+      "type": "tf",
+      "q": "8 × 7 = 56",
+      "a": true,
+      "explain": "8 × 7 = 56."
+    },
+    {
+      "type": "mc",
+      "q": "16 : 4 = ?",
+      "a": "4",
+      "w": [
+        "5",
+        "3",
+        "6"
+      ],
+      "explain": "Vì 4 × 4 = 16 nên 16 : 4 = 4."
+    },
+    {
+      "type": "mc",
+      "q": "9 × 9 = ?",
+      "a": "81",
+      "w": [
+        "90",
+        "72",
+        "71"
+      ],
+      "explain": "9 × 9 = 81."
+    },
+    {
+      "type": "mc",
+      "q": "16 : 2 = ?",
+      "a": "8",
+      "w": [
+        "9",
+        "7",
+        "2"
+      ],
+      "explain": "Vì 2 × 8 = 16 nên 16 : 2 = 8."
+    },
+    {
+      "type": "mc",
+      "q": "3 : 3 = ?",
+      "a": "1",
+      "w": [
+        "0",
+        "3",
+        "9"
+      ],
+      "explain": "Vì 3 × 1 = 3 nên 3 : 3 = 1."
+    },
+    {
+      "type": "mc",
+      "q": "Điền dấu >, <, = vào chỗ chấm: 3 × 9 … 6 × 5",
+      "a": "<",
+      "w": [
+        ">",
+        "="
+      ],
+      "explain": "3 × 9 = 27; 6 × 5 = 30. Vì 27 < 30 nên điền dấu <."
+    },
+    {
+      "type": "mc",
+      "q": "Mỗi ngày An đọc 3 trang sách. Hỏi 3 ngày An đọc bao nhiêu trang sách?",
+      "a": "9 trang sách",
+      "w": [
+        "6 trang sách",
+        "12 trang sách",
+        "10 trang sách"
+      ],
+      "explain": "3 × 3 = 9 (trang sách)."
+    },
+    {
+      "type": "mc",
+      "q": "6 × 9 = ?",
+      "a": "54",
+      "w": [
+        "60",
+        "48",
+        "63"
+      ],
+      "explain": "6 × 9 = 54."
+    },
+    {
+      "type": "mc",
+      "q": "Điền dấu >, <, = vào chỗ chấm: 3 × 8 … 4 × 5",
+      "a": ">",
+      "w": [
+        "<",
+        "="
+      ],
+      "explain": "3 × 8 = 24; 4 × 5 = 20. Vì 24 > 20 nên điền dấu >."
+    },
+    {
+      "type": "mc",
+      "q": "5 × 4 = ?",
+      "a": "20",
+      "w": [
+        "25",
+        "15",
+        "24"
+      ],
+      "explain": "5 × 4 = 20."
+    },
+    {
+      "type": "mc",
+      "q": "Có 35 học sinh xếp đều thành 7 hàng. Hỏi mỗi hàng có mấy học sinh?",
+      "a": "5 học sinh",
+      "w": [
+        "6 học sinh",
+        "4 học sinh",
+        "28 học sinh"
+      ],
+      "explain": "35 : 7 = 5 (học sinh)."
+    },
+    {
+      "type": "tf",
+      "q": "48 : 6 = 9",
+      "a": false,
+      "explain": "48 : 6 = 8."
+    },
+    {
+      "type": "mc",
+      "q": "6 × 0 = ?",
+      "a": "0",
+      "w": [
+        "6",
+        "1",
+        "10"
+      ],
+      "explain": "Số nào nhân với 0 cũng bằng 0."
+    },
+    {
+      "type": "mc",
+      "q": "Số tiếp theo của dãy số 16; 20; 24; 28; … là:",
+      "a": "32",
+      "w": [
+        "36",
+        "33",
+        "31"
+      ],
+      "explain": "Mỗi số thêm 4: 28 + 4 = 32."
+    },
+    {
+      "type": "mc",
+      "q": "Mỗi bàn có 5 bạn ngồi. Hỏi 4 bàn như thế có bao nhiêu bạn?",
+      "a": "20 bạn",
+      "w": [
+        "9 bạn",
+        "15 bạn",
+        "25 bạn"
+      ],
+      "explain": "5 × 4 = 20 (bạn)."
+    },
+    {
+      "type": "mc",
+      "q": "Điền dấu >, <, = vào chỗ chấm: 4 × 8 … 6 × 7",
+      "a": "<",
+      "w": [
+        ">",
+        "="
+      ],
+      "explain": "4 × 8 = 32; 6 × 7 = 42. Vì 32 < 42 nên điền dấu <."
+    },
+    {
+      "type": "mc",
+      "q": "0 : 5 = ?",
+      "a": "0",
+      "w": [
+        "5",
+        "1",
+        "10"
+      ],
+      "explain": "Số 0 chia cho số nào khác 0 cũng bằng 0."
+    },
+    {
+      "type": "mc",
+      "q": "8 × 2 = ?",
+      "a": "16",
+      "w": [
+        "24",
+        "8",
+        "18"
+      ],
+      "explain": "8 × 2 = 16."
+    },
+    {
+      "type": "mc",
+      "q": "63 : 7 = ?",
+      "a": "9",
+      "w": [
+        "10",
+        "8",
+        "7"
+      ],
+      "explain": "Vì 7 × 9 = 63 nên 63 : 7 = 9."
+    },
+    {
+      "type": "tf",
+      "q": "3 × 6 = 20",
+      "a": false,
+      "explain": "3 × 6 = 18."
+    },
+    {
+      "type": "mc",
+      "q": "Điền dấu >, <, = vào chỗ chấm: 9 × 3 … 4 × 9",
+      "a": "<",
+      "w": [
+        ">",
+        "="
+      ],
+      "explain": "9 × 3 = 27; 4 × 9 = 36. Vì 27 < 36 nên điền dấu <."
+    },
+    {
+      "type": "mc",
+      "q": "Số tiếp theo của dãy số 40; 48; 56; 64; … là:",
+      "a": "72",
+      "w": [
+        "80",
+        "73",
+        "71"
+      ],
+      "explain": "Mỗi số thêm 8: 64 + 8 = 72."
+    },
+    {
+      "type": "mc",
+      "q": "Số tiếp theo của dãy số 30; 24; 18; 12; … là:",
+      "a": "6",
+      "w": [
+        "7",
+        "5",
+        "8"
+      ],
+      "explain": "Mỗi số bớt 6: 12 − 6 = 6."
+    },
+    {
+      "type": "mc",
+      "q": "Số tiếp theo của dãy số 24; 20; 16; 12; … là:",
+      "a": "8",
+      "w": [
+        "9",
+        "7",
+        "10"
+      ],
+      "explain": "Mỗi số bớt 4: 12 − 4 = 8."
+    },
+    {
+      "type": "mc",
+      "q": "Số tiếp theo của dãy số 56; 48; 40; 32; … là:",
+      "a": "24",
+      "w": [
+        "25",
+        "23",
+        "26"
+      ],
+      "explain": "Mỗi số bớt 8: 32 − 8 = 24."
+    },
+    {
+      "type": "mc",
+      "q": "Số tiếp theo của dãy số 45; 36; 27; 18; … là:",
+      "a": "9",
+      "w": [
+        "10",
+        "8",
+        "11"
+      ],
+      "explain": "Mỗi số bớt 9: 18 − 9 = 9."
+    },
+    {
+      "type": "mc",
+      "q": "2 × 4 = ?",
+      "a": "8",
+      "w": [
+        "10",
+        "6",
+        "12"
+      ],
+      "explain": "2 × 4 = 8."
+    },
+    {
+      "type": "mc",
+      "q": "0 : 4 = ?",
+      "a": "0",
+      "w": [
+        "4",
+        "1",
+        "10"
+      ],
+      "explain": "Số 0 chia cho số nào khác 0 cũng bằng 0."
+    },
+    {
+      "type": "mc",
+      "q": "25 : 5 = ?",
+      "a": "5",
+      "w": [
+        "6",
+        "4",
+        "7"
+      ],
+      "explain": "Vì 5 × 5 = 25 nên 25 : 5 = 5."
+    },
+    {
+      "type": "mc",
+      "q": "Số tiếp theo của dãy số 42; 36; 30; 24; … là:",
+      "a": "18",
+      "w": [
+        "19",
+        "17",
+        "20"
+      ],
+      "explain": "Mỗi số bớt 6: 24 − 6 = 18."
+    },
+    {
+      "type": "tf",
+      "q": "15 : 3 = 4",
+      "a": false,
+      "explain": "15 : 3 = 5."
+    },
+    {
+      "type": "match",
+      "q": "Ghép phép nhân với kết quả.",
+      "pairs": [
+        [
+          "7 × 8",
+          "56"
+        ],
+        [
+          "6 × 9",
+          "54"
+        ],
+        [
+          "8 × 8",
+          "64"
+        ],
+        [
+          "7 × 9",
+          "63"
+        ]
+      ]
+    },
+    {
+      "type": "match",
+      "q": "Ghép phép chia với kết quả.",
+      "pairs": [
+        [
+          "48 : 6",
+          "8"
+        ],
+        [
+          "63 : 9",
+          "7"
+        ],
+        [
+          "36 : 4",
+          "9"
+        ],
+        [
+          "42 : 7",
+          "6"
+        ]
+      ]
+    }
+  ]
+}
