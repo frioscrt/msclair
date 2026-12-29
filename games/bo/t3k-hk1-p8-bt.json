@@ -1,0 +1,492 @@
+{
+  "id": "t3k-hk1-p8-bt",
+  "title": "HK1 · Phần 8 · Biểu thức",
+  "subject": "Math",
+  "grade": "3",
+  "book": "Kết nối tri thức",
+  "lang": "vi",
+  "status": "approved",
+  "source": "SGK Toán 3 Kết nối tri thức, tập 1 (Bài 1–44). Câu hỏi tự soạn, đáp án do máy tính ra; dạng câu theo đề cuối học kì 1 tham khảo trên mạng.",
+  "updated": "2026-12-29T12:00:00Z",
+  "questions": [
+    {
+      "type": "mc",
+      "q": "Tính giá trị của biểu thức: 32 : (13 − 9)",
+      "a": "8",
+      "w": [
+        "9",
+        "10",
+        "6"
+      ],
+      "explain": "32 : (13 − 9) = 32 : 4 = 8."
+    },
+    {
+      "type": "mc",
+      "q": "Tính giá trị của biểu thức: 116 + 15 − 17",
+      "a": "114",
+      "w": [
+        "118",
+        "148",
+        "113"
+      ],
+      "explain": "116 + 15 − 17 = 131 − 17 = 114."
+    },
+    {
+      "type": "mc",
+      "q": "Tính giá trị của biểu thức: 12 : 6 × 2",
+      "a": "4",
+      "w": [
+        "6",
+        "2",
+        "3"
+      ],
+      "explain": "12 : 6 × 2 = 2 × 2 = 4."
+    },
+    {
+      "type": "mc",
+      "q": "Tính giá trị của biểu thức: 12 : 2 × 6",
+      "a": "36",
+      "w": [
+        "12",
+        "42",
+        "30"
+      ],
+      "explain": "12 : 2 × 6 = 6 × 6 = 36."
+    },
+    {
+      "type": "tf",
+      "q": "Mi tính: 16 + 6 × 7 = 154.",
+      "a": false,
+      "explain": "16 + 6 × 7 = 16 + 42 = 58."
+    },
+    {
+      "type": "mc",
+      "q": "Tính giá trị của biểu thức: 56 + 4 × 7",
+      "a": "84",
+      "w": [
+        "420",
+        "67",
+        "86"
+      ],
+      "explain": "56 + 4 × 7 = 56 + 28 = 84."
+    },
+    {
+      "type": "mc",
+      "q": "Điền dấu >, <, = vào chỗ chấm: 4 × (6 + 4) … 44",
+      "a": "<",
+      "w": [
+        ">",
+        "="
+      ],
+      "explain": "4 × (6 + 4) = 4 × 10 = 40. Vì 40 < 44 nên điền dấu <."
+    },
+    {
+      "type": "tf",
+      "q": "Lan tính: 11 + 9 × 9 = 92.",
+      "a": true,
+      "explain": "11 + 9 × 9 = 11 + 81 = 92."
+    },
+    {
+      "type": "mc",
+      "q": "Tính giá trị của biểu thức: 173 + 68 − 36",
+      "a": "205",
+      "w": [
+        "141",
+        "277",
+        "206"
+      ],
+      "explain": "173 + 68 − 36 = 241 − 36 = 205."
+    },
+    {
+      "type": "mc",
+      "q": "Tính giá trị của biểu thức: 182 + 57 − 15",
+      "a": "224",
+      "w": [
+        "140",
+        "254",
+        "214"
+      ],
+      "explain": "182 + 57 − 15 = 239 − 15 = 224."
+    },
+    {
+      "type": "mc",
+      "q": "Tính giá trị của biểu thức: 3 × (24 − 21)",
+      "a": "9",
+      "w": [
+        "51",
+        "12",
+        "11"
+      ],
+      "explain": "3 × (24 − 21) = 3 × 3 = 9."
+    },
+    {
+      "type": "mc",
+      "q": "Tính giá trị của biểu thức: 91 − 7 × 5",
+      "a": "56",
+      "w": [
+        "420",
+        "66",
+        "57"
+      ],
+      "explain": "91 − 7 × 5 = 91 − 35 = 56."
+    },
+    {
+      "type": "mc",
+      "q": "Tính giá trị của biểu thức: 16 × 6 : 4",
+      "a": "24",
+      "w": [
+        "48",
+        "26",
+        "27"
+      ],
+      "explain": "16 × 6 : 4 = 96 : 4 = 24."
+    },
+    {
+      "type": "mc",
+      "q": "Điền dấu >, <, = vào chỗ chấm: 4 × (6 + 8) … 52",
+      "a": ">",
+      "w": [
+        "<",
+        "="
+      ],
+      "explain": "4 × (6 + 8) = 4 × 14 = 56. Vì 56 > 52 nên điền dấu >."
+    },
+    {
+      "type": "mc",
+      "q": "Tính giá trị của biểu thức: 30 + 32 : 8",
+      "a": "34",
+      "w": [
+        "54",
+        "38",
+        "33"
+      ],
+      "explain": "30 + 32 : 8 = 30 + 4 = 34."
+    },
+    {
+      "type": "mc",
+      "q": "Tính giá trị của biểu thức: 18 : (8 − 5)",
+      "a": "6",
+      "w": [
+        "7",
+        "8",
+        "9"
+      ],
+      "explain": "18 : (8 − 5) = 18 : 3 = 6."
+    },
+    {
+      "type": "mc",
+      "q": "Tính giá trị của biểu thức: 8 × 6 : 4",
+      "a": "12",
+      "w": [
+        "24",
+        "14",
+        "15"
+      ],
+      "explain": "8 × 6 : 4 = 48 : 4 = 12."
+    },
+    {
+      "type": "mc",
+      "q": "Tính giá trị của biểu thức: 378 + 21 − 52",
+      "a": "347",
+      "w": [
+        "409",
+        "451",
+        "349"
+      ],
+      "explain": "378 + 21 − 52 = 399 − 52 = 347."
+    },
+    {
+      "type": "mc",
+      "q": "Tính giá trị của biểu thức: 27 − 6 × 2",
+      "a": "15",
+      "w": [
+        "42",
+        "25",
+        "18"
+      ],
+      "explain": "27 − 6 × 2 = 27 − 12 = 15."
+    },
+    {
+      "type": "tf",
+      "q": "Lan tính: 30 + 6 × 7 = 252.",
+      "a": false,
+      "explain": "30 + 6 × 7 = 30 + 42 = 72."
+    },
+    {
+      "type": "mc",
+      "q": "Trong biểu thức (47 − 4) × 3, ta làm phép tính nào trước?",
+      "a": "Phép trừ",
+      "w": [
+        "Phép nhân",
+        "Làm phép nào trước cũng được"
+      ],
+      "explain": "Ngoặc trước, rồi nhân chia, rồi cộng trừ; cùng loại thì từ trái sang phải. Vậy làm phép trừ trước."
+    },
+    {
+      "type": "mc",
+      "q": "Điền dấu >, <, = vào chỗ chấm: 5 × (2 + 8) … 55",
+      "a": "<",
+      "w": [
+        ">",
+        "="
+      ],
+      "explain": "5 × (2 + 8) = 5 × 10 = 50. Vì 50 < 55 nên điền dấu <."
+    },
+    {
+      "type": "mc",
+      "q": "Tính giá trị của biểu thức: 18 × 8 : 4",
+      "a": "36",
+      "w": [
+        "72",
+        "38",
+        "26"
+      ],
+      "explain": "18 × 8 : 4 = 144 : 4 = 36."
+    },
+    {
+      "type": "mc",
+      "q": "Trong biểu thức (27 − 7) × 2, ta làm phép tính nào trước?",
+      "a": "Phép trừ",
+      "w": [
+        "Phép nhân",
+        "Làm phép nào trước cũng được"
+      ],
+      "explain": "Ngoặc trước, rồi nhân chia, rồi cộng trừ; cùng loại thì từ trái sang phải. Vậy làm phép trừ trước."
+    },
+    {
+      "type": "mc",
+      "q": "Tính giá trị của biểu thức: 5 × (24 − 21)",
+      "a": "15",
+      "w": [
+        "99",
+        "20",
+        "13"
+      ],
+      "explain": "5 × (24 − 21) = 5 × 3 = 15."
+    },
+    {
+      "type": "mc",
+      "q": "Trong biểu thức 30 : 3 × 5, ta làm phép tính nào trước?",
+      "a": "Phép chia",
+      "w": [
+        "Phép nhân",
+        "Nhân, chia cùng một lúc"
+      ],
+      "explain": "Ngoặc trước, rồi nhân chia, rồi cộng trừ; cùng loại thì từ trái sang phải. Vậy làm phép chia trước."
+    },
+    {
+      "type": "mc",
+      "q": "Điền dấu >, <, = vào chỗ chấm: 3 × (8 + 4) … 31",
+      "a": ">",
+      "w": [
+        "<",
+        "="
+      ],
+      "explain": "3 × (8 + 4) = 3 × 12 = 36. Vì 36 > 31 nên điền dấu >."
+    },
+    {
+      "type": "mc",
+      "q": "Tính giá trị của biểu thức: 16 × 8 : 4",
+      "a": "32",
+      "w": [
+        "64",
+        "34",
+        "42"
+      ],
+      "explain": "16 × 8 : 4 = 128 : 4 = 32."
+    },
+    {
+      "type": "mc",
+      "q": "Trong biểu thức 52 − 4 + 3, ta làm phép tính nào trước?",
+      "a": "Phép trừ",
+      "w": [
+        "Phép cộng",
+        "Cộng, trừ cùng một lúc"
+      ],
+      "explain": "Ngoặc trước, rồi nhân chia, rồi cộng trừ; cùng loại thì từ trái sang phải. Vậy làm phép trừ trước."
+    },
+    {
+      "type": "mc",
+      "q": "Trong biểu thức 54 + 8 × 4, ta làm phép tính nào trước?",
+      "a": "Phép nhân",
+      "w": [
+        "Phép cộng",
+        "Làm phép nào trước cũng được"
+      ],
+      "explain": "Ngoặc trước, rồi nhân chia, rồi cộng trừ; cùng loại thì từ trái sang phải. Vậy làm phép nhân trước."
+    },
+    {
+      "type": "tf",
+      "q": "Vy tính: 26 + 4 × 7 = 210.",
+      "a": false,
+      "explain": "26 + 4 × 7 = 26 + 28 = 54."
+    },
+    {
+      "type": "mc",
+      "q": "Tính giá trị của biểu thức: 63 : (15 − 8)",
+      "a": "9",
+      "w": [
+        "10",
+        "11",
+        "12"
+      ],
+      "explain": "63 : (15 − 8) = 63 : 7 = 9."
+    },
+    {
+      "type": "mc",
+      "q": "Tính giá trị của biểu thức: 16 × 4 : 4",
+      "a": "16",
+      "w": [
+        "32",
+        "18",
+        "19"
+      ],
+      "explain": "16 × 4 : 4 = 64 : 4 = 16."
+    },
+    {
+      "type": "tf",
+      "q": "Khoa tính: 9 + 6 × 7 = 51.",
+      "a": true,
+      "explain": "9 + 6 × 7 = 9 + 42 = 51."
+    },
+    {
+      "type": "mc",
+      "q": "Điền dấu >, <, = vào chỗ chấm: 4 × (6 + 6) … 53",
+      "a": "<",
+      "w": [
+        ">",
+        "="
+      ],
+      "explain": "4 × (6 + 6) = 4 × 12 = 48. Vì 48 < 53 nên điền dấu <."
+    },
+    {
+      "type": "mc",
+      "q": "Trong biểu thức 48 : 8 × 3, ta làm phép tính nào trước?",
+      "a": "Phép chia",
+      "w": [
+        "Phép nhân",
+        "Nhân, chia cùng một lúc"
+      ],
+      "explain": "Ngoặc trước, rồi nhân chia, rồi cộng trừ; cùng loại thì từ trái sang phải. Vậy làm phép chia trước."
+    },
+    {
+      "type": "mc",
+      "q": "Tính giá trị của biểu thức: 32 : (10 − 2)",
+      "a": "4",
+      "w": [
+        "5",
+        "6",
+        "7"
+      ],
+      "explain": "32 : (10 − 2) = 32 : 8 = 4."
+    },
+    {
+      "type": "mc",
+      "q": "Tính giá trị của biểu thức: 176 − 73 + 51",
+      "a": "154",
+      "w": [
+        "52",
+        "198",
+        "155"
+      ],
+      "explain": "176 − 73 + 51 = 103 + 51 = 154."
+    },
+    {
+      "type": "mc",
+      "q": "Tính giá trị của biểu thức: 31 − 4 × 4",
+      "a": "15",
+      "w": [
+        "108",
+        "25",
+        "16"
+      ],
+      "explain": "31 − 4 × 4 = 31 − 16 = 15."
+    },
+    {
+      "type": "mc",
+      "q": "Tính giá trị của biểu thức: 293 − 24 + 42",
+      "a": "311",
+      "w": [
+        "227",
+        "275",
+        "301"
+      ],
+      "explain": "293 − 24 + 42 = 269 + 42 = 311."
+    },
+    {
+      "type": "mc",
+      "q": "Tính giá trị của biểu thức: 2 × (20 − 16)",
+      "a": "8",
+      "w": [
+        "24",
+        "10",
+        "11"
+      ],
+      "explain": "2 × (20 − 16) = 2 × 4 = 8."
+    },
+    {
+      "type": "mc",
+      "q": "Tính giá trị của biểu thức: 31 + 9 × 3",
+      "a": "58",
+      "w": [
+        "120",
+        "43",
+        "60"
+      ],
+      "explain": "31 + 9 × 3 = 31 + 27 = 58."
+    },
+    {
+      "type": "mc",
+      "q": "Điền dấu >, <, = vào chỗ chấm: 6 × (6 + 5) … 72",
+      "a": "<",
+      "w": [
+        ">",
+        "="
+      ],
+      "explain": "6 × (6 + 5) = 6 × 11 = 66. Vì 66 < 72 nên điền dấu <."
+    },
+    {
+      "type": "tf",
+      "q": "Việt tính: 30 + 8 × 3 = 114.",
+      "a": false,
+      "explain": "30 + 8 × 3 = 30 + 24 = 54."
+    },
+    {
+      "type": "mc",
+      "q": "Tính giá trị của biểu thức: 172 + 19 − 65",
+      "a": "126",
+      "w": [
+        "218",
+        "256",
+        "128"
+      ],
+      "explain": "172 + 19 − 65 = 191 − 65 = 126."
+    },
+    {
+      "type": "mc",
+      "q": "Trong biểu thức 29 − 30 : 5, ta làm phép tính nào trước?",
+      "a": "Phép chia",
+      "w": [
+        "Phép trừ",
+        "Làm phép nào trước cũng được"
+      ],
+      "explain": "Ngoặc trước, rồi nhân chia, rồi cộng trừ; cùng loại thì từ trái sang phải. Vậy làm phép chia trước."
+    },
+    {
+      "type": "mc",
+      "q": "Điền dấu >, <, = vào chỗ chấm: 8 × (6 + 8) … 107",
+      "a": ">",
+      "w": [
+        "<",
+        "="
+      ],
+      "explain": "8 × (6 + 8) = 8 × 14 = 112. Vì 112 > 107 nên điền dấu >."
+    },
+    {
+      "type": "tf",
+      "q": "Mai tính: 8 + 7 × 8 = 120.",
+      "a": false,
+      "explain": "8 + 7 × 8 = 8 + 56 = 64."
+    }
+  ]
+}
