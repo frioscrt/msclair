@@ -115,8 +115,7 @@ const muteBtn = () => `<button class="btn sm" data-a="mute" aria-label="${db.mut
 
 const VIEW = {
   home: () => `<main class="home">
-    <div class="gang">${['bang', 'boss', 'an', 'hinh'].map((x) => `<div>${quai(x)}</div>`).join('')}</div>
-    <h1>Săn Quái Toán 3</h1>
+    <h1><img src="img/title.webp" alt="Săn Quái Toán 3"></h1>
     <p class="lead">${db.kids.length ? 'Hôm nay ai đi săn?' : 'Ôn thi học kì 1 cùng bầy quái. Thêm tên các bạn để bắt đầu nhé!'}</p>
     ${saveOk ? '' : '<p class="say bad">Máy không cho lưu dữ liệu, tắt chế độ duyệt riêng tư rồi mở lại nhé.</p>'}
     <div class="kids">${db.kids.map((k) => `<button class="kid" data-a="kid" data-v="${k.id}"><span class="av">${k.av}</span><b>${esc(k.name)}</b><span class="soft">⭐ ${starsOf(k)}/27</span><span class="soft">${k.exams.length ? `Thi cao nhất: ${score(Math.max(...k.exams.map((e) => e.sc)))}` : 'Chưa thi thử'}</span></button>`).join('')}
