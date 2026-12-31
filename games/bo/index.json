@@ -1,6 +1,16 @@
 {
   "sets": [
     {
+      "id": "g1-hk1-review-math-science",
+      "title": "Review · Semester 1 · Math & Science",
+      "subject": "Math & Science",
+      "grade": "1",
+      "book": "E-project Math & Science",
+      "status": "approved",
+      "n": 54,
+      "updated": "2026-12-31T08:00:00Z"
+    },
+    {
       "id": "t3k-hk1-p1-so",
       "title": "HK1 · Phần 1 · Số đến 1000",
       "subject": "Math",
