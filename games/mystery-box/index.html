@@ -59,6 +59,9 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; margin: 0; letter-sp
 .hero h1 img { width: min(100%, 360px); height: auto; }
 .hero .gifts { display: flex; gap: 10px; max-width: 340px; }
 .hero .gifts .gift { flex: 1; animation: bob 1.6s ease-in-out infinite alternate; }
+.hero .gifts .friend { flex: 1; min-width: 0; width: 0; height: auto; animation: bob 1.6s ease-in-out infinite alternate; }
+.hero .gifts .friend:nth-child(2) { animation-delay: .3s; }
+.hero .gifts .friend:nth-child(3) { animation-delay: .6s; }
 .hero .gifts .gift:nth-child(2) { animation-delay: .3s; }
 .hero .gifts .gift:nth-child(3) { animation-delay: .6s; }
 @keyframes bob { to { transform: translateY(-8px) rotate(-3deg); } }
@@ -133,6 +136,13 @@ button.box:hover { transform: translateY(-4px) rotate(-2deg); }
 }
 .box.open .ic { font-size: 1.5em; line-height: 1; }
 .box.open .ic .pi { vertical-align: 0; }
+.board.cute .box.open { padding: 2% 2% 9%; gap: 0; }
+.board.cute .box.open .ic { font-size: 2.3em; }
+.board.cute .box.open .lb { font-size: .85em; }
+.board.cute .box.open .lb.long { font-size: .62em; }
+.board.cute .box.open.k-bad { background: #ddd3ef; }
+.board.cute .box.open.k-bad .lb { color: #8a1c2a; }
+.chips .pi[src*="cute-"] { height: 1.9em; margin: -.35em 0; vertical-align: middle; }
 .box.open .lb { font-family: var(--display); font-weight: 600; font-size: .9em; color: var(--ink); }
 .box.open .lb.long { font-size: .62em; }
 .box.open .by { position: absolute; left: 0; right: 0; bottom: 0; height: 9%; background: var(--tc); }
@@ -233,6 +243,14 @@ button.box:hover { transform: translateY(-4px) rotate(-2deg); }
 .rgift.opened .burst { animation: burst .7s ease-out forwards; }
 .rgift .burst.smoke { width: 110%; top: 48%; }
 .rbox .qhead { position: relative; z-index: 2; }
+/* Cute friends: the friend jumps out of the box and takes its place */
+.rgift .friend { position: absolute; z-index: 2; left: 50%; bottom: 0; height: 100%; width: auto; transform: translateX(-50%) scale(0); transform-origin: 50% 100%; pointer-events: none; }
+.rgift.opened .friend { animation: friendIn .75s .12s cubic-bezier(.2,1.5,.4,1) forwards, friendBob 1.5s 1s ease-in-out infinite alternate; }
+.rgift.cute { width: min(320px, 31vh); }
+.rgift.cute.opened .body { animation: boxGo .3s forwards; }
+@keyframes friendIn { 0% { transform: translateX(-50%) scale(0); } 55% { transform: translate(-50%, -14%) scale(1.08, 1.12); } 100% { transform: translateX(-50%) scale(1); } }
+@keyframes friendBob { from { transform: translateX(-50%) rotate(-2.5deg); } to { transform: translate(-50%, -4%) rotate(2.5deg); } }
+@keyframes boxGo { to { opacity: 0; transform: scale(.6); } }
 @keyframes burst { 40% { opacity: 1; } 100% { opacity: .85; transform: translate(-50%, -50%) scale(1); } }
 .rprize { display: flex; flex-direction: column; align-items: center; gap: 10px; animation: prizeIn .5s cubic-bezier(.2,1.7,.5,1); }
 @keyframes prizeIn { from { transform: scale(.2) translateY(60px); opacity: 0; } }
@@ -407,6 +425,7 @@ button.box:hover { transform: translateY(-4px) rotate(-2deg); }
       <div class="field"><span class="label">Teams</span><div class="seg" id="segTeams"></div></div>
       <div class="field" id="teamNamesField"><span class="label">Team names</span><div class="team-names" id="teamNames"></div></div>
       <div class="field"><span class="label">Pick a student</span><div id="pkField"></div></div>
+      <div class="field"><span class="label">Inside the boxes</span><div class="seg" id="segLook"></div></div>
       <div class="field"><span class="label">Boxes</span><div class="seg" id="segBoxes"></div></div>
       <div class="field"><span class="label">Bad boxes</span><div class="seg" id="segBad"></div></div>
       <div class="field"><span class="label">Time to answer</span><div class="seg" id="segTimer"></div></div>
@@ -544,6 +563,8 @@ const SIZES = {
   24: { c: 6, r: 4, label: "24 boxes", note: "about 40 questions" },
 };
 const BADS = [["all", "Yes", "bomb, swap, lose all"], ["soft", "Yes, but no “lose all”"], ["none", "No bad boxes"]];
+const LOOKS = [["classic", "Classic", "stars, rocket, bomb"], ["cute", "Cute friends", "animals and treats"]];
+const BADS_CUTE = [["all", "Yes", "skunk, monkeys, ghost"], ["soft", "Yes, but no “lose all”", "no ghost"], ["none", "No bad boxes"]];
 const TEAM_DEFAULT = [["Stars", "#e0457b"], ["Rockets", "#2563c9"], ["Turtles", "#178a5c"], ["Tigers", "#e0661b"]];
 const TIMERS = [0, 20, 30, 45];
 const STORE = "mystery-box-v1";
@@ -553,7 +574,7 @@ const store = {
   get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
 };
-let prefs = Object.assign({ teams: 2, boxes: 16, bad: "all", timer: 0, set: "lib", lib: "", names: TEAM_DEFAULT.map(t => t[0]), custom: "", sound: true, intro: 1 }, store.get(STORE + "-prefs") || {});
+let prefs = Object.assign({ teams: 2, boxes: 16, bad: "all", look: "classic", timer: 0, set: "lib", lib: "", names: TEAM_DEFAULT.map(t => t[0]), custom: "", sound: true, intro: 1 }, store.get(STORE + "-prefs") || {});
 let S = null;               // game state (saved on this device)
 let aim = null, curQ = null, locked = false, timerId = null, newArm = 0, endArm = 0;
 
@@ -635,7 +656,39 @@ function makeBoxes(n, bad, teams) {
   out.forEach(b => { if (solo && b.k === "steal") Object.assign(b, { k: "pts", v: 20 }); if (solo && b.k === "swap") b.k = "bomb"; });
   return shuffle(out.slice(0, n)).map(b => Object.assign(b, { open: false, by: -1 }));
 }
+/* "Cute friends" mode: same prizes and points as Classic, only the pictures and names change.
+   Points boxes: each value has its own friends; b.c picks which one, so a game shows as many different friends as it can. */
+const FRIENDS = {
+  10: [["chick", "A baby chick!"], ["snail", "A rainbow snail!"], ["strawberry", "A strawberry!"]],
+  20: [["bunny", "A bunny!"], ["kitten", "A kitten!"], ["cupcake", "A cupcake!"]],
+  30: [["penguin", "A penguin!"], ["panda", "A panda!"]],
+  40: [["fox", "A fox!"], ["boba", "A bubble tea!"]],
+  50: [["unicorn", "A unicorn!"], ["dragon", "A baby dragon!"]],
+};
+const FRIEND_OF = {
+  jackpot: ["chest", "Treasure chest! +100 points!"], double: ["ducks", "Two ducklings! Double your points!"],
+  steal: ["raccoon", "Cheeky raccoon! Take 20 points from another team!"], all: ["cloud", "Rainbow cloud! Every team gets +10!"],
+  again: ["kangaroo", "A kangaroo! Hop, hop! Extra turn!"], bomb: ["skunk", "Stinky skunk! −20 points."],
+  swap: ["monkeys", "Two monkeys! Swap points with another team!"], zero: ["ghost", "Boo! A ghost! You lose all your points!"],
+};
+const isCute = () => (S && !$("game").hidden ? S.look : prefs.look) === "cute";
+const friendImg = (n, cls) => `<img class="${cls || "friend"}" src="img/cute-${n}.webp" alt="">`;
+function friendOf(b) {
+  if (b.k !== "pts") return FRIEND_OF[b.k];
+  const list = FRIENDS[b.v] || FRIENDS[20], f = list[(b.c || 0) % list.length];
+  return [f[0], `${f[1]} +${b.v} points!`];
+}
+function castFriends(boxes) {
+  const next = {};
+  boxes.forEach(b => { const v = b.v; if (next[v] === undefined) next[v] = rand(0, 5); b.c = b.k === "pts" ? next[v]++ : rand(0, 5); });
+  return boxes;
+}
 function prizeInfo(b) {
+  const p = prizeBase(b);
+  if (isCute()) { const [n, title] = friendOf(b); p.ic = friendImg(n, "pi"); p.title = title; p.friend = n; }
+  return p;
+}
+function prizeBase(b) {
   switch (b.k) {
     case "pts": return { ic: pic("pts"), lb: "+" + b.v, title: `+${b.v} points!` };
     case "jackpot": return { ic: pic("jackpot"), lb: "+100", title: "JACKPOT! +100 points!" };
@@ -662,8 +715,8 @@ const pic = (k) => `<img class="pi" src="img/ic-${k}.webp" alt="">`;
 function newGame() {
   const n = +prefs.boxes || 16;
   S = {
-    n, set: prefs.set, lib: prefs.lib, timer: prefs.timer, bad: prefs.bad,
-    boxes: makeBoxes(n, prefs.bad, prefs.teams),
+    n, set: prefs.set, lib: prefs.lib, timer: prefs.timer, bad: prefs.bad, look: prefs.look,
+    boxes: castFriends(makeBoxes(n, prefs.bad, prefs.teams)),
     teams: Array.from({ length: prefs.teams }, (_, i) => ({ name: (prefs.names[i] || TEAM_DEFAULT[i][0]).slice(0, 18), color: TEAM_DEFAULT[i][1], pts: 0, right: 0, wrong: 0, boxes: 0, noise: 0, skip: 0 })),
     turn: 0, q: 0, over: false, again: false, pend: null,
   };
@@ -674,7 +727,7 @@ function save() { if (S) store.set(STORE + "-game", S); }
 
 function renderBoard(just) {
   const b = $("board"), sz = SIZES[S.n] || SIZES[16];
-  b.style.setProperty("--c", sz.c); b.style.setProperty("--r", sz.r);
+  b.classList.toggle("cute", S.look === "cute"); b.style.setProperty("--c", sz.c); b.style.setProperty("--r", sz.r);
   b.innerHTML = S.boxes.map((x, i) => {
     if (!x.open && S.over) { const p = prizeInfo(x); return `<div class="box open left k-${GROUP[x.k]}" aria-label="Box ${i + 1} (not opened): ${esc(p.lb)}"><span class="ic">${p.ic}</span><span class="lb${p.lb.length > 5 ? " long" : ""}">${esc(p.lb)}</span></div>`; }
     if (!x.open) return `<button class="box${aim === i ? " aim" : ""}" data-i="${i}" aria-label="Box ${i + 1}">${giftSVG(i, i + 1)}</button>`;
@@ -789,14 +842,15 @@ function openReveal(i, resume) {
   $("rTeam").textContent = S.teams.length > 1 ? t.name : "Class";
   $("rTeam").style.setProperty("--tc", t.color);
   $("rBoxNo").textContent = "Box " + (i + 1);
-  $("rGift").className = "rgift" + (resume ? " opened" : " shake");
-  $("rGift").innerHTML = `<img class="burst${GROUP[b.k] === "bad" ? " smoke" : ""}" src="img/fx-${GROUP[b.k] === "bad" ? "smoke" : "burst"}.webp" alt="">` + giftSVG(i, i + 1);
+  const cute = S.look === "cute", rg = "rgift" + (cute ? " cute" : "");
+  $("rGift").className = rg + (resume ? " opened" : " shake");
+  $("rGift").innerHTML = `<img class="burst${GROUP[b.k] === "bad" ? " smoke" : ""}" src="img/fx-${GROUP[b.k] === "bad" ? "smoke" : "burst"}.webp" alt="">` + giftSVG(i, i + 1) + (cute ? friendImg(friendOf(b)[0]) : "");
   $("rPrize").innerHTML = ""; $("btnROk").hidden = true;
   $("rOverlay").hidden = false;
   clearTimeout(revealT);
   if (resume) { applyPrize(i); return; }
   sfx("drum");
-  revealT = setTimeout(() => { $("rGift").className = "rgift opened"; applyPrize(i); }, 1000);
+  revealT = setTimeout(() => { $("rGift").className = rg + " opened"; applyPrize(i); }, 1000);
 }
 function applyPrize(i) {
   const b = S.boxes[i], ti = S.turn, t = S.teams[ti], p = prizeInfo(b), grp = GROUP[b.k];
@@ -804,7 +858,7 @@ function applyPrize(i) {
   const others = S.teams.map((o, j) => j).filter(j => j !== ti);
   let what = p.title, chg = "";
   const show = (w, c) => {
-    $("rPrize").innerHTML = `<div class="rprize"><span class="chip k-${grp}">${p.ic} ${esc(p.lb)}</span><p class="what">${esc(w)}</p>${c ? `<p class="chg">${esc(c)}</p>` : ""}</div>`;
+    $("rPrize").innerHTML = `<div class="rprize"><span class="chip k-${grp}">${p.friend ? "" : p.ic + " "}${esc(p.lb)}</span><p class="what">${esc(w)}</p>${c ? `<p class="chg">${esc(c)}</p>` : ""}</div>`;
   };
   const done = () => { S.pend = null; save(); render(i); $("btnROk").hidden = false; $("btnROk").focus(); };
   if (b.k === "pts" || b.k === "jackpot") t.pts += b.v;
@@ -816,12 +870,12 @@ function applyPrize(i) {
   else if (b.k === "swap") {
     const j = pick(others), o = S.teams[j], a = t.pts;
     t.pts = o.pts; o.pts = a;
-    what = `Swap points with ${o.name}!`;
+    what = `${p.friend ? "Two monkeys! " : ""}Swap points with ${o.name}!`;
     chg = `${nm}: ${a} → ${t.pts} · ${o.name}: ${t.pts} → ${o.pts}`;
   } else if (b.k === "steal") {
     if (others.length === 1) { what = stealFrom(ti, others[0]); }
     else {
-      show("Take 20 points from another team! Choose a team:", "");
+      show(p.friend ? "Cheeky raccoon! Take 20 points from…" : "Take 20 points from another team! Choose a team:", "");
       const row = document.createElement("div");
       row.className = "choose-row";
       row.innerHTML = others.map(j => `<button data-j="${j}" style="${teamStyle(S.teams[j].color)}">${esc(S.teams[j].name)}<small>${S.teams[j].pts} points</small></button>`).join("");
@@ -962,13 +1016,14 @@ function showCard(kind, title, name, what) {
 /* ----- How to play (slides) ----- */
 function introSlides() {
   const bad = (S ? S.bad : prefs.bad) !== "none";
+  const cute = isCute(), pk = (k) => cute ? friendImg(FRIEND_OF[k][0], "pi") : pic(k), pp = (v) => cute ? friendImg(FRIENDS[v][0][0], "pi") + " " : "";
   const art1 = `<div class="mini-gifts">${[0, 1, 2, 3, 4, 5].map(i => giftSVG(i, i + 1)).join("")}</div>`;
   const art2 = `<div class="a-ask">${giftSVG(3, 7)}<svg viewBox="196 16 198 228">
     <rect class="a-card" x="200" y="20" width="190" height="220" rx="18" fill="#fff" stroke="#2b2340" stroke-width="4"/>
     <g class="a-card"><text x="295" y="62" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="34" font-weight="700" fill="#2b2340">?</text>
     ${[0, 1, 2, 3].map(i => `<rect ${i === 2 ? 'class="a-right"' : ""} x="${216 + (i % 2) * 84}" y="${96 + Math.floor(i / 2) * 64}" width="74" height="52" rx="10" fill="#fff" stroke="#2b2340" stroke-width="3"/><text x="${253 + (i % 2) * 84}" y="${123 + Math.floor(i / 2) * 64}" text-anchor="middle" dominant-baseline="central" font-family="Fredoka, sans-serif" font-size="24" font-weight="700" fill="#2b2340">${"ABCD"[i]}</text>`).join("")}</g></svg></div>`;
-  const art3 = `<div class="a-open">${giftSVG(0)}<div class="a-star"><img src="img/ic-pts.webp" alt=""><b>+30</b></div></div>`;
-  const art4 = `<div class="chips"><span>+10</span><span>+20</span><span>+30</span><span>+40</span><span>+50</span><span class="k-gold">${pic("jackpot")} +100</span><span class="k-bonus">${pic("double")} ×2</span><span class="k-bonus">${pic("steal")} Steal 20</span><span class="k-bonus">${pic("all")} All +10</span><span class="k-bonus">${pic("again")} Extra turn</span>${bad ? `<span class="k-bad">${pic("bomb")} −20</span><span class="k-bad">${pic("swap")} Swap</span>${(S ? S.bad : prefs.bad) === "all" ? `<span class="k-bad">${pic("zero")} Lose all</span>` : ""}` : ""}</div>`;
+  const art3 = `<div class="a-open">${giftSVG(0)}<div class="a-star"><img src="img/${cute ? "cute-penguin" : "ic-pts"}.webp" alt=""><b>+30</b></div></div>`;
+  const art4 = `<div class="chips"><span>${pp(10)}+10</span><span>${pp(20)}+20</span><span>${pp(30)}+30</span><span>${pp(40)}+40</span><span>${pp(50)}+50</span><span class="k-gold">${pk("jackpot")} +100</span><span class="k-bonus">${pk("double")} ×2</span><span class="k-bonus">${pk("steal")} Steal 20</span><span class="k-bonus">${pk("all")} All +10</span><span class="k-bonus">${pk("again")} Extra turn</span>${bad ? `<span class="k-bad">${pk("bomb")} −20</span><span class="k-bad">${pk("swap")} Swap</span>${(S ? S.bad : prefs.bad) === "all" ? `<span class="k-bad">${pk("zero")} Lose all</span>` : ""}` : ""}</div>`;
   const art5 = `<div class="cards-art"><div class="c1"><small>1st time</small>Warning</div><div class="c2"><small>2nd time</small>−10 points</div><div class="c3"><small>3rd time</small>Skip a turn</div><div class="c4"><small>Quiet &amp; kind</small>+10 points</div></div>`;
   const art6 = `<div class="pts-list"><div>Right answer <b>open the box</b></div><div>Points box <b>+10 to +50</b></div><div>Jackpot <b>+100</b></div><div>Bonus${bad ? " or bad box" : ""} <b>?</b></div></div>`;
   return [
@@ -1050,7 +1105,9 @@ function renderSetup() {
   document.title = "Mystery Box";
   seg("segTeams", [[1, "Whole class"], [2, "2 teams"], [3, "3 teams"], [4, "4 teams"]], prefs.teams, v => { prefs.teams = +v; savePrefs(); renderSetup(); });
   seg("segBoxes", Object.entries(SIZES).map(([k, s]) => [k, s.label, s.note]), prefs.boxes, v => { prefs.boxes = +v; savePrefs(); renderSetup(); });
-  seg("segBad", BADS, prefs.bad, v => { prefs.bad = v; savePrefs(); renderSetup(); });
+  seg("segLook", LOOKS, prefs.look, v => { prefs.look = v; savePrefs(); renderSetup(); });
+  $("heroGifts").innerHTML = prefs.look === "cute" ? ["bunny", "unicorn", "fox"].map(n => friendImg(n)).join("") : [0, 3, 1].map(i => giftSVG(i)).join("");
+  seg("segBad", prefs.look === "cute" ? BADS_CUTE : BADS, prefs.bad, v => { prefs.bad = v; savePrefs(); renderSetup(); });
   seg("segTimer", TIMERS.map(t => [t, t ? t + " seconds" : "No timer"]), prefs.timer, v => { prefs.timer = +v; savePrefs(); renderSetup(); });
   seg("segSet", [["lib", "Library", "pick a set"], ["custom", "My questions", "written below"]], prefs.set, v => { prefs.set = v; savePrefs(); renderSetup(); if (v === "custom") $("customBox").open = true; });
   seg("segIntro", [[1, "Show before the game"], [0, "Skip"]], prefs.intro, v => { prefs.intro = +v; savePrefs(); renderSetup(); });
@@ -1152,7 +1209,6 @@ $("btnLook").onclick = () => { $("winOverlay").hidden = true; };
 /* ----- Boot ----- */
 KHO.picker.init({ sound: () => prefs.sound, current: () => S && !S.over && !$("game").hidden ? { teams: S.teams, i: S.turn } : null,
   topbar: document.querySelector(".topbar"), before: $("btnTeacher") });
-$("heroGifts").innerHTML = [0, 3, 1].map(i => giftSVG(i)).join("");
 (function start() {
   // a link ending in #bo=<set id> or #custom opens with those questions chosen
   const h = (location.hash || "").slice(1);
