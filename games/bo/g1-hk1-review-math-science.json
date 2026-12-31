@@ -1,0 +1,719 @@
+{
+ "id": "g1-hk1-review-math-science",
+ "title": "Review · Semester 1 · Math & Science",
+ "subject": "Math & Science",
+ "grade": "1",
+ "book": "E-project Math & Science",
+ "lang": "en",
+ "status": "approved",
+ "source": "Trộn từ 2 bộ lớp 1 đã có trong kho: m1-c2-u1-u3-2d-3d-shapes (30 câu) và sci1-u6-keeping-my-body-clean (18 câu, thêm 6 câu đúng/sai mới). Câu nào cũng có hình.",
+ "updated": "2026-12-31T08:00:00Z",
+ "questions": [
+  {
+   "type": "mc",
+   "q": "Which one looks like a sphere?",
+   "a": "ball",
+   "w": [
+    "dice",
+    "can",
+    "party hat"
+   ],
+   "pics": {
+    "ball": "img/m1-opic-ball.svg",
+    "dice": "img/m1-opic-dice.svg",
+    "can": "img/m1-opic-can.svg",
+    "party hat": "img/m1-opic-party-hat.svg"
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What is this?",
+   "a": "washing powder",
+   "w": [
+    "soap",
+    "shampoo"
+   ],
+   "img": "img/sci1-u6-powder.jpg",
+   "pics": {
+    "soap": "img/sci1-u6-soap.jpg",
+    "shampoo": "img/sci1-u6-shampoo.jpg",
+    "washing powder": "img/sci1-u6-powder.jpg"
+   },
+   "explain": "This is washing powder."
+  },
+  {
+   "type": "mc",
+   "q": "Which one is a cylinder? Choose the colour.",
+   "a": "yellow",
+   "w": [
+    "green",
+    "blue",
+    "red"
+   ],
+   "pics": {
+    "yellow": "img/m1-pic-cylinder-yellow.svg",
+    "green": "img/m1-pic-cone-green.svg",
+    "blue": "img/m1-pic-cuboid-blue.svg",
+    "red": "img/m1-pic-sphere-red.svg"
+   }
+  },
+  {
+   "type": "mc",
+   "q": "I use soap to ___ .",
+   "a": "have a shower",
+   "w": [
+    "wash my hair",
+    "wash clothes"
+   ],
+   "img": "img/sci1-u6-soap.jpg",
+   "pics": {
+    "have a shower": "img/sci1-u6-shower.jpg",
+    "wash my hair": "img/sci1-u6-hair.jpg",
+    "wash clothes": "img/sci1-u6-clothes.jpg"
+   },
+   "explain": "I have a shower with soap."
+  },
+  {
+   "type": "mc",
+   "q": "What shape is this?",
+   "a": "cuboid",
+   "w": [
+    "cube",
+    "cylinder",
+    "pyramid"
+   ],
+   "img": "img/m1-cuboid-purple.svg"
+  },
+  {
+   "type": "mc",
+   "q": "What do I do?",
+   "a": "wash my hair",
+   "w": [
+    "have a shower",
+    "wash clothes"
+   ],
+   "img": "img/sci1-u6-hair.jpg",
+   "pics": {
+    "have a shower": "img/sci1-u6-shower.jpg",
+    "wash my hair": "img/sci1-u6-hair.jpg",
+    "wash clothes": "img/sci1-u6-clothes.jpg"
+   },
+   "explain": "I wash my hair."
+  },
+  {
+   "type": "mc",
+   "q": "What shape is this?",
+   "a": "pyramid",
+   "w": [
+    "cone",
+    "cube",
+    "cuboid"
+   ],
+   "img": "img/m1-pyramid-orange.svg"
+  },
+  {
+   "type": "mc",
+   "q": "I have a shower. Choose the correct thing.",
+   "a": "soap",
+   "w": [
+    "shampoo",
+    "washing powder"
+   ],
+   "img": "img/sci1-u6-scene-shower.jpg",
+   "pics": {
+    "soap": "img/sci1-u6-soap.jpg",
+    "shampoo": "img/sci1-u6-shampoo.jpg",
+    "washing powder": "img/sci1-u6-powder.jpg"
+   },
+   "explain": "I have a shower with soap."
+  },
+  {
+   "type": "mc",
+   "q": "What shape is the clock?",
+   "a": "circle",
+   "w": [
+    "oval",
+    "square",
+    "triangle"
+   ],
+   "img": "img/m1-obj-clock.svg"
+  },
+  {
+   "type": "mc",
+   "q": "What shape is this?",
+   "a": "oval",
+   "w": [
+    "circle",
+    "rectangle",
+    "triangle"
+   ],
+   "img": "img/m1-oval-blue.svg"
+  },
+  {
+   "type": "tf",
+   "q": "I wash clothes with shampoo.",
+   "a": false,
+   "img": "img/sci1-u6-clothes.jpg",
+   "explain": "I wash clothes with washing powder."
+  },
+  {
+   "type": "mc",
+   "q": "What shape is this?",
+   "a": "hexagon",
+   "w": [
+    "circle",
+    "square",
+    "triangle"
+   ],
+   "img": "img/m1-hexagon-purple.svg"
+  },
+  {
+   "type": "mc",
+   "q": "I have a shower with ___ .",
+   "a": "soap",
+   "w": [
+    "shampoo",
+    "washing powder"
+   ],
+   "img": "img/sci1-u6-shower.jpg",
+   "pics": {
+    "soap": "img/sci1-u6-soap.jpg",
+    "shampoo": "img/sci1-u6-shampoo.jpg",
+    "washing powder": "img/sci1-u6-powder.jpg"
+   },
+   "explain": "I have a shower with soap."
+  },
+  {
+   "type": "mc",
+   "q": "Which one looks like a cone?",
+   "a": "party hat",
+   "w": [
+    "gift box",
+    "can",
+    "orange"
+   ],
+   "pics": {
+    "party hat": "img/m1-opic-party-hat.svg",
+    "gift box": "img/m1-opic-gift-box.svg",
+    "can": "img/m1-opic-can.svg",
+    "orange": "img/m1-opic-orange.svg"
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What is this?",
+   "a": "shampoo",
+   "w": [
+    "soap",
+    "washing powder"
+   ],
+   "img": "img/sci1-u6-shampoo.jpg",
+   "pics": {
+    "soap": "img/sci1-u6-soap.jpg",
+    "shampoo": "img/sci1-u6-shampoo.jpg",
+    "washing powder": "img/sci1-u6-powder.jpg"
+   },
+   "explain": "This is shampoo."
+  },
+  {
+   "type": "mc",
+   "q": "What shape is this?",
+   "a": "cube",
+   "w": [
+    "cuboid",
+    "pyramid",
+    "sphere"
+   ],
+   "img": "img/m1-cube-red.svg"
+  },
+  {
+   "type": "mc",
+   "q": "What do I do?",
+   "a": "wash clothes",
+   "w": [
+    "have a shower",
+    "wash my hair"
+   ],
+   "img": "img/sci1-u6-clothes.jpg",
+   "pics": {
+    "have a shower": "img/sci1-u6-shower.jpg",
+    "wash my hair": "img/sci1-u6-hair.jpg",
+    "wash clothes": "img/sci1-u6-clothes.jpg"
+   },
+   "explain": "I wash clothes."
+  },
+  {
+   "type": "mc",
+   "q": "How many sides does this shape have?",
+   "a": "6",
+   "w": [
+    "4",
+    "5",
+    "3"
+   ],
+   "img": "img/m1-hexagon-purple-plain.svg"
+  },
+  {
+   "type": "mc",
+   "q": "What shape is this?",
+   "a": "cylinder",
+   "w": [
+    "cone",
+    "cuboid",
+    "sphere"
+   ],
+   "img": "img/m1-cylinder-green.svg"
+  },
+  {
+   "type": "mc",
+   "q": "I use shampoo to ___ .",
+   "a": "wash my hair",
+   "w": [
+    "have a shower",
+    "wash clothes"
+   ],
+   "img": "img/sci1-u6-shampoo.jpg",
+   "pics": {
+    "have a shower": "img/sci1-u6-shower.jpg",
+    "wash my hair": "img/sci1-u6-hair.jpg",
+    "wash clothes": "img/sci1-u6-clothes.jpg"
+   },
+   "explain": "I wash my hair with shampoo."
+  },
+  {
+   "type": "mc",
+   "q": "Which one looks like a cylinder?",
+   "a": "can",
+   "w": [
+    "ball",
+    "dice",
+    "party hat"
+   ],
+   "pics": {
+    "can": "img/m1-opic-can.svg",
+    "ball": "img/m1-opic-ball.svg",
+    "dice": "img/m1-opic-dice.svg",
+    "party hat": "img/m1-opic-party-hat.svg"
+   }
+  },
+  {
+   "type": "mc",
+   "q": "I wash clothes with ___ .",
+   "a": "washing powder",
+   "w": [
+    "soap",
+    "shampoo"
+   ],
+   "img": "img/sci1-u6-clothes.jpg",
+   "pics": {
+    "soap": "img/sci1-u6-soap.jpg",
+    "shampoo": "img/sci1-u6-shampoo.jpg",
+    "washing powder": "img/sci1-u6-powder.jpg"
+   },
+   "explain": "I wash clothes with washing powder."
+  },
+  {
+   "type": "mc",
+   "q": "How many sides does this shape have?",
+   "a": "3",
+   "w": [
+    "4",
+    "5",
+    "6"
+   ],
+   "img": "img/m1-triangle-yellow-plain.svg"
+  },
+  {
+   "type": "mc",
+   "q": "I wash my hair. Choose the correct thing.",
+   "a": "shampoo",
+   "w": [
+    "soap",
+    "washing powder"
+   ],
+   "img": "img/sci1-u6-scene-hair.jpg",
+   "pics": {
+    "soap": "img/sci1-u6-soap.jpg",
+    "shampoo": "img/sci1-u6-shampoo.jpg",
+    "washing powder": "img/sci1-u6-powder.jpg"
+   },
+   "explain": "I wash my hair with shampoo."
+  },
+  {
+   "type": "mc",
+   "q": "Which one is a square? Choose the colour.",
+   "a": "red",
+   "w": [
+    "yellow",
+    "blue",
+    "green"
+   ],
+   "pics": {
+    "red": "img/m1-pic-square-red.svg",
+    "yellow": "img/m1-pic-rectangle-yellow.svg",
+    "blue": "img/m1-pic-triangle-blue.svg",
+    "green": "img/m1-pic-circle-green.svg"
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Find the shampoo.",
+   "a": "shampoo",
+   "w": [
+    "soap",
+    "washing powder"
+   ],
+   "img": "img/sci1-u6-scene-hair.jpg",
+   "pics": {
+    "soap": "img/sci1-u6-soap.jpg",
+    "shampoo": "img/sci1-u6-shampoo.jpg",
+    "washing powder": "img/sci1-u6-powder.jpg"
+   },
+   "explain": "This is shampoo."
+  },
+  {
+   "type": "mc",
+   "q": "What shape is this?",
+   "a": "circle",
+   "w": [
+    "oval",
+    "square",
+    "hexagon"
+   ],
+   "img": "img/m1-circle-red.svg"
+  },
+  {
+   "type": "mc",
+   "q": "How many corners does this shape have?",
+   "a": "0",
+   "w": [
+    "1",
+    "2",
+    "4"
+   ],
+   "img": "img/m1-circle-red-plain.svg",
+   "explain": "A circle is round. It has no corners."
+  },
+  {
+   "type": "tf",
+   "q": "I have a shower with soap.",
+   "a": true,
+   "img": "img/sci1-u6-shower.jpg",
+   "explain": "I have a shower with soap."
+  },
+  {
+   "type": "mc",
+   "q": "How many circles are there?",
+   "a": "4",
+   "w": [
+    "3",
+    "5",
+    "2"
+   ],
+   "img": "img/m1-count-cir.svg"
+  },
+  {
+   "type": "mc",
+   "q": "What do I do?",
+   "a": "have a shower",
+   "w": [
+    "wash my hair",
+    "wash clothes"
+   ],
+   "img": "img/sci1-u6-shower.jpg",
+   "pics": {
+    "have a shower": "img/sci1-u6-shower.jpg",
+    "wash my hair": "img/sci1-u6-hair.jpg",
+    "wash clothes": "img/sci1-u6-clothes.jpg"
+   },
+   "explain": "I have a shower."
+  },
+  {
+   "type": "mc",
+   "q": "What shape is this?",
+   "a": "sphere",
+   "w": [
+    "cube",
+    "cone",
+    "cylinder"
+   ],
+   "img": "img/m1-sphere-blue.svg"
+  },
+  {
+   "type": "mc",
+   "q": "Find the washing powder.",
+   "a": "washing powder",
+   "w": [
+    "soap",
+    "shampoo"
+   ],
+   "img": "img/sci1-u6-scene-clothes.jpg",
+   "pics": {
+    "soap": "img/sci1-u6-soap.jpg",
+    "shampoo": "img/sci1-u6-shampoo.jpg",
+    "washing powder": "img/sci1-u6-powder.jpg"
+   },
+   "explain": "This is washing powder."
+  },
+  {
+   "type": "mc",
+   "q": "Which one is a triangle? Choose the colour.",
+   "a": "green",
+   "w": [
+    "red",
+    "blue",
+    "yellow"
+   ],
+   "pics": {
+    "green": "img/m1-pic-triangle-green.svg",
+    "red": "img/m1-pic-square-red.svg",
+    "blue": "img/m1-pic-circle-blue.svg",
+    "yellow": "img/m1-pic-hexagon-yellow.svg"
+   }
+  },
+  {
+   "type": "tf",
+   "q": "I wash my hair with washing powder.",
+   "a": false,
+   "img": "img/sci1-u6-hair.jpg",
+   "explain": "I wash my hair with shampoo."
+  },
+  {
+   "type": "mc",
+   "q": "How many triangles are there?",
+   "a": "3",
+   "w": [
+    "2",
+    "4",
+    "5"
+   ],
+   "img": "img/m1-count-tri.svg"
+  },
+  {
+   "type": "mc",
+   "q": "Which one is an oval? Choose the colour.",
+   "a": "red",
+   "w": [
+    "blue",
+    "yellow",
+    "green"
+   ],
+   "pics": {
+    "red": "img/m1-pic-oval-red.svg",
+    "blue": "img/m1-pic-circle-blue.svg",
+    "yellow": "img/m1-pic-rectangle-yellow.svg",
+    "green": "img/m1-pic-hexagon-green.svg"
+   }
+  },
+  {
+   "type": "mc",
+   "q": "I wash clothes. Choose the correct thing.",
+   "a": "washing powder",
+   "w": [
+    "soap",
+    "shampoo"
+   ],
+   "img": "img/sci1-u6-scene-clothes.jpg",
+   "pics": {
+    "soap": "img/sci1-u6-soap.jpg",
+    "shampoo": "img/sci1-u6-shampoo.jpg",
+    "washing powder": "img/sci1-u6-powder.jpg"
+   },
+   "explain": "I wash clothes with washing powder."
+  },
+  {
+   "type": "mc",
+   "q": "Which one is a cube? Choose the colour.",
+   "a": "yellow",
+   "w": [
+    "green",
+    "red",
+    "blue"
+   ],
+   "pics": {
+    "yellow": "img/m1-pic-cube-yellow.svg",
+    "green": "img/m1-pic-sphere-green.svg",
+    "red": "img/m1-pic-cone-red.svg",
+    "blue": "img/m1-pic-cylinder-blue.svg"
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Find the soap.",
+   "a": "soap",
+   "w": [
+    "shampoo",
+    "washing powder"
+   ],
+   "img": "img/sci1-u6-scene-shower.jpg",
+   "pics": {
+    "soap": "img/sci1-u6-soap.jpg",
+    "shampoo": "img/sci1-u6-shampoo.jpg",
+    "washing powder": "img/sci1-u6-powder.jpg"
+   },
+   "explain": "This is soap."
+  },
+  {
+   "type": "mc",
+   "q": "What shape is this?",
+   "a": "square",
+   "w": [
+    "rectangle",
+    "triangle",
+    "hexagon"
+   ],
+   "img": "img/m1-square-blue.svg"
+  },
+  {
+   "type": "mc",
+   "q": "I wash my hair with ___ .",
+   "a": "shampoo",
+   "w": [
+    "soap",
+    "washing powder"
+   ],
+   "img": "img/sci1-u6-hair.jpg",
+   "pics": {
+    "soap": "img/sci1-u6-soap.jpg",
+    "shampoo": "img/sci1-u6-shampoo.jpg",
+    "washing powder": "img/sci1-u6-powder.jpg"
+   },
+   "explain": "I wash my hair with shampoo."
+  },
+  {
+   "type": "mc",
+   "q": "What shape is this?",
+   "a": "cone",
+   "w": [
+    "pyramid",
+    "cylinder",
+    "sphere"
+   ],
+   "img": "img/m1-cone-yellow.svg"
+  },
+  {
+   "type": "tf",
+   "q": "This is shampoo.",
+   "a": true,
+   "img": "img/sci1-u6-shampoo.jpg",
+   "explain": "This is shampoo."
+  },
+  {
+   "type": "mc",
+   "q": "What shape is this?",
+   "a": "triangle",
+   "w": [
+    "square",
+    "hexagon",
+    "circle"
+   ],
+   "img": "img/m1-triangle-yellow.svg"
+  },
+  {
+   "type": "mc",
+   "q": "What shape is the door?",
+   "a": "rectangle",
+   "w": [
+    "square",
+    "triangle",
+    "oval"
+   ],
+   "img": "img/m1-obj-door.svg"
+  },
+  {
+   "type": "mc",
+   "q": "I use washing powder to ___ .",
+   "a": "wash clothes",
+   "w": [
+    "have a shower",
+    "wash my hair"
+   ],
+   "img": "img/sci1-u6-powder.jpg",
+   "pics": {
+    "have a shower": "img/sci1-u6-shower.jpg",
+    "wash my hair": "img/sci1-u6-hair.jpg",
+    "wash clothes": "img/sci1-u6-clothes.jpg"
+   },
+   "explain": "I wash clothes with washing powder."
+  },
+  {
+   "type": "mc",
+   "q": "What shape is the sandwich?",
+   "a": "triangle",
+   "w": [
+    "square",
+    "circle",
+    "hexagon"
+   ],
+   "img": "img/m1-obj-sandwich.svg"
+  },
+  {
+   "type": "tf",
+   "q": "I wash clothes with washing powder.",
+   "a": true,
+   "img": "img/sci1-u6-clothes.jpg",
+   "explain": "I wash clothes with washing powder."
+  },
+  {
+   "type": "mc",
+   "q": "Which one looks like a cube?",
+   "a": "dice",
+   "w": [
+    "ball",
+    "can",
+    "ice cream cone"
+   ],
+   "pics": {
+    "dice": "img/m1-opic-dice.svg",
+    "ball": "img/m1-opic-ball.svg",
+    "can": "img/m1-opic-can.svg",
+    "ice cream cone": "img/m1-opic-ice-cream-cone.svg"
+   }
+  },
+  {
+   "type": "tf",
+   "q": "This is soap.",
+   "a": false,
+   "img": "img/sci1-u6-powder.jpg",
+   "explain": "This is washing powder."
+  },
+  {
+   "type": "mc",
+   "q": "How many corners does this shape have?",
+   "a": "4",
+   "w": [
+    "3",
+    "2",
+    "6"
+   ],
+   "img": "img/m1-rectangle-green-plain.svg"
+  },
+  {
+   "type": "mc",
+   "q": "What is this?",
+   "a": "soap",
+   "w": [
+    "shampoo",
+    "washing powder"
+   ],
+   "img": "img/sci1-u6-soap.jpg",
+   "pics": {
+    "soap": "img/sci1-u6-soap.jpg",
+    "shampoo": "img/sci1-u6-shampoo.jpg",
+    "washing powder": "img/sci1-u6-powder.jpg"
+   },
+   "explain": "This is soap."
+  },
+  {
+   "type": "mc",
+   "q": "What shape is this?",
+   "a": "rectangle",
+   "w": [
+    "square",
+    "oval",
+    "triangle"
+   ],
+   "img": "img/m1-rectangle-green.svg"
+  }
+ ]
+}
